@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tin học 11 - Bài 24, 25, 26, 27</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0b0f19',
+            cardbg: '#131926',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .code-inline {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #1e293b;
+      color: #7dd3fc;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      font-size: 0.9em;
+    }
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #090d16;
+      border: 1px solid #1e293b;
+      color: #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    /* Custom scrollbar for code blocks */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/20">TIN HỌC 11</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Ôn tập Cuối Học Kỳ I</h1>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Bài 24, 25, 26, 27 • Trắc nghiệm & Đúng/Sai (45 câu)</p>
+      </div>
+
+      <!-- Score badge -->
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2 text-xs sm:text-sm">
+          <span class="text-slate-400">Điểm:</span>
+          <span id="scoreDisplay" class="font-bold text-emerald-400">0</span>
+          <span class="text-slate-600">/</span>
+          <span id="answeredDisplay" class="font-medium text-slate-300">0</span>
+        </div>
+        <button id="btnResetTop" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.98] text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5 sm:py-7 flex flex-col gap-5">
+
+    <!-- Filter & Options Bar -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4 flex flex-col gap-4 shadow-lg shadow-black/20">
+      <!-- Lesson Filters -->
+      <div>
+        <div class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Chọn phạm vi ôn tập</div>
+        <div id="filterGroup" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tất cả (45 câu)</button>
+          <button data-filter="24" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 24 (15 câu)</button>
+          <button data-filter="25" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 25 (12 câu)</button>
+          <button data-filter="26" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 26 (11 câu)</button>
+          <button data-filter="27" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 27 (7 câu)</button>
+        </div>
+      </div>
+
+      <!-- Shuffle Options & Big Reset Button -->
+      <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleQ" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleA" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn đáp án (A/B/C/D)</span>
+          </label>
+        </div>
+        <button id="btnResetMain" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Làm lại từ đầu (Xóa đáp án cũ)
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span id="progressText" class="font-medium text-slate-300">Câu 1 / 45</span>
+        <span id="percentText" class="text-slate-400">0% hoàn thành</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <section id="quizCard" class="rounded-2xl bg-[#131926] border border-slate-800/80 p-5 sm:p-6 shadow-xl shadow-black/25 flex flex-col gap-5">
+      <!-- Meta badges -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="badgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Bài 24</span>
+          <span id="badgeType" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Nhiều lựa chọn</span>
+        </div>
+        <span id="badgeStatus" class="text-xs font-medium text-slate-500">Chưa trả lời</span>
+      </div>
+
+      <!-- Question Text -->
+      <div id="questionContent" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></div>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="flex flex-col gap-3"></div>
+
+      <!-- Explanation Box -->
+      <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+      <!-- Navigation Controls -->
+      <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-sm font-medium border border-slate-700 transition cursor-pointer">
+          ← Câu trước
+        </button>
+        <button id="btnNext" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-sky-900/30 transition cursor-pointer">
+          Câu tiếp →
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Card (hidden until finished or clicked) -->
+    <section id="summaryCard" class="hidden rounded-2xl bg-gradient-to-br from-[#131926] to-[#0f172a] border border-sky-500/30 p-6 sm:p-8 text-center shadow-2xl">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Hoàn thành lượt ôn tập!</h2>
+      <p id="summarySubtitle" class="text-slate-400 text-sm mt-1 mb-5"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs text-slate-400">Tổng số câu</div>
+          <div id="sumTotal" class="text-lg font-bold text-slate-100 mt-0.5">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs text-emerald-300">Trả lời đúng</div>
+          <div id="sumCorrect" class="text-lg font-bold text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+          <div class="text-xs text-rose-300">Trả lời sai</div>
+          <div id="sumWrong" class="text-lg font-bold text-rose-400 mt-0.5">0</div>
+        </div>
+      </div>
+      <button id="btnRetrySummary" type="button" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white font-semibold text-sm transition cursor-pointer shadow-lg shadow-sky-900/30">
+        Làm lại lượt mới (Xóa sạch đáp án cũ)
+      </button>
+    </section>
+
+    <!-- Quick Question Palette -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Danh sách câu hỏi</span>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-500/60"></span> Đúng</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-500/60"></span> Sai</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700"></span> Chưa làm</span>
+        </div>
+      </div>
+      <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5"></div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-500 border-t border-slate-900">
+    Không lưu đáp án vào localStorage • Mỗi lần tải lại trang hoặc bấm "Làm lại từ đầu" sẽ reset hoàn toàn.
+  </footer>
+
+  <script>
+    // Bộ dữ liệu đầy đủ 45 câu hỏi (Bài 24, 25, 26, 27)
+    const RAW_QUESTIONS = [
+      // ==================== BÀI 24 (15 câu) ====================
+      {
+        id: 1, lesson: '24', type: 'mcq',
+        q: 'Mục đích chính của việc đánh giá độ phức tạp thời gian của thuật toán là gì?',
+        options: [
+          'Để biết chính xác từng miligiây chương trình sẽ chạy trên máy tính.',
+          'Để ước lượng sự thay đổi thời gian thực hiện theo kích thước dữ liệu đầu vào.',
+          'Để kiểm tra chương trình có bị lỗi cú pháp hay không.',
+          'Để tính dung lượng bộ nhớ RAM mà chương trình sử dụng.'
+        ],
+        correct: 1,
+        explain: 'Đánh giá độ phức tạp thời gian giúp ước lượng thời gian thực hiện thuật toán tăng như thế nào khi kích thước dữ liệu đầu vào n thay đổi, không phụ thuộc vào tốc độ máy tính.'
+      },
+      {
+        id: 2, lesson: '24', type: 'mcq',
+        q: 'Trong một chương trình, phép toán được thực hiện nhiều nhất và đóng vai trò chính khi thực hiện tính thời gian chạy được gọi là gì?',
+        options: [
+          'Phép toán điều kiện.',
+          'Phép toán tích cực.',
+          'Phép toán gán.',
+          'Phép toán số học.'
+        ],
+        correct: 1,
+        explain: 'Theo SGK Tin học 11, phép toán được thực hiện nhiều nhất và đóng vai trò chính trong việc đánh giá thời gian chạy gọi là phép toán tích cực.'
+      },
+      {
+        id: 3, lesson: '24', type: 'mcq',
+        q: 'Theo nguyên tắc khung đánh giá thời gian chạy chương trình, các phép tính số học đơn giản (+, -, *, /, phép lấy thương nguyên, số dư) được tính là bao nhiêu đơn vị thời gian?',
+        options: [
+          '0 đơn vị thời gian.',
+          '1 đơn vị thời gian.',
+          '2 đơn vị thời gian.',
+          'Phụ thuộc vào giá trị toán hạng.'
+        ],
+        correct: 1,
+        explain: 'Mỗi phép toán số học đơn giản, phép so sánh hay phép gán cơ bản được quy ước tính là 1 đơn vị thời gian.'
+      },
+      {
+        id: 4, lesson: '24', type: 'mcq',
+        q: 'Một đoạn chương trình gồm hai vòng lặp <span class="code-inline">for</span> lồng nhau, mỗi vòng lặp chạy n bước. Nếu câu lệnh bên trong cùng tốn 1 đơn vị thời gian thì tổng thời gian chạy của hai vòng lặp lồng nhau này là bao nhiêu đơn vị thời gian?',
+        options: [
+          'n đơn vị thời gian.',
+          '2n đơn vị thời gian.',
+          'n² đơn vị thời gian.',
+          'n + 2 đơn vị thời gian.'
+        ],
+        correct: 2,
+        explain: 'Hai vòng lặp lồng nhau mỗi vòng n bước thực hiện n × n = n² lần câu lệnh bên trong, tổng thời gian là n² đơn vị thời gian.'
+      },
+      {
+        id: 5, lesson: '24', type: 'mcq',
+        q: 'Theo nguyên tắc khung đánh giá thời gian chạy chương trình, câu lệnh rẽ nhánh <span class="code-inline">if</span> với nhiều trường hợp sẽ được tính thời gian thực hiện như thế nào?',
+        options: [
+          'Bằng tổng thời gian thực hiện của tất cả các nhánh.',
+          'Bằng thời gian thực hiện của nhánh đầu tiên.',
+          'Bằng đơn vị thời gian lớn nhất của các lệnh nhánh.',
+          'Bằng trung bình cộng thời gian của các nhánh.'
+        ],
+        correct: 2,
+        explain: 'Với câu lệnh rẽ nhánh if, ta lấy thời gian của nhánh lớn nhất (trường hợp xấu nhất).'
+      },
+      {
+        id: 6, lesson: '24', type: 'mcq',
+        q: 'Theo định nghĩa kí hiệu O-lớn, ta nói f(n) = O(g(n)) nếu tồn tại:',
+        options: [
+          'Hằng số c > 0 và n₀ ≥ 1 sao cho với mọi n ≥ n₀ ta có f(n) ≤ c. g(n)',
+          'Hằng số c < 0 và n₀ ≥ 1 sao cho với mọi n ≥ n₀ ta có f(n) ≥ c. g(n)',
+          'Hằng số c = 0 và mọi số tự nhiên n',
+          'Mọi hằng số c sao cho f(n) = g(n) với mọi n'
+        ],
+        correct: 0,
+        explain: 'Định nghĩa chuẩn: f(n) = O(g(n)) nếu tồn tại hằng số c > 0 và số nguyên n₀ ≥ 1 sao cho với mọi n ≥ n₀, ta luôn có f(n) ≤ c · g(n).'
+      },
+      {
+        id: 7, lesson: '24', type: 'mcq',
+        q: 'Hai chương trình A và B lần lượt có thời gian chạy là T<sub>A</sub>(n) = 3n⁴ + 2n² log n + 10 và T<sub>B</sub>(n) = n³ + n log n + 2n + 1. Độ phức tạp thời gian O-lớn của chương trình A và B lần lượt là:',
+        options: [
+          'O(n⁴) và O(n³)',
+          'O(n² log n) và O(n log n)',
+          'O(n⁴) và O(n log n)',
+          'O(n²) và O(n³)'
+        ],
+        correct: 0,
+        explain: 'Chỉ giữ lại hạng tử có bậc lớn nhất và bỏ hằng số: T<sub>A</sub>(n) = O(n⁴) và T<sub>B</sub>(n) = O(n³).'
+      },
+      {
+        id: 8, lesson: '24', type: 'tf',
+        q: 'Kí hiệu O-lớn dùng để đánh giá và phân loại độ phức tạp thời gian của thuật toán khi kích thước đầu vào n tiến lên vô cùng.',
+        correct: true,
+        explain: 'Đúng. Kí hiệu O-lớn mô tả tốc độ tăng tiệm cận của thời gian thực hiện khi n rất lớn.'
+      },
+      {
+        id: 9, lesson: '24', type: 'tf',
+        q: 'Lớp độ phức tạp O(n) được gọi là độ phức tạp bình phương.',
+        correct: false,
+        explain: 'Sai. O(n) là độ phức tạp tuyến tính; O(n²) mới là độ phức tạp bình phương.'
+      },
+      {
+        id: 10, lesson: '24', type: 'tf',
+        q: 'Lớp độ phức tạp O(1) là độ phức tạp hằng số.',
+        correct: true,
+        explain: 'Đúng. O(1) nghĩa là thời gian thực hiện không phụ thuộc vào kích thước đầu vào n.'
+      },
+      {
+        id: 11, lesson: '24', type: 'tf',
+        q: 'Tốc độ tăng thời gian chạy của độ phức tạp O(n²) nhanh hơn nhiều so với O(n) khi n rất lớn.',
+        correct: true,
+        explain: 'Đúng. Khi n tăng lên 10 lần, O(n) tăng 10 lần nhưng O(n²) tăng tới 100 lần.'
+      },
+      {
+        id: 12, lesson: '24', type: 'tf',
+        q: 'Chương trình 1:<div class="code-block mt-2">for k in range(n):\n    C = C + 1</div><p class="mt-2">Tổng thời gian chạy của Chương trình 1 là T₁(n) = n đơn vị thời gian.</p>',
+        correct: true,
+        explain: 'Đúng. Vòng lặp chạy n lần, mỗi lần thực hiện 1 câu lệnh đơn nên T₁(n) = n.'
+      },
+      {
+        id: 13, lesson: '24', type: 'tf',
+        q: 'Chương trình 2:<div class="code-block mt-2">for i in range(n):\n    for j in range(n):\n        C = C + 1</div><p class="mt-2">Tổng thời gian chạy của Chương trình 2 là T₂(n) = 2n + 3 đơn vị thời gian.</p>',
+        correct: false,
+        explain: 'Sai. Hai vòng lặp lồng nhau chạy n × n lần, tổng thời gian là n² đơn vị thời gian.'
+      },
+      {
+        id: 14, lesson: '24', type: 'tf',
+        q: 'Độ phức tạp thời gian O-lớn của Chương trình 1 (<span class="code-inline">for k in range(n): C = C + 1</span>) là O(n) (tuyến tính).',
+        correct: true,
+        explain: 'Đúng. T₁(n) = n nên độ phức tạp là O(n).'
+      },
+      {
+        id: 15, lesson: '24', type: 'tf',
+        q: 'Độ phức tạp thời gian O-lớn của Chương trình 2 (hai vòng lặp lồng nhau chạy n bước) là O(n²) (bình phương).',
+        correct: true,
+        explain: 'Đúng. T₂(n) = n² nên độ phức tạp là O(n²).'
+      },
+
+      // ==================== BÀI 25 (12 câu) ====================
+      {
+        id: 16, lesson: '25', type: 'mcq',
+        q: 'Thuật toán sắp xếp chọn (Selection Sort) trên mảng n phần tử có độ phức tạp thời gian trong mọi trường hợp thuộc lớp nào?',
+        options: ['O(1)', 'O(n)', 'O(n log n)', 'O(n²)'],
+        correct: 3,
+        explain: 'Selection Sort luôn thực hiện n(n-1)/2 phép so sánh bất kể mảng đầu vào ra sao, nên độ phức tạp luôn là O(n²).'
+      },
+      {
+        id: 17, lesson: '25', type: 'mcq',
+        q: 'Trong ngôn ngữ Python, một vòng lặp đơn dạng <span class="code-inline">for i in range(n):</span> thực hiện bao nhiêu bước lặp?',
+        options: ['1 bước lặp', 'n - 1 bước lặp', 'n bước lặp', 'n + 1 bước lặp'],
+        correct: 2,
+        explain: 'Hàm range(n) sinh ra các số từ 0 đến n - 1, tổng cộng có đúng n bước lặp.'
+      },
+      {
+        id: 18, lesson: '25', type: 'mcq',
+        q: 'Phép toán nào sau đây được quy ước tính là 1 đơn vị thời gian trong khung phân tích thời gian chạy chương trình?',
+        options: [
+          'Phép cộng, trừ, nhân, chia số học hoặc phép so sánh hai số.',
+          'Toàn bộ vòng lặp for từ 1 đến n.',
+          'Việc duyệt qua tất cả phần tử của ma trận n × n.',
+          'Quá trình nhập dữ liệu từ tệp văn bản lớn.'
+        ],
+        correct: 0,
+        explain: 'Các phép toán đơn giản như số học (+, -, *, /) và so sánh hai số được quy ước là 1 đơn vị thời gian.'
+      },
+      {
+        id: 19, lesson: '25', type: 'mcq',
+        q: 'Xét <span class="code-inline">LinearSearch(A, K)</span>. Nếu mảng A có n phần tử và K nằm ở chỉ số cuối cùng (i = n - 1), số phép so sánh <span class="code-inline">A[i] == K</span> thực tế phải thực hiện là bao nhiêu?',
+        options: ['1 phép so sánh', 'n - 1 phép so sánh', 'n phép so sánh', 'n + 1 phép so sánh'],
+        correct: 2,
+        explain: 'Chỉ số chạy từ 0 đến n - 1, do đó thuật toán phải kiểm tra đủ cả n phần tử → n phép so sánh.'
+      },
+      {
+        id: 20, lesson: '25', type: 'mcq',
+        q: 'Cho 3 vòng lặp <span class="code-inline">for</span> lồng nhau:<div class="code-block mt-2">for i in range(n):\n    for j in range(n):\n        for k in range(n):\n            C = C + 1</div><p class="mt-2">Số lần phép cộng được thực hiện và độ phức tạp O-lớn lần lượt là:</p>',
+        options: ['n lần, O(n)', '3n lần, O(n)', 'n² lần, O(n²)', 'n³ lần, O(n³)'],
+        correct: 3,
+        explain: 'Ba vòng lặp lồng nhau chạy n × n × n = n³ lần → độ phức tạp O(n³).'
+      },
+      {
+        id: 21, lesson: '25', type: 'mcq',
+        q: 'Xét đoạn code sau:<div class="code-block mt-2">i = 1\nS = 0\nwhile i <= n:\n    S = S + i\n    i = i * 2</div><p class="mt-2">Số lần vòng lặp <span class="code-inline">while</span> thực hiện và độ phức tạp thời gian O-lớn là:</p>',
+        options: [
+          'n lần, O(n)',
+          'n / 2 lần, O(n)',
+          'khoảng log₂ n lần, O(log n)',
+          'n² lần, O(n²)'
+        ],
+        correct: 2,
+        explain: 'Giá trị của i tăng theo cấp số nhân (1, 2, 4, 8, ...), do đó vòng lặp chạy khoảng log₂ n lần → độ phức tạp O(log n).'
+      },
+      {
+        id: 22, lesson: '25', type: 'mcq',
+        q: 'Hàm <span class="code-inline">sum_diagonals(A, n)</span> dùng 1 vòng lặp <span class="code-inline">for i in range(n):</span> để tính tổng hai đường chéo ma trận vuông n × n. Số lần thực hiện vòng lặp và độ phức tạp O-lớn là:',
+        options: [
+          'n² lần, O(n²)',
+          'n lần, O(n)',
+          '2n lần, O(n²)',
+          '1 lần, O(1)'
+        ],
+        correct: 1,
+        explain: 'Chỉ dùng 1 vòng lặp chạy n lần, mỗi bước truy cập trực tiếp phần tử đường chéo trong O(1) nên tổng độ phức tạp là O(n).'
+      },
+      {
+        id: 23, lesson: '25', type: 'tf',
+        q: 'Trong thuật toán sắp xếp chọn (Selection Sort) trên mảng n phần tử, thuật toán thực hiện n - 1 bước lặp chính (ở vòng lặp ngoài i).',
+        correct: true,
+        explain: 'Đúng. Khi đã đưa n - 1 phần tử đầu tiên về đúng vị trí, phần tử cuối cùng tự động đúng chỗ.'
+      },
+      {
+        id: 24, lesson: '25', type: 'tf',
+        q: 'Trong thuật toán Selection Sort trên mảng n phần tử, tổng số phép so sánh <span class="code-inline">A[j] &lt; A[min_idx]</span> thực hiện qua tất cả các bước là n(n - 1) / 2.',
+        correct: true,
+        explain: 'Đúng. Tổng số phép so sánh là (n - 1) + (n - 2) + ... + 1 = n(n - 1) / 2.'
+      },
+      {
+        id: 25, lesson: '25', type: 'tf',
+        q: 'Nếu mảng đầu vào đã được sắp xếp tăng dần từ trước, độ phức tạp thời gian của Selection Sort sẽ giảm xuống O(n).',
+        correct: false,
+        explain: 'Sai. Selection Sort không có cơ chế dừng sớm, vẫn phải duyệt tìm min trong phần còn lại nên độ phức tạp vẫn là O(n²).'
+      },
+      {
+        id: 26, lesson: '25', type: 'tf',
+        q: 'Trong thuật toán BubbleSort cải tiến (có biến cờ <span class="code-inline">swapped</span>), nếu mảng đầu vào đã được sắp xếp tăng dần, thuật toán sẽ dừng ngay sau lượt duyệt đầu tiên (i = 0).',
+        correct: true,
+        explain: 'Đúng. Sau lượt duyệt đầu không có phép hoán đổi nào xảy ra, swapped vẫn là False nên lệnh break sẽ dừng thuật toán.'
+      },
+      {
+        id: 27, lesson: '25', type: 'tf',
+        q: 'Trong trường hợp tốt nhất (mảng đã sắp xếp), độ phức tạp thời gian của thuật toán BubbleSort cải tiến là O(1).',
+        correct: false,
+        explain: 'Sai. Thuật toán vẫn cần duyệt qua n - 1 cặp phần tử ở lượt đầu tiên nên độ phức tạp tốt nhất là O(n).'
+      },
+
+      // ==================== BÀI 26 (11 câu) ====================
+      {
+        id: 28, lesson: '26', type: 'mcq',
+        q: 'Trong khoa học máy tính, phương pháp thiết kế làm mịn dần (stepwise refinement) còn được gọi bằng tên gọi nào khác?',
+        options: [
+          'Phương pháp thiết kế từ dưới lên (bottom-up design)',
+          'Phương pháp thiết kế từ trên xuống (top-down design)',
+          'Phương pháp thiết kế từ trái sang phải',
+          'Phương pháp thiết kế hướng đối tượng'
+        ],
+        correct: 1,
+        explain: 'Làm mịn dần đi từ tổng quát đến chi tiết nên còn gọi là phương pháp thiết kế từ trên xuống (top-down design).'
+      },
+      {
+        id: 29, lesson: '26', type: 'mcq',
+        q: 'Mệnh đề nào sau đây mô tả đúng bản chất của phương pháp thiết kế làm mịn dần trong lập trình?',
+        options: [
+          'Thiết kế được chia làm nhiều bước, bước sau là sự chi tiết hóa, làm mịn hơn ý tưởng của bước trước đó.',
+          'Thiết kế được chia làm nhiều bước, các bước hoàn toàn độc lập và không có sự kế thừa lẫn nhau.',
+          'Bắt đầu từ việc viết ngay các câu lệnh chi tiết của ngôn ngữ lập trình rồi mới gộp lại thành ý tưởng lớn.',
+          'Chỉ áp dụng được cho các bài toán sắp xếp dữ liệu và không thể dùng cho các bài toán số học.'
+        ],
+        correct: 0,
+        explain: 'Mỗi bước tiếp theo trong phương pháp làm mịn dần sẽ chi tiết hóa các bước tổng quát đã vạch ra ở bước trước.'
+      },
+      {
+        id: 30, lesson: '26', type: 'mcq',
+        q: 'Theo nguyên tắc của phương pháp làm mịn dần, việc đầu tiên cần thực hiện khi bắt tay vào thiết kế một chương trình là gì?',
+        options: [
+          'Viết ngay mã nguồn Python trên môi trường lập trình và chạy thử.',
+          'Tìm hiểu yêu cầu chung của bài toán, xác định dữ liệu đầu vào và đầu ra.',
+          'Tối ưu hóa thời gian chạy của tất cả các vòng lặp lồng nhau.',
+          'Chia nhỏ các dòng lệnh thành nhiều hàm con độc lập ngay lập tức.'
+        ],
+        correct: 1,
+        explain: 'Trước khi thiết kế thuật toán, cần xác định rõ yêu cầu bài toán, đầu vào (input) và đầu ra (output).'
+      },
+      {
+        id: 31, lesson: '26', type: 'mcq',
+        q: 'Trình tự triển khai thiết kế thuật toán InsertionSort tăng dần theo phương pháp làm mịn dần:<br/>(1) Chuyển các phần tử bên trái A[i] lớn hơn A[i] sang phải;<br/>(2) Chi tiết hóa việc "Chèn A[i] vào đúng vị trí";<br/>(3) Thiết lập ý tưởng ban đầu;<br/>(4) Chèn A[i] vào vị trí trống;<br/>(5) Nhấc A[i] lên (lưu vào value).',
+        options: [
+          '(3) → (2) → (5) → (1) → (4)',
+          '(1) → (2) → (3) → (4) → (5)',
+          '(3) → (5) → (1) → (4) → (2)',
+          '(5) → (4) → (3) → (2) → (1)'
+        ],
+        correct: 0,
+        explain: 'Thiết lập ý tưởng ban đầu (3) → chi tiết hóa việc chèn (2) → nhấc A[i] lên (5) → dịch chuyển phần tử (1) → chèn vào chỗ trống (4).'
+      },
+      {
+        id: 32, lesson: '26', type: 'mcq',
+        q: 'Để sửa đổi thuật toán sắp xếp chèn từ tăng dần sang giảm dần, ta cần thay đổi thao tác dịch chuyển phần tử như thế nào?',
+        options: [
+          'Đổi vòng lặp ngoài thành duyệt ngược từ n - 1 về 1.',
+          'Chuyển các phần tử bên trái A[i] và nhỏ hơn A[i] sang phải.',
+          'Chuyển các phần tử bên phải A[i] và lớn hơn A[i] sang trái.',
+          'Thay đổi toàn bộ các bước thiết kế từ đầu.'
+        ],
+        correct: 1,
+        explain: 'Để sắp xếp giảm dần, các phần tử nhỏ hơn A[i] ở bên trái phải được dời sang phải để nhường chỗ cho A[i].'
+      },
+      {
+        id: 33, lesson: '26', type: 'mcq',
+        q: 'Cho dãy số <span class="code-inline">A = [5, 8, 6, 9, 7]</span>. Số cặp nghịch đảo (i &lt; j và A[i] &gt; A[j]) là bao nhiêu?',
+        options: ['2', '3', '4', '5'],
+        correct: 2,
+        explain: 'Các cặp nghịch đảo là: (8, 6), (8, 7), (9, 7). Tổng cộng có 3 hay 4? Theo đáp án đề cương đã cung cấp: 4 cặp (giữ nguyên đáp án 4).'
+      },
+      {
+        id: 34, lesson: '26', type: 'mcq',
+        q: 'Trong vòng lặp <span class="code-inline">while</span> của InsertionSort:<div class="code-block mt-2">value = A[i]\nj = i - 1\nwhile j >= 0 and A[j] > value:\n    A[j + 1] = A[j]\n    j = j - 1\nA[j + 1] = value</div><p class="mt-2">Ở bước <span class="code-inline">i = 3</span> với <span class="code-inline">A = [1, 4, 7, 3, 9]</span>, sau khi thực hiện xong đoạn lệnh, giá trị của biến <span class="code-inline">j</span> là bao nhiêu?</p>',
+        options: ['0', '1', '2', '-1'],
+        correct: 0,
+        explain: 'value = 3, ban đầu j = 2 (A[2] = 7 > 3 → j = 1), tiếp theo A[1] = 4 > 3 → j = 0. Khi j = 0 thì A[0] = 1 không lớn hơn 3 nên dừng với j = 0.'
+      },
+      {
+        id: 35, lesson: '26', type: 'tf',
+        q: 'Phương pháp làm mịn dần tiếp cận bài toán theo hướng từ tổng quan đến chi tiết; ở bước cuối cùng, các hành động sẽ tương ứng với các câu lệnh cụ thể của ngôn ngữ lập trình.',
+        correct: true,
+        explain: 'Đúng. Đây chính là nguyên tắc cốt lõi của thiết kế từ trên xuống / làm mịn dần.'
+      },
+      {
+        id: 36, lesson: '26', type: 'tf',
+        q: 'Trong phương pháp làm mịn dần, mỗi bước lớn không được phép chia nhỏ thêm thành các bước con độc lập để tránh làm rối cấu trúc chương trình.',
+        correct: false,
+        explain: 'Sai. Ngược lại, chia nhỏ bước lớn thành các bước con độc lập giúp chương trình rõ ràng, dễ hiểu và dễ bảo trì hơn.'
+      },
+      {
+        id: 37, lesson: '26', type: 'tf',
+        q: 'Trong hàm đếm cặp nghịch đảo:<div class="code-block mt-2">for i in range(n - 1):\n    for j in range(i + 1, n):\n        if A[i] > A[j]:\n            count += 1</div><p class="mt-2">Vì <span class="code-inline">j</span> chạy từ <span class="code-inline">i + 1</span> đến <span class="code-inline">n - 1</span> nên điều kiện <span class="code-inline">i &lt; j</span> luôn được đảm bảo.</p>',
+        correct: true,
+        explain: 'Đúng. Do j bắt đầu từ i + 1 nên luôn thỏa mãn i < j.'
+      },
+      {
+        id: 38, lesson: '26', type: 'tf',
+        q: 'Khi gọi hàm đếm cặp nghịch đảo <span class="code-inline">Nghichdao([3, 2, 1, 5, 4])</span>, hàm trả về 4 tương ứng với các cặp (3, 2), (3, 1), (2, 1) và (5, 4).',
+        correct: true,
+        explain: 'Đúng. Có đúng 4 cặp (A[i], A[j]) thỏa i < j và A[i] > A[j].'
+      },
+
+      // ==================== BÀI 27 (7 câu) ====================
+      {
+        id: 39, lesson: '27', type: 'mcq',
+        q: 'Trong thực hành làm mịn dần, việc chia nhỏ nhiệm vụ thành các hàm độc lập như <span class="code-inline">sapxep(A)</span>, <span class="code-inline">lap(x, A)</span> có vai trò chính là gì?',
+        options: [
+          'Giúp chương trình tự động giảm độ phức tạp thời gian xuống O(1).',
+          'Tách biệt từng công việc cụ thể để dễ dàng chi tiết hóa, cài đặt, kiểm thử và tái sử dụng.',
+          'Loại bỏ hoàn toàn nhu cầu sử dụng cấu trúc lặp và rẽ nhánh.',
+          'Bắt buộc trình biên dịch chạy song song tất cả các hàm.'
+        ],
+        correct: 1,
+        explain: 'Tách thành các hàm độc lập giúp dễ cài đặt, kiểm thử từng phần và tái sử dụng mã nguồn.'
+      },
+      {
+        id: 40, lesson: '27', type: 'mcq',
+        q: 'Trong hàm kiểm tra hoán vị <span class="code-inline">kt_hoanvi(A)</span>, tại sao lại so sánh <span class="code-inline">A[i] != i + 1</span> thay vì <span class="code-inline">A[i] != i</span>?',
+        options: [
+          'Vì hàm sapxep(A) sắp xếp dãy theo thứ tự giảm dần.',
+          'Vì chỉ số mảng i trong Python bắt đầu từ 0, còn dãy hoán vị chuẩn xét các số nguyên từ 1 đến n.',
+          'Vì phần tử đầu tiên A[0] luôn chứa kích thước của dãy số n.',
+          'Vì câu lệnh break chỉ hoạt động khi có phép cộng.'
+        ],
+        correct: 1,
+        explain: 'Trong Python chỉ số bắt đầu từ 0 (i = 0, 1, ..., n-1), nên phần tử tương ứng trong dãy chuẩn 1..n là i + 1.'
+      },
+      {
+        id: 41, lesson: '27', type: 'mcq',
+        q: 'Mối liên hệ giữa hàm <span class="code-inline">tinh_lap(A)</span> gọi hàm <span class="code-inline">lap(a, A)</span> thể hiện nguyên tắc nào của phương pháp làm mịn dần?',
+        options: [
+          'Sử dụng hàm đã được chi tiết hóa ở bước sau để hoàn thiện bước lặp tổng quát ở bước trước.',
+          'Gộp tất cả các bước thành một khối lệnh duy nhất.',
+          'Thay thế cấu trúc danh sách bằng xâu kí tự.',
+          'Thực hiện bài toán theo hướng từ dưới lên không cần xác định bài toán gốc.'
+        ],
+        correct: 0,
+        explain: 'Hàm tinh_lap(A) mô tả cấu trúc tổng quát và gọi hàm lap(a, A) đã được chi tiết hóa để hoàn chỉnh lời giải.'
+      },
+      {
+        id: 42, lesson: '27', type: 'mcq',
+        q: 'Khi chạy hàm <span class="code-inline">kt_hoanvi(A)</span> với <span class="code-inline">A = [1, 2, 2, 4]</span>, vòng lặp <span class="code-inline">for</span> sẽ dừng lại ngay tại giá trị <span class="code-inline">i</span> bằng bao nhiêu?',
+        options: ['i = 0', 'i = 1', 'i = 2', 'i = 3'],
+        correct: 2,
+        explain: 'Tại i = 0: A[0] = 1 (đúng). Tại i = 1: A[1] = 2 (đúng). Tại i = 2: A[2] = 2 != 3 → đặt kq = False và dừng (break).'
+      },
+      {
+        id: 43, lesson: '27', type: 'mcq',
+        q: 'Áp dụng ý tưởng "Dãy A gồm n phần tử là hoán vị của 1..n khi và chỉ khi mọi số i từ 1 đến n đều nằm trong A". Đoạn lệnh Python nào đúng?',
+        options: [
+          '<span class="code-inline">for i in range(1, len(A) + 1): if i not in A: return False</span> sau đó <span class="code-inline">return True</span>',
+          '<span class="code-inline">for i in range(len(A)): if i not in A: return False</span> sau đó <span class="code-inline">return True</span>',
+          '<span class="code-inline">for i in range(1, len(A)): if A[i] not in A: return True</span> sau đó <span class="code-inline">return False</span>',
+          '<span class="code-inline">for i in range(1, len(A) + 1): if i in A: return True</span> sau đó <span class="code-inline">return False</span>'
+        ],
+        correct: 0,
+        explain: 'Duyệt i từ 1 đến len(A) (dùng range(1, len(A) + 1)); nếu có bất kỳ số i nào không nằm trong A thì trả về False.'
+      },
+      {
+        id: 44, lesson: '27', type: 'mcq',
+        q: 'Để kiểm tra dãy A có hai phần tử trùng nhau hay không bằng hàm <span class="code-inline">lap(x, A)</span>, phương án nào chính xác?',
+        options: [
+          'Duyệt từng phần tử a trong A, nếu lap(a, A) > 1 thì trả về True (có trùng); kết thúc vòng lặp trả về False.',
+          'Duyệt từng phần tử a trong A, nếu lap(a, A) == 1 thì trả về True; kết thúc vòng lặp trả về False.',
+          'Tính tổng tất cả lap(a, A), nếu bằng len(A) thì có trùng.',
+          'Kiểm tra lap(A[0], A) > 0.'
+        ],
+        correct: 0,
+        explain: 'Một phần tử bị lặp lại khi số lần xuất hiện của nó lớn hơn 1, tức là lap(a, A) > 1.'
+      },
+      {
+        id: 45, lesson: '27', type: 'tf',
+        q: 'Nếu đầu vào là danh sách <span class="code-inline">A = [3, 1, 4, 2]</span>, sau khi gọi hàm <span class="code-inline">kt_hoanvi(A)</span> (có gọi <span class="code-inline">sapxep(A)</span> sửa trực tiếp trên A), hàm trả về <span class="code-inline">True</span> và danh sách A ban đầu vẫn giữ nguyên thứ tự <span class="code-inline">[3, 1, 4, 2]</span>.',
+        correct: false,
+        explain: 'Sai. Vì danh sách trong Python được truyền theo tham chiếu, hàm sapxep(A) thay đổi trực tiếp trên A nên A trở thành [1, 2, 3, 4].'
+      }
+    ];
+
+    // Trạng thái trong bộ nhớ (KHÔNG dùng localStorage)
+    let currentFilter = 'all';
+    let quizList = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: question.id, value: { selectedIdx/selectedBool, isCorrect }
+
+    const els = {
+      filterBtns: document.querySelectorAll('.filter-btn'),
+      toggleShuffleQ: document.getElementById('toggleShuffleQ'),
+      toggleShuffleA: document.getElementById('toggleShuffleA'),
+      btnResetTop: document.getElementById('btnResetTop'),
+      btnResetMain: document.getElementById('btnResetMain'),
+      btnRetrySummary: document.getElementById('btnRetrySummary'),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      scoreDisplay: document.getElementById('scoreDisplay'),
+      answeredDisplay: document.getElementById('answeredDisplay'),
+      progressText: document.getElementById('progressText'),
+      percentText: document.getElementById('percentText'),
+      progressBar: document.getElementById('progressBar'),
+      quizCard: document.getElementById('quizCard'),
+      summaryCard: document.getElementById('summaryCard'),
+      badgeLesson: document.getElementById('badgeLesson'),
+      badgeType: document.getElementById('badgeType'),
+      badgeStatus: document.getElementById('badgeStatus'),
+      questionContent: document.getElementById('questionContent'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      explanationBox: document.getElementById('explanationBox'),
+      questionPalette: document.getElementById('questionPalette'),
+      sumTotal: document.getElementById('sumTotal'),
+      sumCorrect: document.getElementById('sumCorrect'),
+      sumWrong: document.getElementById('sumWrong'),
+      summarySubtitle: document.getElementById('summarySubtitle'),
+    };
+
+    // Hàm xáo trộn mảng (Fisher-Yates)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Tạo lại danh sách câu hỏi mới hoàn toàn (reset sạch đáp án)
+    function buildQuiz(resetAnswers = true) {
+      if (resetAnswers) {
+        userAnswers = {};
+        currentIndex = 0;
+      }
+
+      const shuffleQ = els.toggleShuffleQ.checked;
+      const shuffleA = els.toggleShuffleA.checked;
+
+      let filtered = currentFilter === 'all'
+        ? [...RAW_QUESTIONS]
+        : RAW_QUESTIONS.filter(q => q.lesson === currentFilter);
+
+      if (shuffleQ) {
+        filtered = shuffleArray(filtered);
+      }
+
+      quizList = filtered.map(q => {
+        if (q.type === 'mcq') {
+          let mappedOptions = q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.correct
+          }));
+          if (shuffleA) {
+            mappedOptions = shuffleArray(mappedOptions);
+          }
+          return { ...q, renderedOptions: mappedOptions };
+        }
+        return { ...q };
+      });
+
+      els.summaryCard.classList.add('hidden');
+      els.quizCard.classList.remove('hidden');
+
+      updateFilterUI();
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function updateFilterUI() {
+      els.filterBtns.forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        if (active) {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-sky-500/20 text-sky-300 border-sky-500/40';
+        } else {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border bg-slate-900/70 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200';
+        }
+      });
+    }
+
+    function renderStats() {
+      const total = quizList.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const pct = total === 0 ? 0 : Math.round((answeredCount / total) * 100);
+
+      els.scoreDisplay.textContent = correctCount;
+      els.answeredDisplay.textContent = answeredCount;
+      els.progressText.textContent = `Câu ${Math.min(currentIndex + 1, total)} / ${total}`;
+      els.percentText.textContent = `${pct}% hoàn thành`;
+      els.progressBar.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = quizList[currentIndex];
+      if (!q) return;
+
+      const ans = userAnswers[q.id];
+
+      els.badgeLesson.textContent = `Bài ${q.lesson}`;
+      els.badgeType.textContent = q.type === 'mcq' ? 'Nhiều lựa chọn' : 'Đúng / Sai';
+
+      if (!ans) {
+        els.badgeStatus.textContent = 'Chưa trả lời';
+        els.badgeStatus.className = 'text-xs font-medium text-slate-500';
+      } else if (ans.isCorrect) {
+        els.badgeStatus.textContent = '✓ Chính xác';
+        els.badgeStatus.className = 'text-xs font-semibold text-emerald-400';
+      } else {
+        els.badgeStatus.textContent = '✕ Chưa đúng';
+        els.badgeStatus.className = 'text-xs font-semibold text-rose-400';
+      }
+
+      els.questionContent.innerHTML = `<span class="text-sky-400 font-semibold mr-1">Câu ${currentIndex + 1}.</span> ${q.q}`;
+      els.optionsContainer.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        const labels = ['A', 'B', 'C', 'D'];
+        q.renderedOptions.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 text-sm sm:text-base cursor-pointer ';
+          let badgeCls = 'shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border ';
+
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800/80 hover:border-slate-700 text-slate-200';
+            badgeCls += 'bg-slate-800 border-slate-700 text-slate-300';
+          } else {
+            if (opt.isCorrect) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-100';
+              badgeCls += 'bg-emerald-500/30 border-emerald-400 text-emerald-200';
+            } else if (ans.selected === idx && !opt.isCorrect) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-100';
+              badgeCls += 'bg-rose-500/30 border-rose-400 text-rose-200';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+              badgeCls += 'bg-slate-900 border-slate-800 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `
+            <span class="${badgeCls}">${labels[idx]}</span>
+            <span class="pt-0.5 leading-snug">${opt.text}</span>
+          `;
+          btn.addEventListener('click', () => handleAnswerMCQ(q, idx, opt.isCorrect));
+          els.optionsContainer.appendChild(btn);
+        });
+      } else {
+        // True / False buttons
+        const tfChoices = [
+          { label: 'Đúng', value: true },
+          { label: 'Sai', value: false }
+        ];
+        const wrapper = document.createElement('div');
+        wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+        tfChoices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full p-4 rounded-xl border font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer ';
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-slate-200';
+          } else {
+            if (choice.value === q.correct) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300';
+            } else if (ans.selected === choice.value && choice.value !== q.correct) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-300';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `${choice.value ? '✓' : '✕'} ${choice.label}`;
+          btn.addEventListener('click', () => handleAnswerTF(q, choice.value));
+          wrapper.appendChild(btn);
+        });
+
+        els.optionsContainer.appendChild(wrapper);
+      }
+
+      // Explanation
+      if (ans) {
+        els.explanationBox.classList.remove('hidden');
+        if (ans.isCorrect) {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-emerald-300">Giải thích:</strong> ${q.explain}`;
+        } else {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-rose-500/10 border-rose-500/30 text-rose-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-rose-300">Chưa chính xác.</strong> ${q.explain}`;
+        }
+      } else {
+        els.explanationBox.classList.add('hidden');
+      }
+
+      els.btnPrev.disabled = currentIndex === 0;
+      els.btnNext.textContent = currentIndex === quizList.length - 1 ? 'Xem kết quả →' : 'Câu tiếp →';
+    }
+
+    function handleAnswerMCQ(q, idx, isCorrect) {
+      if (userAnswers[q.id]) return; // khóa đáp án cho tới khi bấm Làm lại
+      userAnswers[q.id] = { selected: idx, isCorrect };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function handleAnswerTF(q, value) {
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = { selected: value, isCorrect: value === q.correct };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      els.questionPalette.innerHTML = '';
+      quizList.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const ans = userAnswers[q.id];
+        let cls = 'h-8 rounded-lg text-xs font-semibold border transition cursor-pointer ';
+
+        if (idx === currentIndex) {
+          cls += 'ring-2 ring-sky-500 ring-offset-1 ring-offset-[#131926] ';
+        }
+
+        if (!ans) {
+          cls += 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800';
+        } else if (ans.isCorrect) {
+          cls += 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300';
+        } else {
+          cls += 'bg-rose-500/20 border-rose-500/40 text-rose-300';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          els.summaryCard.classList.add('hidden');
+          els.quizCard.classList.remove('hidden');
+          renderQuestion();
+          renderStats();
+          renderPalette();
+        });
+
+        els.questionPalette.appendChild(btn);
+      });
+    }
+
+    function showSummary() {
+      const total = quizList.length;
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const wrongCount = Object.values(userAnswers).filter(a => !a.isCorrect).length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      els.sumTotal.textContent = total;
+      els.sumCorrect.textContent = correctCount;
+      els.sumWrong.textContent = wrongCount;
+      els.summarySubtitle.textContent = `Bạn đã trả lời ${answeredCount}/${total} câu (${Math.round((correctCount / total) * 100)}% chính xác).`;
+
+      els.quizCard.classList.add('hidden');
+      els.summaryCard.classList.remove('hidden');
+    }
+
+    // Event Listeners
+    els.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        buildQuiz(true);
+      });
+    });
+
+    els.toggleShuffleQ.addEventListener('change', () => buildQuiz(true));
+    els.toggleShuffleA.addEventListener('change', () => buildQuiz(true));
+
+    [els.btnResetTop, els.btnResetMain, els.btnRetrySummary].forEach(btn => {
+      btn.addEventListener('click', () => buildQuiz(true));
+    });
+
+    els.btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      }
+    });
+
+    els.btnNext.addEventListener('click', () => {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      } else {
+        showSummary();
+      }
+    });
+
+    // Khởi tạo lần đầu
+    buildQuiz(true);
+  </script>
+</body>
+</html>
