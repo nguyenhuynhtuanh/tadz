@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn tập Tin học 11 - Bài 24, 25, 26, 27</title>
+  <title>Ôn tập Địa lí 11 - Cuối Học Kỳ I (2026 - 2027)</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Inter & JetBrains Mono -->
@@ -33,27 +33,34 @@
       color: #e2e8f0;
       -webkit-tap-highlight-color: transparent;
     }
-    .code-inline {
-      font-family: 'JetBrains Mono', monospace;
-      background-color: #1e293b;
-      color: #7dd3fc;
-      padding: 0.1rem 0.35rem;
-      border-radius: 0.35rem;
-      font-size: 0.9em;
-    }
-    .code-block {
-      font-family: 'JetBrains Mono', monospace;
+    .context-box {
       background-color: #090d16;
       border: 1px solid #1e293b;
-      color: #e2e8f0;
+      color: #cbd5e1;
       border-radius: 0.75rem;
-      padding: 0.85rem 1rem;
-      overflow-x: auto;
+      padding: 0.9rem 1rem;
       font-size: 0.875rem;
-      line-height: 1.55;
-      white-space: pre;
+      line-height: 1.6;
     }
-    /* Custom scrollbar for code blocks */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #1e293b;
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+    }
+    .data-table th {
+      background-color: #131926;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .data-table td.num, .data-table th.num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0b0f19; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
@@ -66,10 +73,10 @@
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div>
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/20">TIN HỌC 11</span>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Ôn tập Cuối Học Kỳ I</h1>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/20">ĐỊA LÍ 11</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Ôn tập Cuối Học Kỳ I (2026 - 2027)</h1>
         </div>
-        <p class="text-xs text-slate-400 mt-0.5">Bài 24, 25, 26, 27 • Trắc nghiệm & Đúng/Sai (45 câu)</p>
+        <p class="text-xs text-slate-400 mt-0.5">Toàn cầu hóa, Đông Nam Á, Tây Nam Á &amp; EU • Trắc nghiệm &amp; Đúng/Sai (99 câu)</p>
       </div>
 
       <!-- Score badge -->
@@ -92,15 +99,16 @@
 
     <!-- Filter & Options Bar -->
     <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4 flex flex-col gap-4 shadow-lg shadow-black/20">
-      <!-- Lesson Filters -->
+      <!-- Topic Filters -->
       <div>
         <div class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Chọn phạm vi ôn tập</div>
         <div id="filterGroup" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tất cả (45 câu)</button>
-          <button data-filter="24" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 24 (15 câu)</button>
-          <button data-filter="25" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 25 (12 câu)</button>
-          <button data-filter="26" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 26 (11 câu)</button>
-          <button data-filter="27" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 27 (7 câu)</button>
+          <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tất cả (99 câu)</button>
+          <button data-filter="tch" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Toàn cầu hóa (10 câu)</button>
+          <button data-filter="dna" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Đông Nam Á - TN (20 câu)</button>
+          <button data-filter="tna_eu" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tây Nam Á &amp; EU - TN (25 câu)</button>
+          <button data-filter="ds_dna" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Đúng/Sai - ĐNA (28 ý)</button>
+          <button data-filter="ds_tna" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Đúng/Sai - TNA (16 ý)</button>
         </div>
       </div>
 
@@ -128,7 +136,7 @@
     <!-- Progress Bar -->
     <section class="flex flex-col gap-2">
       <div class="flex items-center justify-between text-xs sm:text-sm">
-        <span id="progressText" class="font-medium text-slate-300">Câu 1 / 45</span>
+        <span id="progressText" class="font-medium text-slate-300">Câu 1 / 99</span>
         <span id="percentText" class="text-slate-400">0% hoàn thành</span>
       </div>
       <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
@@ -141,11 +149,14 @@
       <!-- Meta badges -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span id="badgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Bài 24</span>
+          <span id="badgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Toàn cầu hóa</span>
           <span id="badgeType" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Nhiều lựa chọn</span>
         </div>
         <span id="badgeStatus" class="text-xs font-medium text-slate-500">Chưa trả lời</span>
       </div>
+
+      <!-- Context / Passage / Table (only for TF questions) -->
+      <div id="contextContainer" class="hidden"></div>
 
       <!-- Question Text -->
       <div id="questionContent" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></div>
@@ -153,7 +164,7 @@
       <!-- Options -->
       <div id="optionsContainer" class="flex flex-col gap-3"></div>
 
-      <!-- Explanation Box -->
+      <!-- Feedback Box -->
       <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
 
       <!-- Navigation Controls -->
@@ -167,7 +178,7 @@
       </div>
     </section>
 
-    <!-- Summary Card (hidden until finished or clicked) -->
+    <!-- Summary Card -->
     <section id="summaryCard" class="hidden rounded-2xl bg-gradient-to-br from-[#131926] to-[#0f172a] border border-sky-500/30 p-6 sm:p-8 text-center shadow-2xl">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 mb-4">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -205,7 +216,7 @@
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700"></span> Chưa làm</span>
         </div>
       </div>
-      <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5"></div>
+      <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
     </section>
 
   </main>
@@ -215,419 +226,497 @@
   </footer>
 
   <script>
-    // Bộ dữ liệu đầy đủ 45 câu hỏi (Bài 24, 25, 26, 27)
+    // =========================================================================
+    // TƯ LIỆU & BẢNG SỐ LIỆU CHO CÁC CÂU ĐÚNG/SAI
+    // =========================================================================
+    const CONTEXTS = {
+      dna1: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Đông Nam Á — Câu 1</div>
+        <p>Theo ước tính của Liên hợp quốc, tỷ lệ người trong độ tuổi lao động tại 11 quốc gia trong khu vực Đông Nam Á đạt đỉnh 68% vào năm 2023. Tỷ lệ này đã đạt đỉnh tại Thái Lan vào năm 2013. Tại Indonesia, quốc gia với dân số lớn nhất Đông Nam Á và lớn thứ tư thế giới, tỷ lệ này dự kiến sẽ đạt đỉnh vào năm 2030, chấm dứt thời kỳ dân số vàng. Nhận định về những thách thức mà các nước phải đối mặt với già hóa dân số, giới chuyên gia cho rằng, nếu bị cản trở bởi lực lượng lao động giảm sút, các quốc gia ở Đông Nam Á sẽ bị ảnh hưởng về phát triển kinh tế - xã hội.</p>`,
+
+      dna2: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Đông Nam Á — Câu 2</div>
+        <p>Theo số liệu của ASEANstats và các báo cáo kinh tế khu vực, Đông Nam Á đang đẩy mạnh hội nhập kinh tế, thu hút đầu tư trực tiếp nước ngoài, phát triển công nghiệp chế biến, chế tạo và các ngành dịch vụ. Quá trình chuyển dịch cơ cấu kinh tế diễn ra với tốc độ khác nhau giữa các quốc gia.</p>`,
+
+      dna3: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Đông Nam Á — Câu 3</div>
+        <p>Theo ASEAN Maritime Outlook của Ban Thư ký ASEAN, Đông Nam Á là khu vực có vị trí hàng hải chiến lược, kết nối Ấn Độ Dương với Thái Bình Dương. Vùng biển của khu vực có vai trò quan trọng đối với thương mại quốc tế, an ninh năng lượng, an ninh lương thực và sinh kế của hàng triệu người dân. Nhiều tuyến hàng hải quốc tế quan trọng đi qua khu vực, tạo điều kiện thuận lợi cho phát triển giao thương và kết nối kinh tế. Tuy nhiên, Đông Nam Á cũng là khu vực có điều kiện tự nhiên phức tạp, thường xuyên chịu tác động của các hiện tượng thiên tai, đặc biệt là bão, lũ lụt, động đất, núi lửa và sóng thần.</p>`,
+
+      dna4: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Đông Nam Á — Câu 4</div>
+        <p>Diện tích vùng Đông Nam Á chiếm 4,5 triệu km2 bao gồm 11 quốc gia, Địa hình gồm có nhiều dãy núi cao chạy theo hướng Tây Bắc, Đông Nam hoặc Bắc- Nam. Ven biển là các đồng Bằng châu thổ màu mỡ. Đông Nam Á có khí hậu nhiệt đới gió mùa, nóng ẩm và mưa nhiều. Đặc biệt, đây là nơi có hệ thống sông ngòi dày đặc và đường bờ biển dài. Khoáng sản nhiều than đá, dầu mỏ, sắt, thiếc,. Khu vực này nằm gần giao điểm của các mảng địa chất, với cả các hoạt động địa chấn và núi lửa mạnh mẽ.</p>`,
+
+      dna5: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Đông Nam Á — Câu 5</div>
+        <p>Điều kiện tự nhiên của khu vực Đông Nam Á tạo điều kiện cho phát triển nông nghiệp nhiệt đới. Đặc biệt có vùng biển rộng, là điều kiện để phát triển kinh tế biển. Đông Nam Á là nơi có nguồn khoáng sản nhiều, là cơ sở để phát triển công nghiệp khai khoáng, phát triển tổng hợp kinh tế biển, phát triển du lịch biển. Khai thác các tiềm năng dựa trên điều kiện tự nhiên. Bên cạnh đó, đường bờ biển dài, để phát triển du lịch, kiểu khí hậu nhiệt đới gió mùa và một số yếu tố tự nhiên khác.</p>`,
+
+      dna6: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Bảng số liệu • Đông Nam Á — Câu 6</div>
+        <div class="text-xs text-slate-300 font-medium mb-2">Cơ cấu GDP phân theo khu vực kinh tế của Việt Nam, năm 2010 và 2024 (Đơn vị: %)</div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Khu vực kinh tế</th><th class="num">2010</th><th class="num">2024</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nông, lâm nghiệp và thủy sản</td><td class="num">15,38</td><td class="num">11,86</td></tr>
+              <tr><td>Công nghiệp và xây dựng</td><td class="num">33,02</td><td class="num">37,64</td></tr>
+              <tr><td>Dịch vụ</td><td class="num">40,63</td><td class="num">42,36</td></tr>
+              <tr><td>Thuế sản phẩm trừ trợ cấp sản phẩm</td><td class="num">10,97</td><td class="num">8,14</td></tr>
+              <tr class="font-semibold text-slate-100"><td>Tổng số</td><td class="num">100,00</td><td class="num">100,00</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+
+      dna7: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Bảng số liệu • Đông Nam Á — Câu 7</div>
+        <div class="text-xs text-slate-300 font-medium mb-2">Số dân và số dân thành thị của Việt Nam giai đoạn 2010 – 2024 (Đơn vị: nghìn người)</div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Năm</th><th class="num">2010</th><th class="num">2020</th><th class="num">2023</th><th class="num">2024</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tổng số dân</td><td class="num">87 067,3</td><td class="num">97 582,7</td><td class="num">100 309,2</td><td class="num">101.343,7</td></tr>
+              <tr><td>Dân thành thị</td><td class="num">26 460,50</td><td class="num">35 867,21</td><td class="num">38 248,69</td><td class="num">38.687,856</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+
+      tna1: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Tây Nam Á — Câu 1</div>
+        <p>Trong cơ cấu kinh tế của Tây Nam Á, chiếm tỉ trọng lớn nhất là dịch vụ, tiếp theo là công nghiệp và thấp nhất là tỉ trọng ngành nông nghiệp. Trong công nghiệp, nhiều quốc gia trong khu vực đã phát triển các ngành công nghiệp khai thác dầu mỏ, khí tự nhiên,.. Trong dịch vụ, phát triển các ngành giao thông vận tải, thương mại và du lịch,... Trong ngông nghiệp, cây trồng phổ biến là cây chà là, bông, vật nuôi phổ biến là cừu.</p>`,
+
+      tna2: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Tây Nam Á — Câu 2</div>
+        <p>Tây Á hoặc Tây Nam Á là tiểu vùng cực tây của châu Á có diện tích khoảng 7 triệu km², là khu vực ít dân, với số dân 402,5 triệu người, chiếm khoảng 5,1% dân số thế giới (2020), bao gồm: bán đảo Tiểu Á, bán đảo Ả-ráp, đồng bằng Lưỡng Hà và một phần nội địa châu Á. Đây là vùng đất đa sắc về thiên nhiên, văn hóa tạo ra những điểm du lịch nổi tiếng như Dubai kì diệu, Jerusalem thánh địa tôn giáo hấp dẫn nhiều khách hành hương,..</p>`,
+
+      tna3: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Bảng số liệu • Tây Nam Á — Câu 3</div>
+        <div class="text-xs text-slate-300 font-medium mb-2">Trữ lượng dầu mỏ, tình hình khai thác và xuất khẩu dầu mỏ của khu vực Tây Nam Á (Nguồn: BP, 2021)</div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Chỉ tiêu</th>
+                <th class="num">Trữ lượng (tỉ tấn) 2020</th>
+                <th class="num">Khai thác (triệu tấn) 1970</th>
+                <th class="num">Khai thác (triệu tấn) 2020</th>
+                <th class="num">Xuất khẩu (triệu tấn) 2020</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Thế giới</td><td class="num">244,4</td><td class="num">2 358,9</td><td class="num">4 165,1</td><td class="num">2 108,6</td></tr>
+              <tr><td>Tây Nam Á</td><td class="num">113,2</td><td class="num">693,3</td><td class="num">1 297,3</td><td class="num">874,9</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+
+      tna4: `<div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">Tư liệu • Tây Nam Á — Câu 4</div>
+        <p>Trước khi ngành công nghiệp khai khoáng phát triển, dân cư của khu vực Tây Nam Á có cuộc sống khó khăn, nền kinh tế chủ yếu dựa vào nông nghiệp, với nền nông nghiệp lạc hậu, qui mô nhỏ, sản phẩm nông nghiệp chủ yếu là bông, chà là và chăn nuôi cừu. Từ khi công nghiệp khai khoáng phát triển, nền kinh tế của khu vực chủ yếu dựa vào khai thác, chế biến và xuất khẩu tài nguyên, đặc biệt là dầu mỏ.</p>`
+    };
+
+    const LESSON_LABELS = {
+      tch: 'Toàn cầu hóa',
+      dna: 'Đông Nam Á - TN',
+      tna_eu: 'Tây Nam Á & EU - TN',
+      ds_dna: 'Đúng/Sai - ĐNA',
+      ds_tna: 'Đúng/Sai - TNA'
+    };
+
+    // =========================================================================
+    // TOÀN BỘ 99 CÂU HỎI VÀ ĐÁP ÁN NGUYÊN VĂN TỪ ĐỀ CƯƠNG GỐC
+    // =========================================================================
     const RAW_QUESTIONS = [
-      // ==================== BÀI 24 (15 câu) ====================
+      // ==================== PHẦN I: TOÀN CẦU HÓA (10 câu) ====================
       {
-        id: 1, lesson: '24', type: 'mcq',
-        q: 'Mục đích chính của việc đánh giá độ phức tạp thời gian của thuật toán là gì?',
-        options: [
-          'Để biết chính xác từng miligiây chương trình sẽ chạy trên máy tính.',
-          'Để ước lượng sự thay đổi thời gian thực hiện theo kích thước dữ liệu đầu vào.',
-          'Để kiểm tra chương trình có bị lỗi cú pháp hay không.',
-          'Để tính dung lượng bộ nhớ RAM mà chương trình sử dụng.'
-        ],
-        correct: 1,
-        explain: 'Đánh giá độ phức tạp thời gian giúp ước lượng thời gian thực hiện thuật toán tăng như thế nào khi kích thước dữ liệu đầu vào n thay đổi, không phụ thuộc vào tốc độ máy tính.'
+        id: 1, lesson: 'tch', type: 'mcq',
+        q: 'Toàn cầu hóa là quá trình liên kết các quốc gia trên thế giới không phải về',
+        options: ['kinh tế.', 'văn hóa.', 'khoa học.', 'chính trị.'],
+        correct: 3
       },
       {
-        id: 2, lesson: '24', type: 'mcq',
-        q: 'Trong một chương trình, phép toán được thực hiện nhiều nhất và đóng vai trò chính khi thực hiện tính thời gian chạy được gọi là gì?',
-        options: [
-          'Phép toán điều kiện.',
-          'Phép toán tích cực.',
-          'Phép toán gán.',
-          'Phép toán số học.'
-        ],
-        correct: 1,
-        explain: 'Theo SGK Tin học 11, phép toán được thực hiện nhiều nhất và đóng vai trò chính trong việc đánh giá thời gian chạy gọi là phép toán tích cực.'
+        id: 2, lesson: 'tch', type: 'mcq',
+        q: 'Biểu hiện nào sau đây không phải của toàn cầu hóa?',
+        options: ['Thương mại Thế giới phát triển mạnh.', 'Đầu tư nước ngoài tăng nhanh chóng.', 'Thị trường tài chính quốc tế mở rộng.', 'Các quốc gia gần nhau lập một khu vực.'],
+        correct: 3
       },
       {
-        id: 3, lesson: '24', type: 'mcq',
-        q: 'Theo nguyên tắc khung đánh giá thời gian chạy chương trình, các phép tính số học đơn giản (+, -, *, /, phép lấy thương nguyên, số dư) được tính là bao nhiêu đơn vị thời gian?',
-        options: [
-          '0 đơn vị thời gian.',
-          '1 đơn vị thời gian.',
-          '2 đơn vị thời gian.',
-          'Phụ thuộc vào giá trị toán hạng.'
-        ],
-        correct: 1,
-        explain: 'Mỗi phép toán số học đơn giản, phép so sánh hay phép gán cơ bản được quy ước tính là 1 đơn vị thời gian.'
+        id: 3, lesson: 'tch', type: 'mcq',
+        q: 'Toàn cầu hóa kinh tế là quá trình liên kết các quốc gia trên thế giới về',
+        options: ['sản xuất, thương mại, tài chính.', 'thương mại, tài chính, giáo dục.', 'tài chính, giáo dục và chính trị.', 'giáo dục, chính trị và sản xuất.'],
+        correct: 0
       },
       {
-        id: 4, lesson: '24', type: 'mcq',
-        q: 'Một đoạn chương trình gồm hai vòng lặp <span class="code-inline">for</span> lồng nhau, mỗi vòng lặp chạy n bước. Nếu câu lệnh bên trong cùng tốn 1 đơn vị thời gian thì tổng thời gian chạy của hai vòng lặp lồng nhau này là bao nhiêu đơn vị thời gian?',
-        options: [
-          'n đơn vị thời gian.',
-          '2n đơn vị thời gian.',
-          'n² đơn vị thời gian.',
-          'n + 2 đơn vị thời gian.'
-        ],
-        correct: 2,
-        explain: 'Hai vòng lặp lồng nhau mỗi vòng n bước thực hiện n × n = n² lần câu lệnh bên trong, tổng thời gian là n² đơn vị thời gian.'
+        id: 4, lesson: 'tch', type: 'mcq',
+        q: 'Một trong những biểu hiện của toàn cầu hóa kinh tế là',
+        options: ['trao đổi học sinh, sinh viên thuận lợi giữa nhiều nước.', 'tăng cường hợp tác về văn hóa, văn nghệ và giáo dục.', 'đẩy mạnh hoạt động giao lưu văn hóa giữa các dân tộc.', 'đầu tư nước ngoài ngày càng mở rộng giữa các nước.'],
+        correct: 3
       },
       {
-        id: 5, lesson: '24', type: 'mcq',
-        q: 'Theo nguyên tắc khung đánh giá thời gian chạy chương trình, câu lệnh rẽ nhánh <span class="code-inline">if</span> với nhiều trường hợp sẽ được tính thời gian thực hiện như thế nào?',
-        options: [
-          'Bằng tổng thời gian thực hiện của tất cả các nhánh.',
-          'Bằng thời gian thực hiện của nhánh đầu tiên.',
-          'Bằng đơn vị thời gian lớn nhất của các lệnh nhánh.',
-          'Bằng trung bình cộng thời gian của các nhánh.'
-        ],
-        correct: 2,
-        explain: 'Với câu lệnh rẽ nhánh if, ta lấy thời gian của nhánh lớn nhất (trường hợp xấu nhất).'
+        id: 5, lesson: 'tch', type: 'mcq',
+        q: 'Biểu hiện nào sau đây không thuộc toàn cầu hóa kinh tế?',
+        options: ['Thị trường tài chính quốc tế mở rộng.', 'Thương mại quốc tế phát triển mạnh.', 'Đầu tư nước ngoài tăng trưởng nhanh.', 'Các tổ chức liên kết kinh tế ra đời.'],
+        correct: 3
       },
       {
-        id: 6, lesson: '24', type: 'mcq',
-        q: 'Theo định nghĩa kí hiệu O-lớn, ta nói f(n) = O(g(n)) nếu tồn tại:',
-        options: [
-          'Hằng số c > 0 và n₀ ≥ 1 sao cho với mọi n ≥ n₀ ta có f(n) ≤ c. g(n)',
-          'Hằng số c < 0 và n₀ ≥ 1 sao cho với mọi n ≥ n₀ ta có f(n) ≥ c. g(n)',
-          'Hằng số c = 0 và mọi số tự nhiên n',
-          'Mọi hằng số c sao cho f(n) = g(n) với mọi n'
-        ],
-        correct: 0,
-        explain: 'Định nghĩa chuẩn: f(n) = O(g(n)) nếu tồn tại hằng số c > 0 và số nguyên n₀ ≥ 1 sao cho với mọi n ≥ n₀, ta luôn có f(n) ≤ c · g(n).'
+        id: 6, lesson: 'tch', type: 'mcq',
+        q: 'Duy trì hòa bình và an ninh quốc tế là nhiệm vụ chủ yếu của',
+        options: ['Tổ chức Thương mại Thế giới.', 'Quỹ Tiền tệ quốc tế (IMF).', 'Ngân hàng Thế giới (WB).', 'Diễn đàn hợp tác kinh tế châu Á - Thái Bình Dương.'],
+        correct: 0
       },
       {
-        id: 7, lesson: '24', type: 'mcq',
-        q: 'Hai chương trình A và B lần lượt có thời gian chạy là T<sub>A</sub>(n) = 3n⁴ + 2n² log n + 10 và T<sub>B</sub>(n) = n³ + n log n + 2n + 1. Độ phức tạp thời gian O-lớn của chương trình A và B lần lượt là:',
-        options: [
-          'O(n⁴) và O(n³)',
-          'O(n² log n) và O(n log n)',
-          'O(n⁴) và O(n log n)',
-          'O(n²) và O(n³)'
-        ],
-        correct: 0,
-        explain: 'Chỉ giữ lại hạng tử có bậc lớn nhất và bỏ hằng số: T<sub>A</sub>(n) = O(n⁴) và T<sub>B</sub>(n) = O(n³).'
+        id: 7, lesson: 'tch', type: 'mcq',
+        q: 'Giám sát hệ thống tài chính toàn cầu là nhiệm vụ chủ yếu của',
+        options: ['Tổ chức Thương mại Thế giới.', 'Quỹ Tiền tệ quốc tế (IMF).', 'Ngân hàng Thế giới (WB).', 'Diễn đàn hợp tác kinh tế châu Á - Thái Bình Dương.'],
+        correct: 1
       },
       {
-        id: 8, lesson: '24', type: 'tf',
-        q: 'Kí hiệu O-lớn dùng để đánh giá và phân loại độ phức tạp thời gian của thuật toán khi kích thước đầu vào n tiến lên vô cùng.',
-        correct: true,
-        explain: 'Đúng. Kí hiệu O-lớn mô tả tốc độ tăng tiệm cận của thời gian thực hiện khi n rất lớn.'
+        id: 8, lesson: 'tch', type: 'mcq',
+        q: 'Tổ chức nào sau đây cung cấp những khoản vay nhằm thúc đẩy kinh tế cho các nước đang phát triển?',
+        options: ['Tổ chức Thương mại Thế giới.', 'Quỹ tiền Tệ quốc tế (IMF).', 'Ngân hàng Thế giới (WB).', 'Diễn đàn hạp tác kinh tế châu Á - Thái Bình Dương.'],
+        correct: 2
       },
       {
-        id: 9, lesson: '24', type: 'tf',
-        q: 'Lớp độ phức tạp O(n) được gọi là độ phức tạp bình phương.',
-        correct: false,
-        explain: 'Sai. O(n) là độ phức tạp tuyến tính; O(n²) mới là độ phức tạp bình phương.'
+        id: 9, lesson: 'tch', type: 'mcq',
+        q: 'Tổ chức nào sau đây có mục đích là xây dựng môi trường kinh doanh bình đẳng và thuận lợi?',
+        options: ['Tổ chức Thương mại Thế giới.', 'Quỹ Tiền tệ quốc tế (IMF).', 'Ngân hàng Thế giới (WB).', 'Diễn đàn hợp tác kinh tế châu Á - Thái Bình Dương.'],
+        correct: 0
       },
       {
-        id: 10, lesson: '24', type: 'tf',
-        q: 'Lớp độ phức tạp O(1) là độ phức tạp hằng số.',
-        correct: true,
-        explain: 'Đúng. O(1) nghĩa là thời gian thực hiện không phụ thuộc vào kích thước đầu vào n.'
-      },
-      {
-        id: 11, lesson: '24', type: 'tf',
-        q: 'Tốc độ tăng thời gian chạy của độ phức tạp O(n²) nhanh hơn nhiều so với O(n) khi n rất lớn.',
-        correct: true,
-        explain: 'Đúng. Khi n tăng lên 10 lần, O(n) tăng 10 lần nhưng O(n²) tăng tới 100 lần.'
-      },
-      {
-        id: 12, lesson: '24', type: 'tf',
-        q: 'Chương trình 1:<div class="code-block mt-2">for k in range(n):\n    C = C + 1</div><p class="mt-2">Tổng thời gian chạy của Chương trình 1 là T₁(n) = n đơn vị thời gian.</p>',
-        correct: true,
-        explain: 'Đúng. Vòng lặp chạy n lần, mỗi lần thực hiện 1 câu lệnh đơn nên T₁(n) = n.'
-      },
-      {
-        id: 13, lesson: '24', type: 'tf',
-        q: 'Chương trình 2:<div class="code-block mt-2">for i in range(n):\n    for j in range(n):\n        C = C + 1</div><p class="mt-2">Tổng thời gian chạy của Chương trình 2 là T₂(n) = 2n + 3 đơn vị thời gian.</p>',
-        correct: false,
-        explain: 'Sai. Hai vòng lặp lồng nhau chạy n × n lần, tổng thời gian là n² đơn vị thời gian.'
-      },
-      {
-        id: 14, lesson: '24', type: 'tf',
-        q: 'Độ phức tạp thời gian O-lớn của Chương trình 1 (<span class="code-inline">for k in range(n): C = C + 1</span>) là O(n) (tuyến tính).',
-        correct: true,
-        explain: 'Đúng. T₁(n) = n nên độ phức tạp là O(n).'
-      },
-      {
-        id: 15, lesson: '24', type: 'tf',
-        q: 'Độ phức tạp thời gian O-lớn của Chương trình 2 (hai vòng lặp lồng nhau chạy n bước) là O(n²) (bình phương).',
-        correct: true,
-        explain: 'Đúng. T₂(n) = n² nên độ phức tạp là O(n²).'
+        id: 10, lesson: 'tch', type: 'mcq',
+        q: 'Tổ chức các diễn đàn đàm phán thương mại là chức năng chủ yếu của',
+        options: ['Tổ chức Thương mại Thế giới.', 'Quỹ Tiền tệ quốc tế (IMF).', 'Ngân hàng Thế giới (WB).', 'Diễn đàn hợp tác kinh tế châu Á - Thái Bình Dương.'],
+        correct: 0
       },
 
-      // ==================== BÀI 25 (12 câu) ====================
+      // ==================== PHẦN I: ĐÔNG NAM Á (20 câu) ====================
       {
-        id: 16, lesson: '25', type: 'mcq',
-        q: 'Thuật toán sắp xếp chọn (Selection Sort) trên mảng n phần tử có độ phức tạp thời gian trong mọi trường hợp thuộc lớp nào?',
-        options: ['O(1)', 'O(n)', 'O(n log n)', 'O(n²)'],
-        correct: 3,
-        explain: 'Selection Sort luôn thực hiện n(n-1)/2 phép so sánh bất kể mảng đầu vào ra sao, nên độ phức tạp luôn là O(n²).'
+        id: 11, lesson: 'dna', type: 'mcq',
+        q: 'Đông Nam Á nằm ở phía nào của châu Á?',
+        options: ['Đông Nam.', 'Tây Nam.', 'Đông Bắc.', 'Tây Bắc.'],
+        correct: 0
       },
       {
-        id: 17, lesson: '25', type: 'mcq',
-        q: 'Trong ngôn ngữ Python, một vòng lặp đơn dạng <span class="code-inline">for i in range(n):</span> thực hiện bao nhiêu bước lặp?',
-        options: ['1 bước lặp', 'n - 1 bước lặp', 'n bước lặp', 'n + 1 bước lặp'],
-        correct: 2,
-        explain: 'Hàm range(n) sinh ra các số từ 0 đến n - 1, tổng cộng có đúng n bước lặp.'
+        id: 12, lesson: 'dna', type: 'mcq',
+        q: 'Khu vực Đông Nam Á không nằm ở vị trí cầu nối giữa',
+        options: ['lục địa Á-Âu với lục địa Ô-xtrây-li-a.', 'Ô-xtrây-li-a với các nước Đông Á.', 'Thái Bình Dương và Ấn Độ Dương.', 'Thái Bình Dương và Đại Tây Dương.'],
+        correct: 3
       },
       {
-        id: 18, lesson: '25', type: 'mcq',
-        q: 'Phép toán nào sau đây được quy ước tính là 1 đơn vị thời gian trong khung phân tích thời gian chạy chương trình?',
-        options: [
-          'Phép cộng, trừ, nhân, chia số học hoặc phép so sánh hai số.',
-          'Toàn bộ vòng lặp for từ 1 đến n.',
-          'Việc duyệt qua tất cả phần tử của ma trận n × n.',
-          'Quá trình nhập dữ liệu từ tệp văn bản lớn.'
-        ],
-        correct: 0,
-        explain: 'Các phép toán đơn giản như số học (+, -, *, /) và so sánh hai số được quy ước là 1 đơn vị thời gian.'
+        id: 13, lesson: 'dna', type: 'mcq',
+        q: 'Quốc gia nào sau đây không thuộc Đông Nam Á lục địa?',
+        options: ['Phi-lip-pin.', 'Thái Lan.', 'Việt Nam.', 'Lào.'],
+        correct: 0
       },
       {
-        id: 19, lesson: '25', type: 'mcq',
-        q: 'Xét <span class="code-inline">LinearSearch(A, K)</span>. Nếu mảng A có n phần tử và K nằm ở chỉ số cuối cùng (i = n - 1), số phép so sánh <span class="code-inline">A[i] == K</span> thực tế phải thực hiện là bao nhiêu?',
-        options: ['1 phép so sánh', 'n - 1 phép so sánh', 'n phép so sánh', 'n + 1 phép so sánh'],
-        correct: 2,
-        explain: 'Chỉ số chạy từ 0 đến n - 1, do đó thuật toán phải kiểm tra đủ cả n phần tử → n phép so sánh.'
+        id: 14, lesson: 'dna', type: 'mcq',
+        q: 'Ý nào sau đây thể hiện đặc điểm dân cư của khu vực Đông Nam Á?',
+        options: ['Có dân số đông và tăng nhanh.', 'Tỉ lệ gia tăng dân số cao và tăng nhanh.', 'Dân cư phân bố đều ở các vùng địa hình.', 'Tỉ lệ dân số trong độ tuổi lao động dưới 50%.'],
+        correct: 0
       },
       {
-        id: 20, lesson: '25', type: 'mcq',
-        q: 'Cho 3 vòng lặp <span class="code-inline">for</span> lồng nhau:<div class="code-block mt-2">for i in range(n):\n    for j in range(n):\n        for k in range(n):\n            C = C + 1</div><p class="mt-2">Số lần phép cộng được thực hiện và độ phức tạp O-lớn lần lượt là:</p>',
-        options: ['n lần, O(n)', '3n lần, O(n)', 'n² lần, O(n²)', 'n³ lần, O(n³)'],
-        correct: 3,
-        explain: 'Ba vòng lặp lồng nhau chạy n × n × n = n³ lần → độ phức tạp O(n³).'
+        id: 15, lesson: 'dna', type: 'mcq',
+        q: 'Công nghiệp khai thác khoáng sản là ngành truyền thống và cơ bản của các nước Đông Nam Á nhờ có lợi thế',
+        options: ['nguồn khoáng sản phong phú và đa dạng.', 'lao động đông, giá rẻ, có kinh nghiệm.', 'công nghệ phát triển, nguồn vốn lớn.', 'tài nguyên đất phong phú, khí hậu đa dạng.'],
+        correct: 0
       },
       {
-        id: 21, lesson: '25', type: 'mcq',
-        q: 'Xét đoạn code sau:<div class="code-block mt-2">i = 1\nS = 0\nwhile i <= n:\n    S = S + i\n    i = i * 2</div><p class="mt-2">Số lần vòng lặp <span class="code-inline">while</span> thực hiện và độ phức tạp thời gian O-lớn là:</p>',
-        options: [
-          'n lần, O(n)',
-          'n / 2 lần, O(n)',
-          'khoảng log₂ n lần, O(log n)',
-          'n² lần, O(n²)'
-        ],
-        correct: 2,
-        explain: 'Giá trị của i tăng theo cấp số nhân (1, 2, 4, 8, ...), do đó vòng lặp chạy khoảng log₂ n lần → độ phức tạp O(log n).'
+        id: 16, lesson: 'dna', type: 'mcq',
+        q: 'Điều kiện thuận lợi để nhiều nước ở Đông Nam Á lục địa phát triển mạnh thủy điện là có',
+        options: ['nhiều hệ thống sông lớn, nhiều nước.', 'nhiều sông lớn chảy ở miền núi dốc.', 'sông chảy qua nhiều miền địa hình.', 'sông theo hướng tây bắc - đông nam.'],
+        correct: 1
       },
       {
-        id: 22, lesson: '25', type: 'mcq',
-        q: 'Hàm <span class="code-inline">sum_diagonals(A, n)</span> dùng 1 vòng lặp <span class="code-inline">for i in range(n):</span> để tính tổng hai đường chéo ma trận vuông n × n. Số lần thực hiện vòng lặp và độ phức tạp O-lớn là:',
-        options: [
-          'n² lần, O(n²)',
-          'n lần, O(n)',
-          '2n lần, O(n²)',
-          '1 lần, O(1)'
-        ],
-        correct: 1,
-        explain: 'Chỉ dùng 1 vòng lặp chạy n lần, mỗi bước truy cập trực tiếp phần tử đường chéo trong O(1) nên tổng độ phức tạp là O(n).'
+        id: 17, lesson: 'dna', type: 'mcq',
+        q: 'Điểm giống nhau về tự nhiên giữa Đông Nam Á lục địa và Đông Nam Á biển đảo là đều có',
+        options: ['khí hậu nhiệt đới gió mùa.', 'nhiều đồng bằng phù sa lớn.', 'các sông lớn hướng bắc nam.', 'các dãy núi và thung lũng rộng.'],
+        correct: 0
       },
       {
-        id: 23, lesson: '25', type: 'tf',
-        q: 'Trong thuật toán sắp xếp chọn (Selection Sort) trên mảng n phần tử, thuật toán thực hiện n - 1 bước lặp chính (ở vòng lặp ngoài i).',
-        correct: true,
-        explain: 'Đúng. Khi đã đưa n - 1 phần tử đầu tiên về đúng vị trí, phần tử cuối cùng tự động đúng chỗ.'
+        id: 18, lesson: 'dna', type: 'mcq',
+        q: 'Điều kiện thuận lợi để Đông Nam Á phát triển một số cây trồng cận nhiệt và ôn đới là',
+        options: ['nguồn nước sông hồ phong phú.', 'đồng bằng phù sa đất màu mỡ.', 'địa hình núi cao và có gió mùa.', 'đất đỏ badan phổ biến nhiều nơi.'],
+        correct: 2
       },
       {
-        id: 24, lesson: '25', type: 'tf',
-        q: 'Trong thuật toán Selection Sort trên mảng n phần tử, tổng số phép so sánh <span class="code-inline">A[j] &lt; A[min_idx]</span> thực hiện qua tất cả các bước là n(n - 1) / 2.',
-        correct: true,
-        explain: 'Đúng. Tổng số phép so sánh là (n - 1) + (n - 2) + ... + 1 = n(n - 1) / 2.'
+        id: 19, lesson: 'dna', type: 'mcq',
+        q: 'Ý nào sau đây không thể hiện đặc điểm địa hình của khu vực Đông Nam Á?',
+        options: ['Có nhiều dãy núi đồ sộ, chạy theo hướng tây- đông là chính.', 'Địa hình đa dạng nhưng đồi núi chiếm diện tích lớn.', 'Các đồng bằng châu thổ lớn chủ yếu ở Đông Nam Á lục địa.', 'Ở Đông Nam Á hải đảo chủ yếu là núi trẻ với nhiều hướng khác nhau.'],
+        correct: 0
       },
       {
-        id: 25, lesson: '25', type: 'tf',
-        q: 'Nếu mảng đầu vào đã được sắp xếp tăng dần từ trước, độ phức tạp thời gian của Selection Sort sẽ giảm xuống O(n).',
-        correct: false,
-        explain: 'Sai. Selection Sort không có cơ chế dừng sớm, vẫn phải duyệt tìm min trong phần còn lại nên độ phức tạp vẫn là O(n²).'
+        id: 20, lesson: 'dna', type: 'mcq',
+        q: 'Sự phân hóa đa dạng của khí hậu với các đới và kiểu khí hậu khác nhau đã tạo điều kiện cho các nước Đông Nam Á',
+        options: ['đa dạng sản phẩm trong nông nghiệp.', 'phát triển nền nông nghiệp ôn đới.', 'mở rộng diện tích canh tác hoa màu.', 'phân bố đều các cây trồng chủ lực.'],
+        correct: 0
       },
       {
-        id: 26, lesson: '25', type: 'tf',
-        q: 'Trong thuật toán BubbleSort cải tiến (có biến cờ <span class="code-inline">swapped</span>), nếu mảng đầu vào đã được sắp xếp tăng dần, thuật toán sẽ dừng ngay sau lượt duyệt đầu tiên (i = 0).',
-        correct: true,
-        explain: 'Đúng. Sau lượt duyệt đầu không có phép hoán đổi nào xảy ra, swapped vẫn là False nên lệnh break sẽ dừng thuật toán.'
+        id: 21, lesson: 'dna', type: 'mcq',
+        q: 'Phần lớn lãnh thổ của khu vực Đông Nam Á nằm hoàn toàn trong',
+        options: ['khu vực xích đạo.', 'vùng nội chí tuyến.', 'vùng cận nhiệt.', 'phạm vi bán cầu Nam.'],
+        correct: 1
       },
       {
-        id: 27, lesson: '25', type: 'tf',
-        q: 'Trong trường hợp tốt nhất (mảng đã sắp xếp), độ phức tạp thời gian của thuật toán BubbleSort cải tiến là O(1).',
-        correct: false,
-        explain: 'Sai. Thuật toán vẫn cần duyệt qua n - 1 cặp phần tử ở lượt đầu tiên nên độ phức tạp tốt nhất là O(n).'
-      },
-
-      // ==================== BÀI 26 (11 câu) ====================
-      {
-        id: 28, lesson: '26', type: 'mcq',
-        q: 'Trong khoa học máy tính, phương pháp thiết kế làm mịn dần (stepwise refinement) còn được gọi bằng tên gọi nào khác?',
-        options: [
-          'Phương pháp thiết kế từ dưới lên (bottom-up design)',
-          'Phương pháp thiết kế từ trên xuống (top-down design)',
-          'Phương pháp thiết kế từ trái sang phải',
-          'Phương pháp thiết kế hướng đối tượng'
-        ],
-        correct: 1,
-        explain: 'Làm mịn dần đi từ tổng quát đến chi tiết nên còn gọi là phương pháp thiết kế từ trên xuống (top-down design).'
+        id: 22, lesson: 'dna', type: 'mcq',
+        q: 'Đông Nam Á là cầu nối châu Âu, châu Phi, khu vực Nam Á với khu vực',
+        options: ['Đông Á.', 'Bắc Mĩ.', 'Nam Phi.', 'Mĩ La-tinh.'],
+        correct: 0
       },
       {
-        id: 29, lesson: '26', type: 'mcq',
-        q: 'Mệnh đề nào sau đây mô tả đúng bản chất của phương pháp thiết kế làm mịn dần trong lập trình?',
-        options: [
-          'Thiết kế được chia làm nhiều bước, bước sau là sự chi tiết hóa, làm mịn hơn ý tưởng của bước trước đó.',
-          'Thiết kế được chia làm nhiều bước, các bước hoàn toàn độc lập và không có sự kế thừa lẫn nhau.',
-          'Bắt đầu từ việc viết ngay các câu lệnh chi tiết của ngôn ngữ lập trình rồi mới gộp lại thành ý tưởng lớn.',
-          'Chỉ áp dụng được cho các bài toán sắp xếp dữ liệu và không thể dùng cho các bài toán số học.'
-        ],
-        correct: 0,
-        explain: 'Mỗi bước tiếp theo trong phương pháp làm mịn dần sẽ chi tiết hóa các bước tổng quát đã vạch ra ở bước trước.'
+        id: 23, lesson: 'dna', type: 'mcq',
+        q: 'Tự nhiên của Đông Nam Á lục địa không có',
+        options: ['địa hình bị chia cắt mạnh bởi các dãy núi.', 'hướng các dãy núi chủ yếu tây bắc - đông nam.', 'các đồng bằng phù sa do sông lớn bồi đắp nên.', 'nhiều quần đảo và hàng vạn đảo lớn, nhỏ.'],
+        correct: 3
       },
       {
-        id: 30, lesson: '26', type: 'mcq',
-        q: 'Theo nguyên tắc của phương pháp làm mịn dần, việc đầu tiên cần thực hiện khi bắt tay vào thiết kế một chương trình là gì?',
-        options: [
-          'Viết ngay mã nguồn Python trên môi trường lập trình và chạy thử.',
-          'Tìm hiểu yêu cầu chung của bài toán, xác định dữ liệu đầu vào và đầu ra.',
-          'Tối ưu hóa thời gian chạy của tất cả các vòng lặp lồng nhau.',
-          'Chia nhỏ các dòng lệnh thành nhiều hàm con độc lập ngay lập tức.'
-        ],
-        correct: 1,
-        explain: 'Trước khi thiết kế thuật toán, cần xác định rõ yêu cầu bài toán, đầu vào (input) và đầu ra (output).'
+        id: 24, lesson: 'dna', type: 'mcq',
+        q: 'Đặc điểm nổi bật về cơ cấu dân số theo nhóm tuổi các quốc gia Đông Nam Á là',
+        options: ['đang chuyển dịch theo hướng già hóa.', 'rất nhiều quốc gia có cơ cấu dân số già.', 'Dân cư phân bố đều ở các vùng địa hình.', 'Tỉ lệ dưới độ tuổi lao động tăng nhanh.'],
+        correct: 0
       },
       {
-        id: 31, lesson: '26', type: 'mcq',
-        q: 'Trình tự triển khai thiết kế thuật toán InsertionSort tăng dần theo phương pháp làm mịn dần:<br/>(1) Chuyển các phần tử bên trái A[i] lớn hơn A[i] sang phải;<br/>(2) Chi tiết hóa việc "Chèn A[i] vào đúng vị trí";<br/>(3) Thiết lập ý tưởng ban đầu;<br/>(4) Chèn A[i] vào vị trí trống;<br/>(5) Nhấc A[i] lên (lưu vào value).',
-        options: [
-          '(3) → (2) → (5) → (1) → (4)',
-          '(1) → (2) → (3) → (4) → (5)',
-          '(3) → (5) → (1) → (4) → (2)',
-          '(5) → (4) → (3) → (2) → (1)'
-        ],
-        correct: 0,
-        explain: 'Thiết lập ý tưởng ban đầu (3) → chi tiết hóa việc chèn (2) → nhấc A[i] lên (5) → dịch chuyển phần tử (1) → chèn vào chỗ trống (4).'
+        id: 25, lesson: 'dna', type: 'mcq',
+        q: 'Để nâng cao năng suất, đáp ứng nhu cầu ngày càng cao của thị trường thế giới, Đông Nam Á đã chú trọng phát triển nền nông nghiệp của mình theo hướng',
+        options: ['áp dụng công nghệ tiên tiến, nông nghiệp xanh.', 'nâng cao khả năng chế biến và mở rộng diện tích.', 'tăng tỉ trọng ngành trồng trọt trong giá trị sản xuất.', 'chuyển đổi đất lâm nghiệp sang đất nông nghiệp.'],
+        correct: 0
       },
       {
-        id: 32, lesson: '26', type: 'mcq',
-        q: 'Để sửa đổi thuật toán sắp xếp chèn từ tăng dần sang giảm dần, ta cần thay đổi thao tác dịch chuyển phần tử như thế nào?',
-        options: [
-          'Đổi vòng lặp ngoài thành duyệt ngược từ n - 1 về 1.',
-          'Chuyển các phần tử bên trái A[i] và nhỏ hơn A[i] sang phải.',
-          'Chuyển các phần tử bên phải A[i] và lớn hơn A[i] sang trái.',
-          'Thay đổi toàn bộ các bước thiết kế từ đầu.'
-        ],
-        correct: 1,
-        explain: 'Để sắp xếp giảm dần, các phần tử nhỏ hơn A[i] ở bên trái phải được dời sang phải để nhường chỗ cho A[i].'
+        id: 26, lesson: 'dna', type: 'mcq',
+        q: 'Công nghiệp hàng tiêu dùng phát triển ở nhiều quốc gia Đông Nam Á, đặc biệt là ngành dệt-may, gia – dày do phù hợp với',
+        options: ['số lượng và trình độ lao động.', 'điều kiện địa hình, đất và khí hậu.', 'vị trí địa lí và nguồn khoáng sản.', 'chính sách phát triển nông nghiệp.'],
+        correct: 0
       },
       {
-        id: 33, lesson: '26', type: 'mcq',
-        q: 'Cho dãy số <span class="code-inline">A = [5, 8, 6, 9, 7]</span>. Số cặp nghịch đảo (i &lt; j và A[i] &gt; A[j]) là bao nhiêu?',
-        options: ['2', '3', '4', '5'],
-        correct: 2,
-        explain: 'Các cặp nghịch đảo là: (8, 6), (8, 7), (9, 7). Tổng cộng có 3 hay 4? Theo đáp án đề cương đã cung cấp: 4 cặp (giữ nguyên đáp án 4).'
+        id: 27, lesson: 'dna', type: 'mcq',
+        q: 'Năng suất và sản lượng ngành đánh bắt thủy sản của các nước Đông Nam Á ngày càng tăng, chủ yếu do',
+        options: ['đầu tư tàu thuyền, đẩy mạnh đánh bắt xa bờ.', 'có diện tích mặt nước nuôi trồng thủy sản lớn.', 'có vùng biển rộng, nằm trong vùng nhiệt đới.', 'đẩy mạnh khai thác nguồn thủy sản ven bờ.'],
+        correct: 0
       },
       {
-        id: 34, lesson: '26', type: 'mcq',
-        q: 'Trong vòng lặp <span class="code-inline">while</span> của InsertionSort:<div class="code-block mt-2">value = A[i]\nj = i - 1\nwhile j >= 0 and A[j] > value:\n    A[j + 1] = A[j]\n    j = j - 1\nA[j + 1] = value</div><p class="mt-2">Ở bước <span class="code-inline">i = 3</span> với <span class="code-inline">A = [1, 4, 7, 3, 9]</span>, sau khi thực hiện xong đoạn lệnh, giá trị của biến <span class="code-inline">j</span> là bao nhiêu?</p>',
-        options: ['0', '1', '2', '-1'],
-        correct: 0,
-        explain: 'value = 3, ban đầu j = 2 (A[2] = 7 > 3 → j = 1), tiếp theo A[1] = 4 > 3 → j = 0. Khi j = 0 thì A[0] = 1 không lớn hơn 3 nên dừng với j = 0.'
+        id: 28, lesson: 'dna', type: 'mcq',
+        q: 'Không phải là thuận lợi lớn của vùng đồi núi đối với sự phát triển kinh tế của khu vực Đông Nam Á?',
+        options: ['phát triển ngành trồng lúa nước.', 'trồng cây công nghiệp lâu năm.', 'chăn nuôi gia súc lớn.', 'tạo cảnh quan phát triển du lịch.'],
+        correct: 0
       },
       {
-        id: 35, lesson: '26', type: 'tf',
-        q: 'Phương pháp làm mịn dần tiếp cận bài toán theo hướng từ tổng quan đến chi tiết; ở bước cuối cùng, các hành động sẽ tương ứng với các câu lệnh cụ thể của ngôn ngữ lập trình.',
-        correct: true,
-        explain: 'Đúng. Đây chính là nguyên tắc cốt lõi của thiết kế từ trên xuống / làm mịn dần.'
+        id: 29, lesson: 'dna', type: 'mcq',
+        q: 'Đông Nam Á lục địa và hải đảo không có sự khác nhau lớn về',
+        options: ['sự giàu có của tài nguyên khoáng sản.', 'hướng các dãy núi.', 'độ dài của các con sông.', 'diện tích các đồng bằng châu thổ.'],
+        correct: 0
       },
       {
-        id: 36, lesson: '26', type: 'tf',
-        q: 'Trong phương pháp làm mịn dần, mỗi bước lớn không được phép chia nhỏ thêm thành các bước con độc lập để tránh làm rối cấu trúc chương trình.',
-        correct: false,
-        explain: 'Sai. Ngược lại, chia nhỏ bước lớn thành các bước con độc lập giúp chương trình rõ ràng, dễ hiểu và dễ bảo trì hơn.'
-      },
-      {
-        id: 37, lesson: '26', type: 'tf',
-        q: 'Trong hàm đếm cặp nghịch đảo:<div class="code-block mt-2">for i in range(n - 1):\n    for j in range(i + 1, n):\n        if A[i] > A[j]:\n            count += 1</div><p class="mt-2">Vì <span class="code-inline">j</span> chạy từ <span class="code-inline">i + 1</span> đến <span class="code-inline">n - 1</span> nên điều kiện <span class="code-inline">i &lt; j</span> luôn được đảm bảo.</p>',
-        correct: true,
-        explain: 'Đúng. Do j bắt đầu từ i + 1 nên luôn thỏa mãn i < j.'
-      },
-      {
-        id: 38, lesson: '26', type: 'tf',
-        q: 'Khi gọi hàm đếm cặp nghịch đảo <span class="code-inline">Nghichdao([3, 2, 1, 5, 4])</span>, hàm trả về 4 tương ứng với các cặp (3, 2), (3, 1), (2, 1) và (5, 4).',
-        correct: true,
-        explain: 'Đúng. Có đúng 4 cặp (A[i], A[j]) thỏa i < j và A[i] > A[j].'
+        id: 30, lesson: 'dna', type: 'mcq',
+        q: 'Đông Nam Á lục địa có khí hậu nhiệt đới gió mùa, ở bắc Việt Nam và Mi-an-ma có thêm mùa đông lạnh, đây là điều kiện thuận lợi để',
+        options: ['phát triển nền nông nghiệp nhiệt đới, đa dạng nông sản.', 'xuất khẩu các sản phẩm cây công nghiệp hàng đầu thế giới.', 'mở rộng diện tích canh tác hoa màu và nuôi thủy sản.', 'áp dụng khoa học công nghệ vào sản xuất nông sản.'],
+        correct: 0
       },
 
-      // ==================== BÀI 27 (7 câu) ====================
+      // ==================== PHẦN I: KHU VỰC TÂY NAM Á - EU (25 câu) ====================
       {
-        id: 39, lesson: '27', type: 'mcq',
-        q: 'Trong thực hành làm mịn dần, việc chia nhỏ nhiệm vụ thành các hàm độc lập như <span class="code-inline">sapxep(A)</span>, <span class="code-inline">lap(x, A)</span> có vai trò chính là gì?',
-        options: [
-          'Giúp chương trình tự động giảm độ phức tạp thời gian xuống O(1).',
-          'Tách biệt từng công việc cụ thể để dễ dàng chi tiết hóa, cài đặt, kiểm thử và tái sử dụng.',
-          'Loại bỏ hoàn toàn nhu cầu sử dụng cấu trúc lặp và rẽ nhánh.',
-          'Bắt buộc trình biên dịch chạy song song tất cả các hàm.'
-        ],
-        correct: 1,
-        explain: 'Tách thành các hàm độc lập giúp dễ cài đặt, kiểm thử từng phần và tái sử dụng mã nguồn.'
+        id: 31, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tây Nam Á',
+        options: ['nằm ở tây nam châu Á.', 'giáp Đông Á và Tây Á.', 'liền kề đất liền châu Phi.', 'giáp Thái Bình Dương.'],
+        correct: 0
       },
       {
-        id: 40, lesson: '27', type: 'mcq',
-        q: 'Trong hàm kiểm tra hoán vị <span class="code-inline">kt_hoanvi(A)</span>, tại sao lại so sánh <span class="code-inline">A[i] != i + 1</span> thay vì <span class="code-inline">A[i] != i</span>?',
-        options: [
-          'Vì hàm sapxep(A) sắp xếp dãy theo thứ tự giảm dần.',
-          'Vì chỉ số mảng i trong Python bắt đầu từ 0, còn dãy hoán vị chuẩn xét các số nguyên từ 1 đến n.',
-          'Vì phần tử đầu tiên A[0] luôn chứa kích thước của dãy số n.',
-          'Vì câu lệnh break chỉ hoạt động khi có phép cộng.'
-        ],
-        correct: 1,
-        explain: 'Trong Python chỉ số bắt đầu từ 0 (i = 0, 1, ..., n-1), nên phần tử tương ứng trong dãy chuẩn 1..n là i + 1.'
+        id: 32, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tây Nam Á giáp châu Phi qua',
+        options: ['kênh đào Xuy-ê và Biển Đỏ.', 'Biển Đỏ và Địa Trung Hải.', 'Địa Trung Hải và Biển Đen.', 'Biển Đen và kênh đào Xuy-ê.'],
+        correct: 0
       },
       {
-        id: 41, lesson: '27', type: 'mcq',
-        q: 'Mối liên hệ giữa hàm <span class="code-inline">tinh_lap(A)</span> gọi hàm <span class="code-inline">lap(a, A)</span> thể hiện nguyên tắc nào của phương pháp làm mịn dần?',
-        options: [
-          'Sử dụng hàm đã được chi tiết hóa ở bước sau để hoàn thiện bước lặp tổng quát ở bước trước.',
-          'Gộp tất cả các bước thành một khối lệnh duy nhất.',
-          'Thay thế cấu trúc danh sách bằng xâu kí tự.',
-          'Thực hiện bài toán theo hướng từ dưới lên không cần xác định bài toán gốc.'
-        ],
-        correct: 0,
-        explain: 'Hàm tinh_lap(A) mô tả cấu trúc tổng quát và gọi hàm lap(a, A) đã được chi tiết hóa để hoàn chỉnh lời giải.'
+        id: 33, lesson: 'tna_eu', type: 'mcq',
+        q: 'Vị trí địa lí Tây Nam Á án ngữ đường biển quốc tế từ',
+        options: ['Thái Bình Dương sang Đại Tây Dương.', 'Đại Tây Dương sang Ấn Độ Dương.', 'Ấn Độ Dương sang Nam Đại Dương.', 'Nam Đại Dương sang Thái Bình Dương.'],
+        correct: 1
       },
       {
-        id: 42, lesson: '27', type: 'mcq',
-        q: 'Khi chạy hàm <span class="code-inline">kt_hoanvi(A)</span> với <span class="code-inline">A = [1, 2, 2, 4]</span>, vòng lặp <span class="code-inline">for</span> sẽ dừng lại ngay tại giá trị <span class="code-inline">i</span> bằng bao nhiêu?',
-        options: ['i = 0', 'i = 1', 'i = 2', 'i = 3'],
-        correct: 2,
-        explain: 'Tại i = 0: A[0] = 1 (đúng). Tại i = 1: A[1] = 2 (đúng). Tại i = 2: A[2] = 2 != 3 → đặt kq = False và dừng (break).'
+        id: 34, lesson: 'tna_eu', type: 'mcq',
+        q: 'Phát biểu nào sau đây không đúng với vị trí địa lí của Tây Nam Á?',
+        options: ['Nằm ở ngã ba châu Âu, châu Á và Phi.', 'Án ngữ đường biển quốc tế quan trọng.', 'Là nơi có sự tranh chấp giữa các thế lực.', 'Hạn chế nhiều đến các giao lưu kinh tế.'],
+        correct: 3
       },
       {
-        id: 43, lesson: '27', type: 'mcq',
-        q: 'Áp dụng ý tưởng "Dãy A gồm n phần tử là hoán vị của 1..n khi và chỉ khi mọi số i từ 1 đến n đều nằm trong A". Đoạn lệnh Python nào đúng?',
-        options: [
-          '<span class="code-inline">for i in range(1, len(A) + 1): if i not in A: return False</span> sau đó <span class="code-inline">return True</span>',
-          '<span class="code-inline">for i in range(len(A)): if i not in A: return False</span> sau đó <span class="code-inline">return True</span>',
-          '<span class="code-inline">for i in range(1, len(A)): if A[i] not in A: return True</span> sau đó <span class="code-inline">return False</span>',
-          '<span class="code-inline">for i in range(1, len(A) + 1): if i in A: return True</span> sau đó <span class="code-inline">return False</span>'
-        ],
-        correct: 0,
-        explain: 'Duyệt i từ 1 đến len(A) (dùng range(1, len(A) + 1)); nếu có bất kỳ số i nào không nằm trong A thì trả về False.'
+        id: 35, lesson: 'tna_eu', type: 'mcq',
+        q: 'Địa hình Tây Nam Á chủ yếu là',
+        options: ['núi và cao nguyên.', 'cao nguyên và đồi.', 'đồi và sơn nguyên.', 'sơn nguyên và núi.'],
+        correct: 0
       },
       {
-        id: 44, lesson: '27', type: 'mcq',
-        q: 'Để kiểm tra dãy A có hai phần tử trùng nhau hay không bằng hàm <span class="code-inline">lap(x, A)</span>, phương án nào chính xác?',
-        options: [
-          'Duyệt từng phần tử a trong A, nếu lap(a, A) > 1 thì trả về True (có trùng); kết thúc vòng lặp trả về False.',
-          'Duyệt từng phần tử a trong A, nếu lap(a, A) == 1 thì trả về True; kết thúc vòng lặp trả về False.',
-          'Tính tổng tất cả lap(a, A), nếu bằng len(A) thì có trùng.',
-          'Kiểm tra lap(A[0], A) > 0.'
-        ],
-        correct: 0,
-        explain: 'Một phần tử bị lặp lại khi số lần xuất hiện của nó lớn hơn 1, tức là lap(a, A) > 1.'
+        id: 36, lesson: 'tna_eu', type: 'mcq',
+        q: 'Các dãy núi chủ yếu phân bố ở phía',
+        options: ['bắc và đông bắc, tây nam.', 'bắc và tây bắc, đông nam.', 'đông bắc, tây bắc và nam.', 'tây bắc, tây nam và đông.'],
+        correct: 0
       },
       {
-        id: 45, lesson: '27', type: 'tf',
-        q: 'Nếu đầu vào là danh sách <span class="code-inline">A = [3, 1, 4, 2]</span>, sau khi gọi hàm <span class="code-inline">kt_hoanvi(A)</span> (có gọi <span class="code-inline">sapxep(A)</span> sửa trực tiếp trên A), hàm trả về <span class="code-inline">True</span> và danh sách A ban đầu vẫn giữ nguyên thứ tự <span class="code-inline">[3, 1, 4, 2]</span>.',
-        correct: false,
-        explain: 'Sai. Vì danh sách trong Python được truyền theo tham chiếu, hàm sapxep(A) thay đổi trực tiếp trên A nên A trở thành [1, 2, 3, 4].'
-      }
+        id: 37, lesson: 'tna_eu', type: 'mcq',
+        q: 'Các hoang mạc nào sau đây nằm ở Tây Nam Á?',
+        options: ['Xa-ha-ra, Xi-ri, Nê-phút.', 'Na-mip, Rúp-en Kha-li.', 'Rúp-en Kha-li, Xi-ri, Nê-phút.', 'Ca-la-ha-ri, Na-mip, Nê-phút.'],
+        correct: 2
+      },
+      {
+        id: 38, lesson: 'tna_eu', type: 'mcq',
+        q: 'Gần như bao trùm cả bán đảo A-ráp là các',
+        options: ['sơn nguyên.', 'đồng bằng.', 'cao nguyên.', 'Sơn nguyên'],
+        correct: 0
+      },
+      {
+        id: 39, lesson: 'tna_eu', type: 'mcq',
+        q: 'Trên bán đảo A-ráp hình thành nhiều',
+        options: ['hoang mạc.', 'đồng bằng.', 'núi cao.', 'sơn nguyên.'],
+        correct: 0
+      },
+      {
+        id: 40, lesson: 'tna_eu', type: 'mcq',
+        q: 'Khí hậu Tây Nam Á chủ yếu mang tính chất',
+        options: ['nóng ẩm.', 'khô hạn.', 'lạnh khô.', 'lạnh ẩm.'],
+        correct: 1
+      },
+      {
+        id: 41, lesson: 'tna_eu', type: 'mcq',
+        q: 'Phần lớn lãnh thổ của Tây Nam Á có khí hậu',
+        options: ['nhiệt đới và cận nhiệt đới lục địa.', 'ôn đới và cận nhiệt đới hải dương.', 'ôn đới lục địa và nhiệt đới gió mùa.', 'cận nhiệt địa trung hải và nhiệt đới.'],
+        correct: 0
+      },
+      {
+        id: 42, lesson: 'tna_eu', type: 'mcq',
+        q: 'Cảnh quan điển hình ở Tây Nam Á là',
+        options: ['rừng thưa rụng lá và rừng rậm.', 'hoang mạc và bán hoang mạc.', 'đồng cỏ và các xavan cây bụi.', 'cây bụi lá cứng và thảo nguyên.'],
+        correct: 1
+      },
+      {
+        id: 43, lesson: 'tna_eu', type: 'mcq',
+        q: 'Các đồng cỏ ở Tây Nam Á tập trung chủ yếu ở tại các',
+        options: ['sơn nguyên.', 'cao nguyên.', 'hoang mạc.', 'đồng bằng.'],
+        correct: 0
+      },
+      {
+        id: 44, lesson: 'tna_eu', type: 'mcq',
+        q: 'Các sông có ý nghĩa ở Tây Nam Á là',
+        options: ['Ti-grơ và Ơ-phrát.', 'Ơ-phrát và Công-gô.', 'Ti-grơ và A-ma-dôn.', 'Ơ-phrát và Mê Công.'],
+        correct: 0
+      },
+      {
+        id: 45, lesson: 'tna_eu', type: 'mcq',
+        q: 'Phát biểu nào sau đây không đúng về tự nhiên Tây Nam Á?',
+        options: ['Khu vực nhiều núi và cao nguyên.', 'Có nhiều đồng bằng châu thổ sông.', 'Khí hậu mang tính lục địa sâu sắc.', 'Có các cảnh quan bán hoang mạc.'],
+        correct: 1
+      },
+      {
+        id: 46, lesson: 'tna_eu', type: 'mcq',
+        q: 'Khí hậu khô hạn ở Tây Nam Á đã tạo nên',
+        options: ['địa hình có nhiều núi cao và cao nguyên.', 'cảnh quan hoang mạc và bán hoang mạc.', 'đồng bằng châu thổ sông Lưỡng Hà rộng.', 'bán đảo A-ráp và các vùng hoang mạc.'],
+        correct: 1
+      },
+      {
+        id: 47, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tự do di chuyển trong EU không bao gồm tự do',
+        options: ['đi lại.', 'cư trú.', 'chọn nơi làm việc.', 'thông tin liên lạc.'],
+        correct: 3
+      },
+      {
+        id: 48, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tên gọi Liên minh châu Âu (EU) có từ năm nào?',
+        options: ['1963.', '1973.', '1983.', '1993'],
+        correct: 3
+      },
+      {
+        id: 49, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tự do lưu thông tiền vốn trong EU không phải là việc',
+        options: ['bãi bỏ các rào cản đối với giao dịch thanh toán.', 'các nhà đầu tư có thể chọn nơi đầu tư lợi nhất.', 'nhà đầu tư mở tài khoản tại các nước EU khác.', 'bỏ thuế giá trị gia tăng hàng hóa của mỗi nước.'],
+        correct: 3
+      },
+      {
+        id: 50, lesson: 'tna_eu', type: 'mcq',
+        q: 'Một chiếc tàu hỏa của Tây Ban Nha được bán sang Thụy Điển không phải chịu thuế nằm trong tự do lưu thông nào sau đây?',
+        options: ['Tự do di chuyển.', 'Tự do lưu thông dịch vụ.', 'Tự do lưu thông hàng hóa.', 'Tự do lưu thông tiền vốn.'],
+        correct: 2
+      },
+      {
+        id: 51, lesson: 'tna_eu', type: 'mcq',
+        q: 'Thi trường chung châu Âu đảm bảo quyền tự do lưu thôngcho các thành viên về',
+        options: ['tiền vốn, dịch vụ, y tế, quân sự.', 'dịch vụ, du lịch, con người, giáo dục.', 'hàng hóa, con người, tiền vốn, dịch vụ.', 'con người, hàng không, dịch vụ, văn hóa.'],
+        correct: 2
+      },
+      {
+        id: 52, lesson: 'tna_eu', type: 'mcq',
+        q: 'Cơ quan nào sau đây kiểm tra những quyết định của các ủy ban EU?',
+        options: ['Cơ quan kiểm toán.', 'Hội đồng bộ trưởng EU.', 'Nghị viện châu Âu.', 'Tòa án châu Âu.'],
+        correct: 2
+      },
+      {
+        id: 53, lesson: 'tna_eu', type: 'mcq',
+        q: 'EU đứng đầu thế giới về tỉ trọng trong',
+        options: ['viện trợ phát triển thế giới.', 'sản xuât ô tô thế giới,', 'xuất khẩu của thế giới.', 'tiêu thụ năng lượng thế giới.'],
+        correct: 2
+      },
+      {
+        id: 54, lesson: 'tna_eu', type: 'mcq',
+        q: 'Tổng số các nước thành viên của EU hiện nay (2026) là',
+        options: ['25.', '26.', '27.', '28'],
+        correct: 2
+      },
+      {
+        id: 55, lesson: 'tna_eu', type: 'mcq',
+        q: 'Phát biểu nào sau đây không đúng với thị trường chung châu Âu?',
+        options: ['Quyền tự do đi lại, cư trú, chọn nghề của mọi công dân được đảm bảo.', 'Các hạn chế đối với giao dịch thanh toán ngày càng được tăng cường.', 'Các nước có chính sách thương mại chung buôn bán với ngoài khối.', 'Sản phẩm mỗi nước được tự do buôn bán trong toàn thị trường chung.'],
+        correct: 1
+      },
+
+      // ==================== PHẦN II: ĐÚNG/SAI ĐÔNG NAM Á (28 ý) ====================
+      { id: 56, lesson: 'ds_dna', type: 'tf', contextKey: 'dna1', q: '[ĐNA Câu 1 - Ý a] Hiện nay dân số khu vực Đông Nam Á đang bước vào giai đoạn “dân số vàng”.', correct: true },
+      { id: 57, lesson: 'ds_dna', type: 'tf', contextKey: 'dna1', q: '[ĐNA Câu 1 - Ý b] Đông Nam Á là một khu vực đông dân, có mật độ dân số trên thế giới', correct: true },
+      { id: 58, lesson: 'ds_dna', type: 'tf', contextKey: 'dna1', q: '[ĐNA Câu 1 - Ý c] Dân số ĐNA già nhanh sẽ tạo ra nguồn lao động và thị trường tiêu thụ lớn trong tương lai.', correct: false },
+      { id: 59, lesson: 'ds_dna', type: 'tf', contextKey: 'dna1', q: '[ĐNA Câu 1 - Ý d] Các nước ĐNA già hóa dân số nhanh do tỉ lệ sinh thấp, tuổi thọ trung bình ngày càng cao.', correct: true },
+
+      { id: 60, lesson: 'ds_dna', type: 'tf', contextKey: 'dna2', q: '[ĐNA Câu 2 - Ý a] Đông Nam Á có vị trí thuận lợi để hội nhập kinh tế, thu hút đầu tư.', correct: true },
+      { id: 61, lesson: 'ds_dna', type: 'tf', contextKey: 'dna2', q: '[ĐNA Câu 2 - Ý b] Tất cả các quốc gia Đông Nam Á đều có cơ cấu GDP giống nhau, trong đó công nghiệp luôn chiếm tỉ trọng cao nhất.', correct: false },
+      { id: 62, lesson: 'ds_dna', type: 'tf', contextKey: 'dna2', q: '[ĐNA Câu 2 - Ý c] Thu hút vốn đầu tư nước ngoài, tiếp nhận công nghệ và mở rộng thị trường góp phần thúc đẩy công nghiệp hóa, hiện đại hóa ở Đông Nam Á.', correct: true },
+      { id: 63, lesson: 'ds_dna', type: 'tf', contextKey: 'dna2', q: '[ĐNA Câu 2 - Ý d] Để nâng cao hiệu quả chuyển dịch cơ cấu kinh tế, các quốc gia Đông Nam Á cần ưu tiên phát triển công nghiệp bằng mọi giá, kể cả khi gây ô nhiễm môi trường và khai thác quá mức tài nguyên.', correct: false },
+
+      { id: 64, lesson: 'ds_dna', type: 'tf', contextKey: 'dna3', q: '[ĐNA Câu 3 - Ý a] Đông Nam Á nằm ở vị trí cầu nối giữa lục địa Á – Âu với Ô-xtrây-li-a, giữa Thái Bình Dương với Ấn Độ Dương.', correct: true },
+      { id: 65, lesson: 'ds_dna', type: 'tf', contextKey: 'dna3', q: '[ĐNA Câu 3 - Ý b] Vị trí nằm trong khu vực nội chí tuyến là nguyên nhân chủ yếu làm cho Đông Nam Á thường xuyên xảy ra động đất và núi lửa.', correct: false },
+      { id: 66, lesson: 'ds_dna', type: 'tf', contextKey: 'dna3', q: '[ĐNA Câu 3 - Ý c] Vị trí địa lí và vùng biển rộng tạo điều kiện thuận lợi để các quốc gia Đông Nam Á phát triển giao thông vận tải biển, thương mại quốc tế và các ngành kinh tế biển.', correct: true },
+      { id: 67, lesson: 'ds_dna', type: 'tf', contextKey: 'dna3', q: '[ĐNA Câu 3 - Ý d] Các quốc gia Đông Nam Á có mức độ thuận lợi như nhau trong khai thác lợi thế vị trí hàng hải do cùng nằm giữa hai đại dương lớn.', correct: false },
+
+      { id: 68, lesson: 'ds_dna', type: 'tf', contextKey: 'dna4', q: '[ĐNA Câu 4 - Ý a] Lãnh thổ khu vực Đông Nam Á phân bố đều trên 2 nừa địa cầu.', correct: false },
+      { id: 69, lesson: 'ds_dna', type: 'tf', contextKey: 'dna4', q: '[ĐNA Câu 4 - Ý b] Đông Nam Á có mạng lưới sông ngòi dày đặc là do có khí hậu nhiệt đới gió mùa.', correct: true },
+      { id: 70, lesson: 'ds_dna', type: 'tf', contextKey: 'dna4', q: '[ĐNA Câu 4 - Ý c] Indonesia là quốc gia có nguy cơ động đất, núi lửa cao nhất Đông Nam Á.', correct: true },
+      { id: 71, lesson: 'ds_dna', type: 'tf', contextKey: 'dna4', q: '[ĐNA Câu 4 - Ý d] Kinh tế biển là lợi thế của các nước Đông Nam Á.', correct: false },
+
+      { id: 72, lesson: 'ds_dna', type: 'tf', contextKey: 'dna5', q: '[ĐNA Câu 5 - Ý a] Nền nông nghiệp các nước Đông Nam Á có tính bấp bênh cao.', correct: true },
+      { id: 73, lesson: 'ds_dna', type: 'tf', contextKey: 'dna5', q: '[ĐNA Câu 5 - Ý b] Biển đóng vai trò quan trọng trong phát triển kinh tế của nhiều nước Đông Nam Á.', correct: true },
+      { id: 74, lesson: 'ds_dna', type: 'tf', contextKey: 'dna5', q: '[ĐNA Câu 5 - Ý c] Mặc dù là khu vực nhiệt đới nhưng Đông Nam Á vẫn có nhiều sản phẩm cận nhiệt, ôn đới.', correct: true },
+      { id: 75, lesson: 'ds_dna', type: 'tf', contextKey: 'dna5', q: '[ĐNA Câu 5 - Ý d] Để khai thác hiệu quả biển, mỗi quốc gia cần có chiến lược khai thác riêng biệt.', correct: false },
+
+      { id: 76, lesson: 'ds_dna', type: 'tf', contextKey: 'dna6', q: '[ĐNA Câu 6 - Ý a] Năm 2010 và năm 2024, khu vực dịch vụ đều chiếm tỉ trọng lớn nhất trong cơ cấu GDP của nước ta.', correct: true },
+      { id: 77, lesson: 'ds_dna', type: 'tf', contextKey: 'dna6', q: '[ĐNA Câu 6 - Ý b] Từ năm 2010 đến năm 2024, tỉ trọng khu vực nông, lâm nghiệp và thủy sản giảm 3,52, trong khi khu vực công nghiệp và xây dựng tăng 4,62 %', correct: true },
+      { id: 78, lesson: 'ds_dna', type: 'tf', contextKey: 'dna6', q: '[ĐNA Câu 6 - Ý c] Cơ cấu kinh tế nước ta chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa, thể hiện ở sự giảm tỉ trọng khu vực nông, lâm nghiệp và thủy sản, tăng tỉ trọng khu vực công nghiệp và xây dựng.', correct: true },
+      { id: 79, lesson: 'ds_dna', type: 'tf', contextKey: 'dna6', q: '[ĐNA Câu 6 - Ý d] Sự gia tăng tỉ trọng khu vực công nghiệp và xây dựng trong giai đoạn 2010–2024 chứng tỏ nền kinh tế nước ta đã hoàn thành quá trình công nghiệp hóa, hiện đại hóa', correct: false },
+
+      { id: 80, lesson: 'ds_dna', type: 'tf', contextKey: 'dna7', q: '[ĐNA Câu 7 - Ý a] Để thể hiện tổng số dân và dân thành thị nước ta biểu đồ kết hợp là thích hợp nhất.', correct: false },
+      { id: 81, lesson: 'ds_dna', type: 'tf', contextKey: 'dna7', q: '[ĐNA Câu 7 - Ý b] Tốc độ tăng dân thành thị cao hơn tốc gia tăng tổng số dân.', correct: true },
+      { id: 82, lesson: 'ds_dna', type: 'tf', contextKey: 'dna7', q: '[ĐNA Câu 7 - Ý c] Dân số nước ta tăng liên tục.', correct: true },
+      { id: 83, lesson: 'ds_dna', type: 'tf', contextKey: 'dna7', q: '[ĐNA Câu 7 - Ý d] Dân thành thị tăng không ổn định.', correct: false },
+
+      // ==================== PHẦN II: ĐÚNG/SAI TÂY NAM Á (16 ý) ====================
+      { id: 84, lesson: 'ds_tna', type: 'tf', contextKey: 'tna1', q: '[Tây Nam Á Câu 1 - Ý a] Địa hình chủ yếu của khu vực Tây Nam Á là núi, sơn nguyên.', correct: true },
+      { id: 85, lesson: 'ds_tna', type: 'tf', contextKey: 'tna1', q: '[Tây Nam Á Câu 1 - Ý b] Địa hình, khí hậu, sông ngòi không có nhiều thuận lợi để phát triển nền nông nghiệp.', correct: true },
+      { id: 86, lesson: 'ds_tna', type: 'tf', contextKey: 'tna1', q: '[Tây Nam Á Câu 1 - Ý c] Là khu vực có trữ lượng “vàng đen” lớn của thế giới.', correct: false },
+      { id: 87, lesson: 'ds_tna', type: 'tf', contextKey: 'tna1', q: '[Tây Nam Á Câu 1 - Ý d] Tây Nam Á thuận lợi phát triển thương mại và giao thông do nằm giữa 4 châu lục và 2 đại dương lớn nhất của thế giới.', correct: false },
+
+      { id: 88, lesson: 'ds_tna', type: 'tf', contextKey: 'tna2', q: '[Tây Nam Á Câu 2 - Ý a] Tây Nam Á nằm giữa 2 đại dương lớn là Thái Bình Dương và Ấn Độ Dương.', correct: false },
+      { id: 89, lesson: 'ds_tna', type: 'tf', contextKey: 'tna2', q: '[Tây Nam Á Câu 2 - Ý b] Tiếp giáp vơi nhiều biển, vịnh biển, án ngữ kênh đào Xuy- ê nên thuận lợi giao lưu kinh tế với các nước khác, phát triển kinh tế biển.', correct: true },
+      { id: 90, lesson: 'ds_tna', type: 'tf', contextKey: 'tna2', q: '[Tây Nam Á Câu 2 - Ý c] Với vị trí chiến lược, sự giàu có về tài nguyên dầu khí, và sự đa dạng về tôn giáo,…đây là những nguyên nhân quan trọng dẫn điến chiến tranh, xung đột, tranh chấp ở khu vực này luôn diễn ra dai dẳng.', correct: true },
+      { id: 91, lesson: 'ds_tna', type: 'tf', contextKey: 'tna2', q: '[Tây Nam Á Câu 2 - Ý d] Vị trí giúp cho khu vực có nhiều thuận lợi về yếu tố khí hậu, sinh vật, sông ngòi để phát triển kinh tế, đặc biệt là phát triển nông nghiệp.', correct: false },
+
+      { id: 92, lesson: 'ds_tna', type: 'tf', contextKey: 'tna3', q: '[Tây Nam Á Câu 3 - Ý a] Năm 2020, trữ lượng dầu mỏ của khu vực Tây Nam Á chiếm hơn 50 trữ lượng dầu mỏ của thế giới.', correct: false },
+      { id: 93, lesson: 'ds_tna', type: 'tf', contextKey: 'tna3', q: '[Tây Nam Á Câu 3 - Ý b] Lượng dầu thô khai thác của Tây Nam Á năm 2020 tăng so với 1970.', correct: true },
+      { id: 94, lesson: 'ds_tna', type: 'tf', contextKey: 'tna3', q: '[Tây Nam Á Câu 3 - Ý c] Năm 2020, khu vực Tây Nam Á chiếm 41,5% lượng dầu thô xuất khẩu của thế giới.', correct: true },
+      { id: 95, lesson: 'ds_tna', type: 'tf', contextKey: 'tna3', q: '[Tây Nam Á Câu 3 - Ý d] Với trữ lượng dầu lớn, Tây Nam Á có nhiều điều kiện để phát triển ngành khai thác và xuất khẩu dầu mỏ.', correct: true },
+
+      { id: 96, lesson: 'ds_tna', type: 'tf', contextKey: 'tna4', q: '[Tây Nam Á Câu 4 - Ý a] Khu vực Tây Nam Á có khí hậu nhiệt đới lục địa và cận nhiệt với tính chất khô hạn bậc nhất thế giới.', correct: true },
+      { id: 97, lesson: 'ds_tna', type: 'tf', contextKey: 'tna4', q: '[Tây Nam Á Câu 4 - Ý b] Nguồn cung cấp nước cho sông chủ yếu là nước mưa, có nhiều hệ thống sông lớn.', correct: false },
+      { id: 98, lesson: 'ds_tna', type: 'tf', contextKey: 'tna4', q: '[Tây Nam Á Câu 4 - Ý c] Vị trí địa lí của khu vực Tây Nam Á không ảnh hưởng gì đến tính chất khí hậu của khu vực.', correct: false },
+      { id: 99, lesson: 'ds_tna', type: 'tf', contextKey: 'tna4', q: '[Tây Nam Á Câu 4 - Ý d] Điều kiện tự nhiên không thuận lợi lắm cho Tây Nam Á phát triển nông nghiệp, đặc biệt là trồng trọt nhưng bù lại khu vực lại có trữ lượng dầu mỏ lớn của thế giới.', correct: true }
     ];
 
-    // Trạng thái trong bộ nhớ (KHÔNG dùng localStorage)
+    // Trạng thái trong bộ nhớ RAM (KHÔNG dùng localStorage hay sessionStorage)
     let currentFilter = 'all';
     let quizList = [];
     let currentIndex = 0;
-    let userAnswers = {}; // key: question.id, value: { selectedIdx/selectedBool, isCorrect }
+    let userAnswers = {};
 
     const els = {
       filterBtns: document.querySelectorAll('.filter-btn'),
@@ -648,6 +737,7 @@
       badgeLesson: document.getElementById('badgeLesson'),
       badgeType: document.getElementById('badgeType'),
       badgeStatus: document.getElementById('badgeStatus'),
+      contextContainer: document.getElementById('contextContainer'),
       questionContent: document.getElementById('questionContent'),
       optionsContainer: document.getElementById('optionsContainer'),
       explanationBox: document.getElementById('explanationBox'),
@@ -658,7 +748,6 @@
       summarySubtitle: document.getElementById('summarySubtitle'),
     };
 
-    // Hàm xáo trộn mảng (Fisher-Yates)
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -668,7 +757,14 @@
       return copy;
     }
 
-    // Tạo lại danh sách câu hỏi mới hoàn toàn (reset sạch đáp án)
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function buildQuiz(resetAnswers = true) {
       if (resetAnswers) {
         userAnswers = {};
@@ -739,7 +835,7 @@
 
       const ans = userAnswers[q.id];
 
-      els.badgeLesson.textContent = `Bài ${q.lesson}`;
+      els.badgeLesson.textContent = LESSON_LABELS[q.lesson] || q.lesson;
       els.badgeType.textContent = q.type === 'mcq' ? 'Nhiều lựa chọn' : 'Đúng / Sai';
 
       if (!ans) {
@@ -753,12 +849,27 @@
         els.badgeStatus.className = 'text-xs font-semibold text-rose-400';
       }
 
-      els.questionContent.innerHTML = `<span class="text-sky-400 font-semibold mr-1">Câu ${currentIndex + 1}.</span> ${q.q}`;
+      // Context / Passage / Table
+      if (q.contextKey && CONTEXTS[q.contextKey]) {
+        els.contextContainer.className = 'context-box';
+        els.contextContainer.innerHTML = CONTEXTS[q.contextKey];
+      } else {
+        els.contextContainer.className = 'hidden';
+        els.contextContainer.innerHTML = '';
+      }
+
+      els.questionContent.innerHTML = `<span class="text-sky-400 font-semibold mr-1">Câu ${currentIndex + 1}.</span> ${escapeHtml(q.q)}`;
       els.optionsContainer.innerHTML = '';
+
+      let correctTextDisplay = '';
 
       if (q.type === 'mcq') {
         const labels = ['A', 'B', 'C', 'D'];
         q.renderedOptions.forEach((opt, idx) => {
+          if (opt.isCorrect) {
+            correctTextDisplay = `${labels[idx]}. ${opt.text}`;
+          }
+
           const btn = document.createElement('button');
           btn.type = 'button';
 
@@ -784,13 +895,13 @@
           btn.className = cls;
           btn.innerHTML = `
             <span class="${badgeCls}">${labels[idx]}</span>
-            <span class="pt-0.5 leading-snug">${opt.text}</span>
+            <span class="pt-0.5 leading-snug">${escapeHtml(opt.text)}</span>
           `;
           btn.addEventListener('click', () => handleAnswerMCQ(q, idx, opt.isCorrect));
           els.optionsContainer.appendChild(btn);
         });
       } else {
-        // True / False buttons
+        correctTextDisplay = q.correct ? 'Đúng' : 'Sai';
         const tfChoices = [
           { label: 'Đúng', value: true },
           { label: 'Sai', value: false }
@@ -824,15 +935,15 @@
         els.optionsContainer.appendChild(wrapper);
       }
 
-      // Explanation
+      // Feedback box
       if (ans) {
         els.explanationBox.classList.remove('hidden');
         if (ans.isCorrect) {
           els.explanationBox.className = 'rounded-xl p-4 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-sm leading-relaxed';
-          els.explanationBox.innerHTML = `<strong class="text-emerald-300">Giải thích:</strong> ${q.explain}`;
+          els.explanationBox.innerHTML = `<strong class="text-emerald-300">Chính xác!</strong> Đáp án đúng theo tài liệu gốc: <span class="font-semibold text-emerald-100">${escapeHtml(correctTextDisplay)}</span>`;
         } else {
           els.explanationBox.className = 'rounded-xl p-4 border bg-rose-500/10 border-rose-500/30 text-rose-200 text-sm leading-relaxed';
-          els.explanationBox.innerHTML = `<strong class="text-rose-300">Chưa chính xác.</strong> ${q.explain}`;
+          els.explanationBox.innerHTML = `<strong class="text-rose-300">Chưa chính xác.</strong> Đáp án đúng theo tài liệu gốc là: <span class="font-semibold text-rose-100">${escapeHtml(correctTextDisplay)}</span>`;
         }
       } else {
         els.explanationBox.classList.add('hidden');
@@ -843,7 +954,7 @@
     }
 
     function handleAnswerMCQ(q, idx, isCorrect) {
-      if (userAnswers[q.id]) return; // khóa đáp án cho tới khi bấm Làm lại
+      if (userAnswers[q.id]) return;
       userAnswers[q.id] = { selected: idx, isCorrect };
       renderQuestion();
       renderStats();
@@ -899,11 +1010,12 @@
       const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
       const wrongCount = Object.values(userAnswers).filter(a => !a.isCorrect).length;
       const answeredCount = Object.keys(userAnswers).length;
+      const acc = total === 0 ? 0 : Math.round((correctCount / total) * 100);
 
       els.sumTotal.textContent = total;
       els.sumCorrect.textContent = correctCount;
       els.sumWrong.textContent = wrongCount;
-      els.summarySubtitle.textContent = `Bạn đã trả lời ${answeredCount}/${total} câu (${Math.round((correctCount / total) * 100)}% chính xác).`;
+      els.summarySubtitle.textContent = `Bạn đã trả lời ${answeredCount}/${total} câu (${acc}% chính xác).`;
 
       els.quizCard.classList.add('hidden');
       els.summaryCard.classList.remove('hidden');
@@ -944,7 +1056,7 @@
       }
     });
 
-    // Khởi tạo lần đầu
+    // Khởi tạo lần đầu hoàn toàn sạch
     buildQuiz(true);
   </script>
 </body>
