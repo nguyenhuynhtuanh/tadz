@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tiếng Anh 11 - Cuối Học Kỳ I (2026 - 2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0b0f19',
+            cardbg: '#131926',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .context-box {
+      background-color: #090d16;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/20">TIẾNG ANH 11</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Ôn tập Cuối Học Kỳ I (2026 - 2027)</h1>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Listening, Phonetics, Lexico-Grammar &amp; Reading • Trắc nghiệm &amp; Đúng/Sai (232 câu)</p>
+      </div>
+
+      <!-- Score badge -->
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2 text-xs sm:text-sm">
+          <span class="text-slate-400">Điểm:</span>
+          <span id="scoreDisplay" class="font-bold text-emerald-400">0</span>
+          <span class="text-slate-600">/</span>
+          <span id="answeredDisplay" class="font-medium text-slate-300">0</span>
+        </div>
+        <button id="btnResetTop" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.98] text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5 sm:py-7 flex flex-col gap-5">
+
+    <!-- Filter & Options Bar -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4 flex flex-col gap-4 shadow-lg shadow-black/20">
+      <div>
+        <div class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Chọn phạm vi ôn tập</div>
+        <div id="filterGroup" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tất cả (232 câu)</button>
+          <button data-filter="listening" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Listening (80 câu)</button>
+          <button data-filter="phonetics" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Phonetics (20 câu)</button>
+          <button data-filter="grammar" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Lexico-Grammar (32 câu)</button>
+          <button data-filter="cloze" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Reading Cloze (50 câu)</button>
+          <button data-filter="reading" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Reading Comp (50 câu)</button>
+        </div>
+      </div>
+
+      <!-- Shuffle Options & Big Reset Button -->
+      <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleQ" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleA" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn đáp án (A/B/C/D)</span>
+          </label>
+        </div>
+        <button id="btnResetMain" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Làm lại từ đầu (Xóa đáp án cũ)
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span id="progressText" class="font-medium text-slate-300">Câu 1 / 232</span>
+        <span id="percentText" class="text-slate-400">0% hoàn thành</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <section id="quizCard" class="rounded-2xl bg-[#131926] border border-slate-800/80 p-5 sm:p-6 shadow-xl shadow-black/25 flex flex-col gap-5">
+      <!-- Meta badges -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="badgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Listening</span>
+          <span id="badgeType" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Nhiều lựa chọn</span>
+        </div>
+        <span id="badgeStatus" class="text-xs font-medium text-slate-500">Chưa trả lời</span>
+      </div>
+
+      <!-- Context / Summary -->
+      <div id="contextContainer" class="hidden"></div>
+
+      <!-- Question Text -->
+      <div id="questionContent" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></div>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="flex flex-col gap-3"></div>
+
+      <!-- Feedback Box -->
+      <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+      <!-- Navigation Controls -->
+      <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-sm font-medium border border-slate-700 transition cursor-pointer">
+          ← Câu trước
+        </button>
+        <button id="btnNext" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-sky-900/30 transition cursor-pointer">
+          Câu tiếp →
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Card -->
+    <section id="summaryCard" class="hidden rounded-2xl bg-gradient-to-br from-[#131926] to-[#0f172a] border border-sky-500/30 p-6 sm:p-8 text-center shadow-2xl">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Hoàn thành lượt ôn tập!</h2>
+      <p id="summarySubtitle" class="text-slate-400 text-sm mt-1 mb-5"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs text-slate-400">Tổng số câu</div>
+          <div id="sumTotal" class="text-lg font-bold text-slate-100 mt-0.5">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs text-emerald-300">Trả lời đúng</div>
+          <div id="sumCorrect" class="text-lg font-bold text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+          <div class="text-xs text-rose-300">Trả lời sai</div>
+          <div id="sumWrong" class="text-lg font-bold text-rose-400 mt-0.5">0</div>
+        </div>
+      </div>
+      <button id="btnRetrySummary" type="button" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white font-semibold text-sm transition cursor-pointer shadow-lg shadow-sky-900/30">
+        Làm lại lượt mới (Xóa sạch đáp án cũ)
+      </button>
+    </section>
+
+    <!-- Quick Question Palette -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Danh sách câu hỏi</span>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-500/60"></span> Đúng</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-500/60"></span> Sai</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700"></span> Chưa làm</span>
+        </div>
+      </div>
+      <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-500 border-t border-slate-900">
+    Không lưu đáp án vào localStorage • Mỗi lần tải lại trang hoặc bấm "Làm lại từ đầu" sẽ reset hoàn toàn.
+  </footer>
+
+  <script>
+    const CONTEXTS = {"l_u1_1": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 1 (Task 1 &amp; 2)</div><p>Chủ đề: Chế độ ăn lành mạnh &amp; Vitamin (Unit 1 - Task 1+2.mp3).</p>", "l_u1_2": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 1 (Task 3 &amp; 4)</div><p>Chủ đề: Tập thể dục điều độ và tác hại của tập quá sức (Unit 1 - Task 3+4.mp3).</p>", "l_u2_1": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 2 (Task 1 &amp; 2)</div><p>Chủ đề: Mâu thuẫn giữa thanh thiếu niên và cha mẹ (Unit 2 - Task 1+2.mp3).</p>", "l_u2_2": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 2 (Task 3 &amp; 4)</div><p>Chủ đề: Hội thoại giữa Tom và Linda về trang phục và chơi game (Unit 2 - Task 3+4.mp3).</p>", "l_u3_1": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 3 (Task 1 &amp; 2)</div><p>Chủ đề: Thành phố thông minh tại Úc và lo ngại quyền riêng tư (Unit 3 - Task 1+2.mp3).</p>", "l_u3_2": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 3 (Task 3 &amp; 4)</div><p>Chủ đề: Hai góc nhìn bi quan và lạc quan về thành phố tương lai (Unit 3 - Task 3+4.mp3).</p>", "l_u4": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 4 (Task 1 &amp; 2)</div><p>Chủ đề: Chương trình tình nguyện tại các nước ASEAN (Unit 4 - Task 1,2.mp3).</p>", "l_u5": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Listening • Unit 5 (Task 1 &amp; 2)</div><p>Chủ đề: Nguyên nhân và hệ quả của sự nóng lên toàn cầu (Unit 5 - Task 1,2.mp3).</p>", "rc_1": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 1 (Yoga)</div><p>Đoạn văn nói về lợi ích của yoga đối với sức khỏe thể chất và tinh thần (xem đầy đủ đoạn văn Task 1 trong đề cương PDF).</p>", "rc_2": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 2 (Choosing a Sport)</div><p>Đoạn văn khuyên cách chọn môn thể thao phù hợp với tính cách và sở thích cá nhân (xem đầy đủ đoạn văn Task 2 trong đề cương PDF).</p>", "rc_3": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 3 (Generational Conflicts)</div><p>Đoạn văn phân tích nguyên nhân xung đột thế hệ (công nghệ, chuẩn mực xã hội) và cách giải quyết (xem Task 3 trong đề cương PDF).</p>", "rc_4": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 4 (The Generation Gap)</div><p>Đoạn văn về khoảng cách thế hệ giữa cha mẹ và thanh thiếu niên trong xã hội hiện đại (xem Task 4 trong đề cương PDF).</p>", "rc_5": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 5 (Smart City &amp; Wellbeing)</div><p>Đoạn văn về vai trò của công nghệ thành phố thông minh và lối đi bộ đối với sức khỏe cộng đồng (xem Task 5 trong đề cương PDF).</p>", "rc_6": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 6 (Age-Friendly Smart City)</div><p>Đoạn văn về cách người cao tuổi tiếp cận hạ tầng và ứng dụng thành phố thông minh thân thiện (xem Task 6 trong đề cương PDF).</p>", "rc_7": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 7 (ASEAN Youth Volunteer Programme)</div><p>Đoạn văn giới thiệu chương trình tình nguyện thanh niên ASEAN (AYVP), tiêu chí tham gia và trải nghiệm văn hóa (xem Task 7 trong đề cương PDF).</p>", "rc_8": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 8 (Leadership Skills)</div><p>Đoạn văn về tầm quan trọng và các cách rèn luyện kỹ năng lãnh đạo (xem Task 8 trong đề cương PDF).</p>", "rc_9": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 9 (Global Warming)</div><p>Đoạn văn về nguyên nhân, hệ quả và giải pháp ứng phó với sự nóng lên toàn cầu (xem Task 9 trong đề cương PDF).</p>", "rc_10": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 1 • Task 10 (Methane)</div><p>Đoạn văn về khí mêtan, nguồn phát thải và tầm quan trọng của việc cắt giảm khí mêtan (xem Task 10 trong đề cương PDF).</p>", "rp_1": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 1 (Healthy Lifestyle)</div><p>Tóm tắt ý chính (xem bài đọc Task 1 trong đề cương PDF): Lối sống lành mạnh dựa trên chế độ ăn cân bằng (ưu tiên rau quả, ngũ cốc, chất béo tốt; tránh đồ chế biến sẵn, chất béo bão hòa), tập thể dục ít nhất 30 phút/ngày (giúp tiết endorphins giảm stress) và ngủ đủ 7–8 tiếng (tránh caffeine và thiết bị điện tử trước khi ngủ).</p>", "rp_2": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 2 (Fast Food Lawsuits)</div><p>Tóm tắt ý chính (xem bài đọc Task 2 trong đề cương PDF): Năm 2002, một số thanh thiếu niên béo phì ở Mỹ kiện McDonald's nhưng tòa bác đơn vì cho rằng người tiêu dùng tự chịu trách nhiệm với lựa chọn ăn uống. Năm 2005, Đạo luật Cheeseburger được thông qua, song tranh cãi về tính gây nghiện và tác hại của đồ ăn nhanh vẫn tiếp diễn.</p>", "rp_3": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 3 (Family Conflicts)</div><p>Tóm tắt ý chính (xem bài đọc Task 3 trong đề cương PDF): Xung đột gia đình bắt nguồn từ khác biệt giá trị sống (chịu ảnh hưởng bởi nuôi dạy, trải nghiệm, xã hội), trục trặc giao tiếp và kỳ vọng không được đáp ứng. Cách giải quyết là giao tiếp cởi mở, lắng nghe, thấu cảm và điều chỉnh kỳ vọng.</p>", "rp_4": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 4 (Immigrant Family Conflicts)</div><p>Tóm tắt ý chính (xem bài đọc Task 4 trong đề cương PDF): Gia đình nhập cư thường gặp xung đột do khác biệt giữa văn hóa truyền thống và hội nhập, rào cản ngôn ngữ (cha mẹ kém thành thạo ngôn ngữ nước sở tại) và khác biệt thế hệ. Đối thoại cởi mở và tôn trọng lẫn nhau là chìa khóa hóa giải.</p>", "rp_5": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 5 (Downsides of Smart Cities)</div><p>Tóm tắt ý chính (xem bài đọc Task 5 trong đề cương PDF): Bài viết nêu các mặt trái của thành phố thông minh: an ninh mạng, lệ thuộc vào công ty công nghệ, tiêu thụ năng lượng cao hơn dự kiến, và vấn đề rác thải điện tử (e-waste) do phần cứng/phần mềm có tuổi thọ ngắn và cần nâng cấp thường xuyên.</p>", "rp_6": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 6 (Benefits of Smart Cities)</div><p>Tóm tắt ý chính (xem bài đọc Task 6 trong đề cương PDF): Thành phố thông minh ứng dụng AI và IoT để tối ưu không gian và tài nguyên, tăng kết nối cộng đồng, cải thiện dịch vụ công và giám sát môi trường – sức khỏe, hướng tới phát triển hài hòa nhu cầu xã hội và tâm lý.</p>", "rp_7": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 7 (ASEAN Cultural Celebrations)</div><p>Tóm tắt ý chính (xem bài đọc Task 7 trong đề cương PDF): Các lễ hội văn hóa ASEAN rất đa dạng như Tết Nguyên Đán (đi cà kheo, đốt pháo, múa lân), Lễ hội Té nước (Songkran vào tháng 4–5), thả đèn trời dịp Trung Thu ở Việt Nam (ước vọng tương lai tươi sáng) và Idul Fitri ở Indonesia.</p>", "rp_8": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 8 (ASEAN Identity)</div><p>Tóm tắt ý chính (xem bài đọc Task 8 trong đề cương PDF): Bản sắc ASEAN được bồi đắp qua giao lưu nghệ thuật và văn hóa giúp người dân hiểu các góc nhìn khác nhau. Đa dạng văn hóa là nền tảng phát triển bền vững; đầu tư vào văn hóa vừa nâng cao phúc lợi kinh tế vừa xây dựng xã hội bao dung.</p>", "rp_9": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 9 (Greenhouse Effect Initiatives)</div><p>Tóm tắt ý chính (xem bài đọc Task 9 trong đề cương PDF): Các quốc gia triển khai nhiều sáng kiến chống hiệu ứng nhà kính: đầu tư năng lượng tái tạo (giảm phụ thuộc nhiên liệu hóa thạch), khuyến khích giao thông xanh kèm ưu đãi tài chính, bảo vệ/phục hồi rừng và nâng cao nhận thức cộng đồng.</p>", "rp_10": "<div class='text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1'>Reading Part 2 • Task 10 (Wave Energy)</div><p>Tóm tắt ý chính (xem bài đọc Task 10 trong đề cương PDF): Năng lượng sóng biển là nguồn tái tạo đáng tin cậy ở vùng ven biển vì sóng được gió tạo ra liên tục, không thải khí nhà kính trực tiếp. Tuy nhiên chi phí lắp đặt cao, thiết bị phải chịu sóng lớn/ăn mòn nước muối và có thể ảnh hưởng hệ sinh thái biển.</p>"};
+
+    const LESSON_LABELS = {
+      listening: 'Listening',
+      phonetics: 'Phonetics',
+      grammar: 'Lexico-Grammar',
+      cloze: 'Reading Cloze',
+      reading: 'Reading Comprehension'
+    };
+
+    const RAW_QUESTIONS = [{"id": 1, "lesson": "listening", "type": "tf", "contextKey": "l_u1_1", "q": "[Unit 1 - Task 1.1] A well-balanced diet will normally provide you with all the vitamins needed for daily living.", "correct": true}, {"id": 2, "lesson": "listening", "type": "tf", "contextKey": "l_u1_1", "q": "[Unit 1 - Task 1.2] If you are lacking vitamins, the speaker says the best and first thing to do is to take vitamin pills.", "correct": false}, {"id": 3, "lesson": "listening", "type": "tf", "contextKey": "l_u1_1", "q": "[Unit 1 - Task 1.3] Fat-soluble vitamins can be stored in the body for a long time.", "correct": true}, {"id": 4, "lesson": "listening", "type": "tf", "contextKey": "l_u1_1", "q": "[Unit 1 - Task 1.4] Water-soluble vitamins require a regular daily intake because they leave the body rapidly.", "correct": true}, {"id": 5, "lesson": "listening", "type": "tf", "contextKey": "l_u1_1", "q": "[Unit 1 - Task 1.5] The speaker recommends shopping for fresh fruit and vegetables once a week to keep them fresh.", "correct": false}, {"id": 6, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 2.1] According to the speaker, what should you do if you lack vitamins?", "options": ["Rush off and take vitamin pills", "Change your eating habits", "Seek medical help", "Get some help from dieticians"], "correct": 1, "contextKey": "l_u1_1"}, {"id": 7, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 2.2] What are fat soluble vitamins?", "options": ["Vitamins that can be stored for a long time in the body", "Vitamins that are removed rapidly from the body", "Vitamins that require daily intake", "Vitamins that are essential in large quantities"], "correct": 0, "contextKey": "l_u1_1"}, {"id": 8, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 2.3] How often should you eat fruits and vegetables according to the speaker?", "options": ["Once a week", "Three times a week", "At least four servings daily", "At every meal"], "correct": 2, "contextKey": "l_u1_1"}, {"id": 9, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 2.4] What is one way to ensure your diet contains enough vitamins?", "options": ["Eating different kinds of food", "Shopping for fresh fruits and vegetables once a week", "Storing vegetables in a warm and bright place", "Eating chips at the uni canteen"], "correct": 0, "contextKey": "l_u1_1"}, {"id": 10, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 2.5] Where should you store your vegetables to keep them fresh?", "options": ["In the cupboard", "In a cool, bright place", "On the dining table", "In the fridge or in a cool, dark place"], "correct": 3, "contextKey": "l_u1_1"}, {"id": 11, "lesson": "listening", "type": "tf", "contextKey": "l_u1_2", "q": "[Unit 1 - Task 3.1] While exercise is healthy, overtraining without rest causes harm.", "correct": true}, {"id": 12, "lesson": "listening", "type": "tf", "contextKey": "l_u1_2", "q": "[Unit 1 - Task 3.2] Many falsely believe maximum effort guarantees faster results.", "correct": true}, {"id": 13, "lesson": "listening", "type": "tf", "contextKey": "l_u1_2", "q": "[Unit 1 - Task 3.3] The speaker claims extreme exercise is safe and non-addictive.", "correct": false}, {"id": 14, "lesson": "listening", "type": "tf", "contextKey": "l_u1_2", "q": "[Unit 1 - Task 3.4] Overtraining can increase the risk of heart disease.", "correct": true}, {"id": 15, "lesson": "listening", "type": "tf", "contextKey": "l_u1_2", "q": "[Unit 1 - Task 3.5] A safe routine for a 30-year-old is equally safe for a 60-year-old.", "correct": false}, {"id": 16, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 4.1] What is the main message the speaker is trying to convey?", "options": ["Exercise is good, but people should stop going to the gym.", "Doing too much exercise can have negative and dangerous effects on your health.", "Everyone should do the exact same amount of exercise to stay healthy.", "Exercising outdoors is much better than working out in a gym."], "correct": 1, "contextKey": "l_u1_2"}, {"id": 17, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 4.2] According to the speaker, why do some people end up doing \"too much of a good thing\"?", "options": ["Because doctors tell them they need to exercise more.", "Because they believe that harder workouts always bring faster and better results.", "Because they want to spend more time outdoors.", "Because they don't know how to rest properly."], "correct": 1, "contextKey": "l_u1_2"}, {"id": 18, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 4.3] According to the talk, what is one physical problem caused by over-exercising?", "options": ["It can badly hurt your muscles and joints.", "It makes you feel tired all the time.", "It causes your heart to beat slower.", "It makes your bones grow too quickly."], "correct": 0, "contextKey": "l_u1_2"}, {"id": 19, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 4.4] What does the speaker say can happen if you push your body too hard without enough rest?", "options": ["You might become addicted to junk food.", "Your fitness level will stop changing completely.", "You might increase the chance of serious health problems like heart disease.", "You will easily become a professional athlete."], "correct": 2, "contextKey": "l_u1_2"}, {"id": 20, "lesson": "listening", "type": "mcq", "q": "[Unit 1 - Task 4.5] What does the speaker advise people to do before starting a new exercise program?", "options": ["Talk to a younger, more active person.", "Buy new equipment for the gym.", "Rest in bed for a few weeks.", "Talk to a medical doctor to make sure it is safe."], "correct": 3, "contextKey": "l_u1_2"}, {"id": 21, "lesson": "listening", "type": "tf", "contextKey": "l_u2_1", "q": "[Unit 2 - Task 1.1] Conflict with parents is common for everyone, including well-behaved individuals.", "correct": true}, {"id": 22, "lesson": "listening", "type": "tf", "contextKey": "l_u2_1", "q": "[Unit 2 - Task 1.2] Conflict with parents can lead to unhappiness and stress for both parties involved.", "correct": true}, {"id": 23, "lesson": "listening", "type": "tf", "contextKey": "l_u2_1", "q": "[Unit 2 - Task 1.3] Conflict with parents only impacts mental health.", "correct": false}, {"id": 24, "lesson": "listening", "type": "tf", "contextKey": "l_u2_1", "q": "[Unit 2 - Task 1.4] Teenagers shouldn't consider the reasons for their arguments with their parents and be in their parents' opinion.", "correct": false}, {"id": 25, "lesson": "listening", "type": "tf", "contextKey": "l_u2_1", "q": "[Unit 2 - Task 1.5] Teenagers should communicate with their parents instead of staying silent.", "correct": true}, {"id": 26, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 2.1] What is the main message the speaker is trying to convey?", "options": ["Teenagers should always apologize to their parents when they do something wrong.", "Conflicts with parents are inevitable, but they should be resolved quickly to avoid negative impacts.", "Arguments with parents are usually caused by children misbehaving and breaking rules.", "Parents and children will never fully understand each other due to the generation gap."], "correct": 1, "contextKey": "l_u2_1"}, {"id": 27, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 2.2] According to the speaker, what is often the cause of an argument even if you haven't done anything wrong?", "options": ["You are spending too much time away from home.", "Your parents are feeling stressed about their jobs.", "You and your parents simply have a difference of opinion.", "You are intentionally trying to cause drama in the house."], "correct": 2, "contextKey": "l_u2_1"}, {"id": 28, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 2.3] How can prolonged conflict with your parents become a \"vicious circle\" for your physical health?", "options": ["It makes you eat less and exercise less because you feel down.", "It causes you to sleep too much and miss school.", "It encourages you to eat more junk food to cope with stress.", "It forces you to over-exercise to get out of the house."], "correct": 0, "contextKey": "l_u2_1"}, {"id": 29, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 2.4] What communication advice does the speaker give to help move forward from a conflict?", "options": ["Maintain a stubborn silence until your parents understand your point.", "Ask a friend or sibling to mediate the discussion.", "Write down your feelings and leave the note for your parents to read.", "Talk to your parents and, if necessary, ask them to agree to disagree."], "correct": 3, "contextKey": "l_u2_1"}, {"id": 30, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 2.5] What does the speaker suggest you should do if you realize an argument is not important?", "options": ["Keep arguing just to see who will win.", "Be honest with yourself and just let it go.", "Pretend to agree with your parents but secretly do what you want.", "Bring up past arguments to prove you are right."], "correct": 1, "contextKey": "l_u2_1"}, {"id": 31, "lesson": "listening", "type": "tf", "contextKey": "l_u2_2", "q": "[Unit 2 - Task 3.1] Linda's parents are pleased with her choice of clothes.", "correct": false}, {"id": 32, "lesson": "listening", "type": "tf", "contextKey": "l_u2_2", "q": "[Unit 2 - Task 3.2] Tom shares Linda's opinion on clothes.", "correct": false}, {"id": 33, "lesson": "listening", "type": "tf", "contextKey": "l_u2_2", "q": "[Unit 2 - Task 3.3] Linda wants to look more fashionable.", "correct": true}, {"id": 34, "lesson": "listening", "type": "tf", "contextKey": "l_u2_2", "q": "[Unit 2 - Task 3.4] Tom's parents don't let him play computer games.", "correct": true}, {"id": 35, "lesson": "listening", "type": "tf", "contextKey": "l_u2_2", "q": "[Unit 2 - Task 3.5] Playing computer games is a form of relaxation for Tom.", "correct": true}, {"id": 36, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 4.1] What is the primary purpose of the conversation between Tom and Linda?", "options": ["To complain about their school homework and exam results", "To discuss their disagreements with parents and give each other advice", "To decide what clothes Linda should wear to an upcoming party", "To debate whether computer games are harmful to teenagers' eyesight"], "correct": 1, "contextKey": "l_u2_2"}, {"id": 37, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 4.2] What specific type of clothing do Linda's parents dislike?", "options": ["Skinny trousers and sparkling clothes", "Plain jeans and simple T-shirts", "Old-fashioned jackets and long skirts", "Sportswear and casual sneakers"], "correct": 0, "contextKey": "l_u2_2"}, {"id": 38, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 4.3] What reason does Tom suggest for why Linda's parents might object to her clothing?", "options": ["Her school has a strict dress code policy.", "Her friends might judge her appearance negatively.", "Her parents may struggle with the cost of expensive clothes.", "Flashy clothes can easily get damaged outdoors."], "correct": 2, "contextKey": "l_u2_2"}, {"id": 39, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 4.4] Why do Tom's parents forbid him from playing computer games?", "options": ["They believe computer games are a waste of time.", "They want him to read more classical books.", "They are worried he will spend all his money on in-game items.", "He failed an important exam due to excessive gaming."], "correct": 0, "contextKey": "l_u2_2"}, {"id": 40, "lesson": "listening", "type": "mcq", "q": "[Unit 2 - Task 4.5] According to Tom, playing computer games after school helps him to:", "options": ["Communicate better with his classmates", "Improve his hand-eye coordination for outdoor sports", "Prepare presentations for his upcoming classes", "Unwind and relax after a tiring day"], "correct": 3, "contextKey": "l_u2_2"}, {"id": 41, "lesson": "listening", "type": "tf", "contextKey": "l_u3_1", "q": "[Unit 3 - Task 1.1] \"Smart cities\" use high-tech programs for urban convenience, but they raise privacy concerns.", "correct": true}, {"id": 42, "lesson": "listening", "type": "tf", "contextKey": "l_u3_1", "q": "[Unit 3 - Task 1.2] An Adelaide council plans to use sensors to detect full waste bins.", "correct": true}, {"id": 43, "lesson": "listening", "type": "tf", "contextKey": "l_u3_1", "q": "[Unit 3 - Task 1.3] Over half of the UniSA survey respondents fully understood the smart city concept.", "correct": false}, {"id": 44, "lesson": "listening", "type": "tf", "contextKey": "l_u3_1", "q": "[Unit 3 - Task 1.4] Police believe facial recognition and CCTV help prevent and solve crimes.", "correct": true}, {"id": 45, "lesson": "listening", "type": "tf", "contextKey": "l_u3_1", "q": "[Unit 3 - Task 1.5] Local councils will avoid adopting smart city technologies because they are too expensive.", "correct": false}, {"id": 46, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 2.1] What are smart cities?", "options": ["Cities with advanced car park systems", "Cities with public barbecues", "Cities with motion sensors for elderly people", "Cities with a range of high-tech programs and technologies"], "correct": 3, "contextKey": "l_u3_1"}, {"id": 47, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 2.2] According to the UniSA survey, what percentage of respondents had never heard of the term \"smart cities\"?", "options": ["45%", "54%", "65%", "75%"], "correct": 0, "contextKey": "l_u3_1"}, {"id": 48, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 2.3] According to the researchers, what may explain residents' fear about smart city technology?", "options": ["The fear of the unknown", "The lack of security camera networks", "The high cost of implementation", "The limited availability of car parks"], "correct": 0, "contextKey": "l_u3_1"}, {"id": 49, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 2.4] How do some cities use facial recognition technology as part of their smart city infrastructure?", "options": ["To prevent and solve crimes", "To monitor waste bin usage", "To assist elderly people in crossing the road", "To check for vacant car parks"], "correct": 0, "contextKey": "l_u3_1"}, {"id": 50, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 2.5] What is the future outlook for smart city technologies by councils?", "options": ["They will not be adopted due to privacy concerns", "They will be adopted when they are modern.", "They will only be adopted in specific cities.", "They will be adopted if they are available and reasonably priced."], "correct": 3, "contextKey": "l_u3_1"}, {"id": 51, "lesson": "listening", "type": "tf", "contextKey": "l_u3_2", "q": "[Unit 3 - Task 3.1] Pessimists believe that future cities will be safer and healthier places to live.", "correct": false}, {"id": 52, "lesson": "listening", "type": "tf", "contextKey": "l_u3_2", "q": "[Unit 3 - Task 3.2] According to pessimists, governments currently lack effective ways to control global warming and pollution.", "correct": true}, {"id": 53, "lesson": "listening", "type": "tf", "contextKey": "l_u3_2", "q": "[Unit 3 - Task 3.3] People move from rural areas to major cities mainly to enjoy entertainment.", "correct": false}, {"id": 54, "lesson": "listening", "type": "tf", "contextKey": "l_u3_2", "q": "[Unit 3 - Task 3.4] Optimists expect that advancements in technology and medicine will improve city dwellers' lives.", "correct": true}, {"id": 55, "lesson": "listening", "type": "tf", "contextKey": "l_u3_2", "q": "[Unit 3 - Task 3.5] Scientists have already replaced all fossil fuels with cheap renewable energy.", "correct": false}, {"id": 56, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 4.1] Why do pessimists believe cities will become overcrowded in the future?", "options": ["People are leaving rural areas to find employment in big cities.", "Birth rates in urban areas are increasing faster than ever before.", "Governments are closing down small towns in the countryside.", "Public transportation makes traveling between cities much easier."], "correct": 0, "contextKey": "l_u3_2"}, {"id": 57, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 4.2] Which of the following is NOT mentioned as a direct result of city overcrowding?", "options": ["Heavier traffic", "Higher housing costs", "Increased amounts of waste", "More severe pollution"], "correct": 1, "contextKey": "l_u3_2"}, {"id": 58, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 4.3] According to the optimistic view, how will hospitals in future cities help people?", "options": ["By offering completely free medical consultations", "By providing faster, better, and more effective treatments", "By training more doctors and nurses from rural areas", "By replacing human physicians entirely with modern machines"], "correct": 1, "contextKey": "l_u3_2"}, {"id": 59, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 4.4] What do optimists expect scientists to do regarding renewable energy?", "options": ["Stop the production of solar and wind power generators", "Convince governments to raise taxes on clean energy", "Find ways to reduce the cost and make it accessible to everyone", "Ban all factories that consume large amounts of electricity"], "correct": 2, "contextKey": "l_u3_2"}, {"id": 60, "lesson": "listening", "type": "mcq", "q": "[Unit 3 - Task 4.5] What is the predicted timeframe for renewable energy to gradually replace fossil fuels?", "options": ["In the next five years", "In the next ten years", "In the next twenty years", "In the next fifty years"], "correct": 2, "contextKey": "l_u3_2"}, {"id": 61, "lesson": "listening", "type": "tf", "contextKey": "l_u4", "q": "[Unit 4 - Task 1.1] The volunteer program only takes place in Viet Nam and Thailand.", "correct": false}, {"id": 62, "lesson": "listening", "type": "tf", "contextKey": "l_u4", "q": "[Unit 4 - Task 1.2] Environmental conservation is one of the focus areas of the projects in this program.", "correct": true}, {"id": 63, "lesson": "listening", "type": "tf", "contextKey": "l_u4", "q": "[Unit 4 - Task 1.3] Every project in the program lasts for the exact same duration of several months.", "correct": false}, {"id": 64, "lesson": "listening", "type": "tf", "contextKey": "l_u4", "q": "[Unit 4 - Task 1.4] Students without specialized skills still have a chance to join if they show enthusiasm and a desire to learn.", "correct": true}, {"id": 65, "lesson": "listening", "type": "tf", "contextKey": "l_u4", "q": "[Unit 4 - Task 1.5] A student who lacks professional experience can still apply for a short-term project by submitting an application form and a personal statement.", "correct": true}, {"id": 66, "lesson": "listening", "type": "mcq", "q": "[Unit 4 - Task 2.1] What is the volunteer program in ASEAN countries all about?", "options": ["Cultural exchange and language learning", "Community development projects", "Business and entrepreneurship training", "Art and music festivals"], "correct": 1, "contextKey": "l_u4"}, {"id": 67, "lesson": "listening", "type": "mcq", "q": "[Unit 4 - Task 2.2] Which countries are mentioned in the recording as part of the program?", "options": ["Viet Nam, Thailand, and Indonesia", "Singapore, Malaysia, and Brunei", "Cambodia, Laos, and Myanmar", "Philippines, Myanmar, and Singapore"], "correct": 0, "contextKey": "l_u4"}, {"id": 68, "lesson": "listening", "type": "mcq", "q": "[Unit 4 - Task 2.3] Who can join the program?", "options": ["Only students with specific skills and qualifications", "Students from diverse backgrounds, depending on project requirements.", "Only students with teaching skills and healthcare expertise", "Only students with prior volunteer experience"], "correct": 1, "contextKey": "l_u4"}, {"id": 69, "lesson": "listening", "type": "mcq", "q": "[Unit 4 - Task 2.4] How long may the program last?", "options": ["several days", "one week", "a few months", "one year"], "correct": 2, "contextKey": "l_u4"}, {"id": 70, "lesson": "listening", "type": "mcq", "q": "[Unit 4 - Task 2.5] What is NOT part of the application process for the program?", "options": ["attending an interview", "submitting a personal statement", "filling out an application form", "providing academic transcripts"], "correct": 3, "contextKey": "l_u4"}, {"id": 71, "lesson": "listening", "type": "tf", "contextKey": "l_u5", "q": "[Unit 5 - Task 1.1] Burning coal, oil, and natural gas releases carbon dioxide into the air.", "correct": true}, {"id": 72, "lesson": "listening", "type": "tf", "contextKey": "l_u5", "q": "[Unit 5 - Task 1.2] Industrial production processes only release carbon dioxide as a greenhouse gas.", "correct": false}, {"id": 73, "lesson": "listening", "type": "tf", "contextKey": "l_u5", "q": "[Unit 5 - Task 1.3] Rising sea levels caused by melting ice caps threaten small island nations and coastal cities.", "correct": true}, {"id": 74, "lesson": "listening", "type": "tf", "contextKey": "l_u5", "q": "[Unit 5 - Task 1.4] Cutting down forests reduces the planet's ability to absorb carbon dioxide because fewer trees remain to act as natural carbon sinks.", "correct": true}, {"id": 75, "lesson": "listening", "type": "tf", "contextKey": "l_u5", "q": "[Unit 5 - Task 1.5] According to the speaker, global warming is primarily a natural process, so individuals can do little to protect vulnerable species except wait for ecosystems to adapt.", "correct": false}, {"id": 76, "lesson": "listening", "type": "mcq", "q": "[Unit 5 - Task 2.1] What are the key contributors to global warming?", "options": ["Ice caps and sea levels", "Natural factors", "Human activities", "Ocean currents and wind patterns"], "correct": 2, "contextKey": "l_u5"}, {"id": 77, "lesson": "listening", "type": "mcq", "q": "[Unit 5 - Task 2.2] How does the burning of fossil fuels contribute to global warming?", "options": ["Melting ice caps", "Acidic oceans", "Greenhouse gas emissions", "Extreme weather events"], "correct": 2, "contextKey": "l_u5"}, {"id": 78, "lesson": "listening", "type": "mcq", "q": "[Unit 5 - Task 2.3] What is the role of trees in relation to global warming?", "options": ["Emitting greenhouse gases", "Warming the Earth", "Neutralising ocean acidity", "Absorbing CO2 and releasing oxygen"], "correct": 3, "contextKey": "l_u5"}, {"id": 79, "lesson": "listening", "type": "mcq", "q": "[Unit 5 - Task 2.4] What is the first effect of global warming on ecosystems?", "options": ["Rising temperatures", "Melting ice caps", "Changing weather patterns", "Increased biodiversity"], "correct": 0, "contextKey": "l_u5"}, {"id": 80, "lesson": "listening", "type": "mcq", "q": "[Unit 5 - Task 2.5] Which human activity primarily contributes to global warming?", "options": ["Planting trees", "Recycling waste", "Burning fossil fuels", "Using renewable energy sources"], "correct": 2, "contextKey": "l_u5"}, {"id": 81, "lesson": "phonetics", "type": "mcq", "q": "[Q11.1] Indicate the word that differs from the other three in the position of primary stress:", "options": ["dweller", "gender", "footstep", "belief"], "correct": 3}, {"id": 82, "lesson": "phonetics", "type": "mcq", "q": "[Q11.2] Indicate the word that differs from the other three in the position of primary stress:", "options": ["behave", "differ", "argue", "follow"], "correct": 0}, {"id": 83, "lesson": "phonetics", "type": "mcq", "q": "[Q11.3] Indicate the word that differs from the other three in the position of primary stress:", "options": ["model", "robot", "country", "advice"], "correct": 3}, {"id": 84, "lesson": "phonetics", "type": "mcq", "q": "[Q11.4] Indicate the word that differs from the other three in the position of primary stress:", "options": ["public", "private", "urban", "polite"], "correct": 3}, {"id": 85, "lesson": "phonetics", "type": "mcq", "q": "[Q11.5] Indicate the word that differs from the other three in the position of primary stress:", "options": ["depend", "apply", "current", "support"], "correct": 2}, {"id": 86, "lesson": "phonetics", "type": "mcq", "q": "[Q12.1] Indicate the word that differs from the other three in the position of primary stress:", "options": ["volunteer", "benefit", "organize", "educate"], "correct": 0}, {"id": 87, "lesson": "phonetics", "type": "mcq", "q": "[Q12.2] Indicate the word that differs from the other three in the position of primary stress:", "options": ["community", "opportunity", "experience", "development"], "correct": 1}, {"id": 88, "lesson": "phonetics", "type": "mcq", "q": "[Q12.3] Indicate the word that differs from the other three in the position of primary stress:", "options": ["consequence", "temperature", "atmosphere", "pollutant"], "correct": 3}, {"id": 89, "lesson": "phonetics", "type": "mcq", "q": "[Q12.4] Indicate the word that differs from the other three in the position of primary stress:", "options": ["positive", "renewable", "negative", "confident"], "correct": 1}, {"id": 90, "lesson": "phonetics", "type": "mcq", "q": "[Q12.5] Indicate the word that differs from the other three in the position of primary stress:", "options": ["contribution", "volunteering", "represent", "festivity"], "correct": 3}, {"id": 91, "lesson": "phonetics", "type": "mcq", "q": "[Q13.1] Indicate the word whose underlined part (e) differs from the other three in pronunciation:", "options": ["dweller", "energy", "design", "event"], "correct": 2}, {"id": 92, "lesson": "phonetics", "type": "mcq", "q": "[Q13.2] Indicate the word whose underlined part (e) differs from the other three in pronunciation:", "options": ["expect", "sensor", "guest", "reduce"], "correct": 3}, {"id": 93, "lesson": "phonetics", "type": "mcq", "q": "[Q13.3] Indicate the word whose underlined part (o) differs from the other three in pronunciation:", "options": ["community", "proposal", "contribute", "confident"], "correct": 3}, {"id": 94, "lesson": "phonetics", "type": "mcq", "q": "[Q13.4] Indicate the word whose underlined part (o) differs from the other three in pronunciation:", "options": ["host", "respond", "conference", "workshop"], "correct": 0}, {"id": 95, "lesson": "phonetics", "type": "mcq", "q": "[Q13.5] Indicate the word whose underlined part (a) differs from the other three in pronunciation:", "options": ["area", "lunar", "parade", "water"], "correct": 3}, {"id": 96, "lesson": "phonetics", "type": "mcq", "q": "[Q14.1] Indicate the word whose underlined part (s) differs from the other three in pronunciation:", "options": ["propose", "present", "represent", "scare"], "correct": 3}, {"id": 97, "lesson": "phonetics", "type": "mcq", "q": "[Q14.2] Indicate the word whose underlined part (t) differs from the other three in pronunciation:", "options": ["association", "representative", "equality", "volunteering"], "correct": 0}, {"id": 98, "lesson": "phonetics", "type": "mcq", "q": "[Q14.3] Indicate the word whose underlined part (s) differs from the other three in pronunciation:", "options": ["represent", "section", "discuss", "disability"], "correct": 0}, {"id": 99, "lesson": "phonetics", "type": "mcq", "q": "[Q14.4] Indicate the word whose underlined part (c) differs from the other three in pronunciation:", "options": ["confident", "officially", "current", "culture"], "correct": 1}, {"id": 100, "lesson": "phonetics", "type": "mcq", "q": "[Q14.5] Indicate the word whose underlined part (s) differs from the other three in pronunciation:", "options": ["waste", "search", "support", "cause"], "correct": 3}, {"id": 101, "lesson": "grammar", "type": "mcq", "q": "[Q15.1] She suggests _____ events to raise people's awareness of gender equality.", "options": ["organise", "to organise", "organising", "organised"], "correct": 2}, {"id": 102, "lesson": "grammar", "type": "mcq", "q": "[Q15.2] _____ ancestors is an important tradition that reflects respect and gratitude for one's roots.", "options": ["Honouring", "Honour", "To honouring", "Honoured"], "correct": 0}, {"id": 103, "lesson": "grammar", "type": "mcq", "q": "[Q15.3] I don't mind _____ the washing up, as long as you help me.", "options": ["doing", "to do", "to doing", "did"], "correct": 0}, {"id": 104, "lesson": "grammar", "type": "mcq", "q": "[Q15.4] As a hotel manager, she is responsible for _____ to complaints about the services from customers.", "options": ["respond", "responding", "to respond", "responded"], "correct": 1}, {"id": 105, "lesson": "grammar", "type": "mcq", "q": "[Q15.5] The ASEAN Youth Volunteer Program involves _____ in community service projects throughout the region.", "options": ["participation", "participate", "participating", "participates"], "correct": 2}, {"id": 106, "lesson": "grammar", "type": "mcq", "q": "[Q16.1] The parade during the celebration is an exciting event that _____ bad luck and welcomes a fresh start.", "options": ["gets off", "washes away", "takes place", "catches on"], "correct": 1}, {"id": 107, "lesson": "grammar", "type": "mcq", "q": "[Q16.2] To be _____ for youth volunteering programs, individuals must meet certain criteria and possess the necessary skills.", "options": ["available", "eager", "qualified", "grateful"], "correct": 2}, {"id": 108, "lesson": "grammar", "type": "mcq", "q": "[Q16.3] The _____ of the region depends on collaborative efforts and mutual support.", "options": ["contribution", "relation", "promotion", "prosperity"], "correct": 3}, {"id": 109, "lesson": "grammar", "type": "mcq", "q": "[Q16.4] Engaging in cultural activities helps participants break the _____ and build relationships with others.", "options": ["ice", "rock", "stone", "rule"], "correct": 0}, {"id": 110, "lesson": "grammar", "type": "mcq", "q": "[Q16.5] The _____ event allowed people worldwide to experience the celebration in real-time.", "options": ["cultural", "eye-opening", "live-streamed", "current"], "correct": 2}, {"id": 111, "lesson": "grammar", "type": "mcq", "q": "[Q17.1] Greenhouse gases like carbon dioxide, methane, and nitrous oxide _____ heat from leaving the atmosphere.", "options": ["prevent", "take", "hinder", "block"], "correct": 0}, {"id": 112, "lesson": "grammar", "type": "mcq", "q": "[Q17.2] Poor waste management has a negative _____ on the environment.", "options": ["impact", "cause", "reason", "balance"], "correct": 0}, {"id": 113, "lesson": "grammar", "type": "mcq", "q": "[Q17.3] A large number of trees are being _____, reducing the planet's ability to absorb carbon dioxide.", "options": ["fallen off", "gone up", "taken over", "cut down"], "correct": 3}, {"id": 114, "lesson": "grammar", "type": "mcq", "q": "[Q17.4] The overuse of pesticides is harming the ecosystem; _____, alternative farming practices should be encouraged.", "options": ["however", "therefore", "moreover", "since"], "correct": 1}, {"id": 115, "lesson": "grammar", "type": "mcq", "q": "[Q17.5] The leaflet provides information on _____ to reduce your carbon footprint and contribute to a cleaner planet.", "options": ["which", "how", "who", "what"], "correct": 1}, {"id": 116, "lesson": "grammar", "type": "mcq", "q": "[Q17.6] Governments worldwide are investing in _____ energy infrastructure to promote a cleaner and greener future.", "options": ["renewable", "replaceable", "repeatable", "recyclable"], "correct": 0}, {"id": 117, "lesson": "grammar", "type": "mcq", "q": "[Q17.7] Thousands of acres of forest land were _____ for agriculture, leading to serious habitat loss.", "options": ["cleared", "cleaned", "clarified", "classified"], "correct": 0}, {"id": 118, "lesson": "grammar", "type": "mcq", "q": "[Q18.1] In the past, young adults _____ follow social norms and expectations regarding relationships and marriage, but now they have more freedom.", "options": ["didn't have to", "had to", "must", "mustn't"], "correct": 1}, {"id": 119, "lesson": "grammar", "type": "mcq", "q": "[Q18.2] To avoid traffic jams in rush hour, we _____ drive to work. Taking the sky train is a better option.", "options": ["should", "mustn't", "shouldn't", "have to"], "correct": 2}, {"id": 120, "lesson": "grammar", "type": "mcq", "q": "[Q18.3] We _____ be rude when communicating with individuals from different age groups.", "options": ["have to", "can", "mustn't", "don't have to"], "correct": 2}, {"id": 121, "lesson": "grammar", "type": "mcq", "q": "[Q18.4] Parents _____ spend quality time with their children to build a strong relationship.", "options": ["should", "shouldn't", "mustn't", "don't have to"], "correct": 0}, {"id": 122, "lesson": "grammar", "type": "mcq", "q": "[Q18.5] Lan _____ take the bus to school because her bicycle is being repaired.", "options": ["mustn't", "shouldn't", "has to", "doesn't have to"], "correct": 2}, {"id": 123, "lesson": "grammar", "type": "mcq", "q": "[Q19.1] You should try this soup because it tastes _____.", "options": ["delicious", "deliciously", "disgusting", "disgustingly"], "correct": 0}, {"id": 124, "lesson": "grammar", "type": "mcq", "q": "[Q19.2] Managing resources efficiently seems very _____ for the sustainable development of cities.", "options": ["essentially", "essential", "inessential", "inessentially"], "correct": 1}, {"id": 125, "lesson": "grammar", "type": "mcq", "q": "[Q19.3] Widening the road seems _____ to the city's traffic network.", "options": ["benefit", "beneficially", "benefits", "beneficial"], "correct": 3}, {"id": 126, "lesson": "grammar", "type": "mcq", "q": "[Q19.4] The food in this restaurant _____ really good. I really enjoy eating some dishes there with my family.", "options": ["smells", "sounds", "tastes", "appears"], "correct": 2}, {"id": 127, "lesson": "grammar", "type": "mcq", "q": "[Q19.5] Minh _____ a talented city planner. He can come up with many creative ideas.", "options": ["seems", "is seeming", "will seem", "is seemed"], "correct": 0}, {"id": 128, "lesson": "grammar", "type": "mcq", "q": "[Q20.1] I _____ of pedalling my bicycle around the city to enjoy the fresh air and improve my health at the moment.", "options": ["think", "am thinking", "thought", "was thought"], "correct": 1}, {"id": 129, "lesson": "grammar", "type": "mcq", "q": "[Q20.2] Smart cities _____ modern with smart infrastructure and digital technologies everywhere.", "options": ["looks", "is looking", "will look", "look"], "correct": 3}, {"id": 130, "lesson": "grammar", "type": "mcq", "q": "[Q20.3] I _____ visiting this exhibition. It shows the design of modern buildings and how technologies can be integrated into our life.", "options": ["am loving", "love", "loved", "was loving"], "correct": 1}, {"id": 131, "lesson": "grammar", "type": "mcq", "q": "[Q20.4] My mom _____ dinner with her co-workers in a local restaurant at the moment.", "options": ["is having", "has", "had", "have"], "correct": 0}, {"id": 132, "lesson": "grammar", "type": "mcq", "q": "[Q20.5] The museum looks _____ from a distance. We have to visit it.", "options": ["beautiful", "beauty", "beautifully", "beautified"], "correct": 0}, {"id": 133, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 1 - Blank 1] ...has gained popularity in recent years (1) _____ its numerous health benefits.", "options": ["of", "in", "for", "from"], "correct": 2, "contextKey": "rc_1"}, {"id": 134, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 1 - Blank 2] (2) _____, yoga can improve flexibility and balance.", "options": ["Because", "In addition", "Although", "By contrast"], "correct": 1, "contextKey": "rc_1"}, {"id": 135, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 1 - Blank 3] (3) _____ practitioners report feeling much more flexible after just a few weeks of training.", "options": ["Many", "Much", "Every", "Each"], "correct": 0, "contextKey": "rc_1"}, {"id": 136, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 1 - Blank 4] Studies have shown that regular (4) _____ of yoga can help lower cholesterol levels...", "options": ["doing", "practice", "dose", "proportion"], "correct": 1, "contextKey": "rc_1"}, {"id": 137, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 1 - Blank 5] Moreover, yoga can (5) _____ respiratory function by promoting deep breathing...", "options": ["improve", "reduce", "harm", "beautify"], "correct": 0, "contextKey": "rc_1"}, {"id": 138, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 2 - Blank 1] ...advising people to choose (1) _____ activity that matches their character.", "options": ["the", "No article", "a", "an"], "correct": 3, "contextKey": "rc_2"}, {"id": 139, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 2 - Blank 2] ...those who like to be with (2) _____ people often enjoy golf or squash...", "options": ["other", "another", "others", "every"], "correct": 0, "contextKey": "rc_2"}, {"id": 140, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 2 - Blank 3] (3) _____, you may prefer to go jogging or swimming if you're happier on your own.", "options": ["therefore", "thus", "however", "while"], "correct": 2, "contextKey": "rc_2"}, {"id": 141, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 2 - Blank 4] If, on the other hand, (4) _____ isn't important to you...", "options": ["winners", "winning", "win", "won"], "correct": 1, "contextKey": "rc_2"}, {"id": 142, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 2 - Blank 5] ...activities like dancing can be an enjoyable (5) _____ without the need to show you're better...", "options": ["challenge", "victory", "defeat", "score"], "correct": 0, "contextKey": "rc_2"}, {"id": 143, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 3 - Blank 1] ...individuals from different age (1) _____.", "options": ["gatherings", "teams", "groups", "crowds"], "correct": 2, "contextKey": "rc_3"}, {"id": 144, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 3 - Blank 2] (2) _____, older generations may struggle to adapt to rapidly evolving technologies...", "options": ["Therefore", "In addition", "In contrast", "Next"], "correct": 2, "contextKey": "rc_3"}, {"id": 145, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 3 - Blank 3] ...generational conflicts can stem from differences (3) _____ social norms and values.", "options": ["on", "for", "to", "in"], "correct": 3, "contextKey": "rc_3"}, {"id": 146, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 3 - Blank 4] To (4) _____ generational conflicts, it is crucial to promote understanding...", "options": ["prevent", "compare", "experience", "use"], "correct": 0, "contextKey": "rc_3"}, {"id": 147, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 3 - Blank 5] ...unique perspectives and experiences of (5) _____ generation...", "options": ["each", "any", "some", "few"], "correct": 0, "contextKey": "rc_3"}, {"id": 148, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 4 - Blank 1] ...and results (1) _____ complaints on both sides.", "options": ["to", "from", "in", "of"], "correct": 2, "contextKey": "rc_4"}, {"id": 149, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 4 - Blank 2] ...tend to be irresponsible when spending (2) _____ they don't appreciate the value of money.", "options": ["and", "because", "therefore", "while"], "correct": 1, "contextKey": "rc_4"}, {"id": 150, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 4 - Blank 3] Adolescents, on the other hand, complain that their parents don't (3) _____ them.", "options": ["respect", "follow", "understand", "express"], "correct": 2, "contextKey": "rc_4"}, {"id": 151, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 4 - Blank 4] In today's world, parents are very (4) _____ for their children because they want them to achieve more...", "options": ["ambitious", "independent", "confident", "tolerant"], "correct": 0, "contextKey": "rc_4"}, {"id": 152, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 4 - Blank 5] ...and (5) _____ parents find it difficult to understand their teenagers' needs.", "options": ["much", "every", "many", "another"], "correct": 2, "contextKey": "rc_4"}, {"id": 153, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 5 - Blank 1] ...but can (1) _____ a lasting effect on the health of communities.", "options": ["take", "make", "have", "cause"], "correct": 2, "contextKey": "rc_5"}, {"id": 154, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 5 - Blank 2] Now, (2) _____, mobile tech, smart sensors and other smart city technology...", "options": ["therefore", "as", "moreover", "however"], "correct": 3, "contextKey": "rc_5"}, {"id": 155, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 5 - Blank 3] City (3) _____ and officials can further elevate these efforts...", "options": ["development", "developers", "redevelopment", "developing"], "correct": 1, "contextKey": "rc_5"}, {"id": 156, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 5 - Blank 4] ...generating renewable energy with (4) _____ footstep...", "options": ["every", "few", "little", "some"], "correct": 0, "contextKey": "rc_5"}, {"id": 157, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 5 - Blank 5] ...creating a small amount (5) _____ green energy...", "options": ["about", "to", "from", "of"], "correct": 3, "contextKey": "rc_5"}, {"id": 158, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 6 - Blank 1] Senior citizens need to have access (1) _____ information about this infrastructure...", "options": ["about", "to", "in", "for"], "correct": 1, "contextKey": "rc_6"}, {"id": 159, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 6 - Blank 2] (2) _____ have wearable devices like smart watches...", "options": ["Many", "Few", "Little", "Much"], "correct": 0, "contextKey": "rc_6"}, {"id": 160, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 6 - Blank 3] (3) _____, imagine an age-friendly smart city \"layer\" linked to a smart watch...", "options": ["Therefore", "Nevertheless", "For example", "In addition"], "correct": 2, "contextKey": "rc_6"}, {"id": 161, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 6 - Blank 4] ...an example of an age-friendly, (4) _____, smart city map...", "options": ["interact", "interaction", "interactively", "interactive"], "correct": 3, "contextKey": "rc_6"}, {"id": 162, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 6 - Blank 5] The National Public Toilet Map, (5) _____ by the Australian Department of Health...", "options": ["create", "to create", "created", "creating"], "correct": 2, "contextKey": "rc_6"}, {"id": 163, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 7 - Blank 1] ...opportunities for young people to (1) _____ in community service projects...", "options": ["lead", "take", "participate", "believe"], "correct": 2, "contextKey": "rc_7"}, {"id": 164, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 7 - Blank 2] ...promoting gender (2) _____, and fostering a sense of regional cooperation...", "options": ["equality", "rights", "balance", "fairness"], "correct": 0, "contextKey": "rc_7"}, {"id": 165, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 7 - Blank 3] They must also have a good command (3) _____ the working language...", "options": ["in", "for", "at", "of"], "correct": 3, "contextKey": "rc_7"}, {"id": 166, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 7 - Blank 4] ...with (4) _____ programme focusing on a specific current issue...", "options": ["each", "every", "some", "any"], "correct": 0, "contextKey": "rc_7"}, {"id": 167, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 7 - Blank 5] (5) _____, they also have the opportunity to contribute to the development of local communities.", "options": ["However", "Moreover", "Therefore", "Otherwise"], "correct": 1, "contextKey": "rc_7"}, {"id": 168, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 8 - Blank 1] Leadership skills play (1) _____ vital role in personal and professional development.", "options": ["no article", "a", "an", "the"], "correct": 1, "contextKey": "rc_8"}, {"id": 169, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 8 - Blank 2] ...individuals must be (2) _____ for opportunities that allow them to practise...", "options": ["responsible", "qualified", "talented", "confident"], "correct": 1, "contextKey": "rc_8"}, {"id": 170, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 8 - Blank 3] (3) _____ way to strengthen leadership skills could involve creating workshops...", "options": ["One", "Another", "Every", "The"], "correct": 1, "contextKey": "rc_8"}, {"id": 171, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 8 - Blank 4] ...present their ideas, (4) _____ with others, and receive valuable feedback.", "options": ["collaborate", "argue", "cope", "disagree"], "correct": 0, "contextKey": "rc_8"}, {"id": 172, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 8 - Blank 5] (5) _____, applying for leadership positions or roles within organisations...", "options": ["However", "Therefore", "Although", "Moreover"], "correct": 3, "contextKey": "rc_8"}, {"id": 173, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 9 - Blank 1] It refers to (1) _____ gradual increase in the Earth's average temperature...", "options": ["the", "a", "an", "Ø"], "correct": 0, "contextKey": "rc_9"}, {"id": 174, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 9 - Blank 2] The consequences of global warming are increasingly (2) _____ worldwide.", "options": ["visible", "invisible", "feasible", "infeasible"], "correct": 0, "contextKey": "rc_9"}, {"id": 175, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 9 - Blank 3] These changes not only damage ecosystems but also (3) _____ food security...", "options": ["delay", "promote", "move", "threaten"], "correct": 3, "contextKey": "rc_9"}, {"id": 176, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 9 - Blank 4] Governments should invest in renewable energy..., (4) _____ businesses need to adopt...", "options": ["since", "while", "when", "because"], "correct": 1, "contextKey": "rc_9"}, {"id": 177, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 9 - Blank 5] (5) _____ action matters in protecting our planet for future generations.", "options": ["Another", "Every", "Few", "Several"], "correct": 1, "contextKey": "rc_9"}, {"id": 178, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 10 - Blank 1] Methane is one of (1) _____ most significant greenhouse gases...", "options": ["the", "a", "an", "Ø"], "correct": 0, "contextKey": "rc_10"}, {"id": 179, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 10 - Blank 2] (2) _____, cattle produce methane during digestion...", "options": ["However", "In general", "In particular", "Thus"], "correct": 2, "contextKey": "rc_10"}, {"id": 180, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 10 - Blank 3] Reducing methane emissions is (3) _____ for slowing down the rise in global temperatures.", "options": ["chain", "struck", "string", "essential"], "correct": 3, "contextKey": "rc_10"}, {"id": 181, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 10 - Blank 4] ...reducing food waste and (4) _____ environmentally responsible choices.", "options": ["since", "making", "when", "because"], "correct": 1, "contextKey": "rc_10"}, {"id": 182, "lesson": "cloze", "type": "mcq", "q": "[Cloze Task 10 - Blank 5] ...protect ecosystems (5) _____ future generations.", "options": ["on", "for", "in", "at"], "correct": 1, "contextKey": "rc_10"}, {"id": 183, "lesson": "reading", "type": "mcq", "q": "[Reading Task 1.1] Which of the following can be the best title for the passage?", "options": ["How to Have a Healthy Lifestyle", "The Importance of Exercises", "Our Daily Routine", "The Well-being of the Brain"], "correct": 0, "contextKey": "rp_1"}, {"id": 184, "lesson": "reading", "type": "mcq", "q": "[Reading Task 1.2] According to the passage, people should avoid _____ before bedtime to have a good sleep.", "options": ["processed food", "caffeine", "whole grains", "endorphins"], "correct": 1, "contextKey": "rp_1"}, {"id": 185, "lesson": "reading", "type": "mcq", "q": "[Reading Task 1.3] The word 'them' in the last paragraph refers to _____.", "options": ["regular exercises", "chronic diseases", "small changes", "healthy habits"], "correct": 3, "contextKey": "rp_1"}, {"id": 186, "lesson": "reading", "type": "mcq", "q": "[Reading Task 1.4] The word \"adequate\" in paragraph 4 is closest in meaning to _____.", "options": ["enough", "poor", "amiable", "exceptional"], "correct": 0, "contextKey": "rp_1"}, {"id": 187, "lesson": "reading", "type": "mcq", "q": "[Reading Task 1.5] Which of the following is NOT true according to the passage?", "options": ["Adults are advised to exercise moderately for 30 minutes every day.", "Adequate sleep can help enhance memory.", "People should avoid all kinds of fats to maintain good health.", "Endorphins help reduce stress."], "correct": 2, "contextKey": "rp_1"}, {"id": 188, "lesson": "reading", "type": "mcq", "q": "[Reading Task 2.1] Which of the following is the best title for the passage?", "options": ["Obesity - who is to blame?", "Is fast food addictive?", "Is fast food really healthy?", "How to get rid of fast food"], "correct": 0, "contextKey": "rp_2"}, {"id": 189, "lesson": "reading", "type": "mcq", "q": "[Reading Task 2.2] In paragraph 2, the word \"rejected\" is closest in meaning to _____.", "options": ["accepted", "denied", "ignored", "agreed"], "correct": 1, "contextKey": "rp_2"}, {"id": 190, "lesson": "reading", "type": "mcq", "q": "[Reading Task 2.3] In paragraph 2, the word \"it\" refers to _____.", "options": ["law", "healthy food", "unhealthy food", "bill"], "correct": 2, "contextKey": "rp_2"}, {"id": 191, "lesson": "reading", "type": "mcq", "q": "[Reading Task 2.4] What happens if people choose to eat a lot of unhealthy food?", "options": ["The company will be responsible for their health problems.", "They may get financial support from the company.", "They will surely succeed in lawsuits.", "They can't force the company to be responsible for them"], "correct": 3, "contextKey": "rp_2"}, {"id": 192, "lesson": "reading", "type": "mcq", "q": "[Reading Task 2.5] According to the passage, which of the following is NOT true about fast food?", "options": ["salty and high-fat", "addictive", "nutritious", "harmful"], "correct": 2, "contextKey": "rp_2"}, {"id": 193, "lesson": "reading", "type": "mcq", "q": "[Reading Task 3.1] Which of the following can be the best title for the passage?", "options": ["Family conflicts: Causes and Solutions", "How Conflicts Affect Family", "How to Avoid Family Conflicts", "Disadvantages of Conflicts"], "correct": 0, "contextKey": "rp_3"}, {"id": 194, "lesson": "reading", "type": "mcq", "q": "[Reading Task 3.2] A person's beliefs and principles are NOT influenced by _____.", "options": ["social factors", "personal experiences", "upbringing environment", "disagreements"], "correct": 3, "contextKey": "rp_3"}, {"id": 195, "lesson": "reading", "type": "mcq", "q": "[Reading Task 3.3] The word \"it\" in paragraph 3 refers to _____.", "options": ["belief", "family conflict", "ineffective communication", "tension"], "correct": 2, "contextKey": "rp_3"}, {"id": 196, "lesson": "reading", "type": "mcq", "q": "[Reading Task 3.4] The word \"exacerbate\" in paragraph 3 is closest in meaning to _____.", "options": ["mend", "worsen", "fulfil", "thrive"], "correct": 1, "contextKey": "rp_3"}, {"id": 197, "lesson": "reading", "type": "mcq", "q": "[Reading Task 3.5] Which of the following is NOT true?", "options": ["Conflicts may result from people feeling disappointed when their expectations are not met.", "Family members need to listen and find common ground to understand each other better.", "Family members do not need to adjust their expectations for peaceful coexistence.", "The differences in communication styles can lead to family conflicts."], "correct": 2, "contextKey": "rp_3"}, {"id": 198, "lesson": "reading", "type": "mcq", "q": "[Reading Task 4.1] Which of the following can be the best title for the passage?", "options": ["Family Conflicts within Immigrant Families: Why?", "Generational Differences among Family Members", "Challenges When Living Abroad", "Acceptance and Appreciation Atmosphere for Families"], "correct": 0, "contextKey": "rp_4"}, {"id": 199, "lesson": "reading", "type": "mcq", "q": "[Reading Task 4.2] The word \"their\" in paragraph 1 refers to _____.", "options": ["families'", "children's", "immigrants'", "members'"], "correct": 2, "contextKey": "rp_4"}, {"id": 200, "lesson": "reading", "type": "mcq", "q": "[Reading Task 4.3] The word \"stems\" in paragraph 2 is closest in meaning to _____.", "options": ["stops", "arises", "hinders", "pursues"], "correct": 1, "contextKey": "rp_4"}, {"id": 201, "lesson": "reading", "type": "mcq", "q": "[Reading Task 4.4] Which of the following is NOT true according to the passage?", "options": ["Parents do not find it hard to communicate with their children in the host country's language.", "Language barriers can badly affect familial bonds.", "Children in immigrant families may have different opinions in career choices and relationships from their parents'.", "Generational differences can make family conflicts worse."], "correct": 0, "contextKey": "rp_4"}, {"id": 202, "lesson": "reading", "type": "mcq", "q": "[Reading Task 4.5] What is a suggested approach to addressing family conflicts within immigrant families?", "options": ["Ignoring the cultural differences and focusing on career choices.", "Promoting conformity to the norms of the host country.", "Encouraging open dialogue and mutual respect.", "Emphasizing the adoption of traditional values."], "correct": 2, "contextKey": "rp_4"}, {"id": 203, "lesson": "reading", "type": "mcq", "q": "[Reading Task 5.1] Which of the following will be the best title for the passage?", "options": ["Downsides of Smart cities", "Technology in Smart cities", "Energy use in Smart cities", "Benefits of Smart Cities"], "correct": 0, "contextKey": "rp_5"}, {"id": 204, "lesson": "reading", "type": "mcq", "q": "[Reading Task 5.2] The word \"they\" in paragraph 2 refers to _____.", "options": ["city managers", "smart systems", "environmental outcomes", "waste bins"], "correct": 3, "contextKey": "rp_5"}, {"id": 205, "lesson": "reading", "type": "mcq", "q": "[Reading Task 5.3] The word \"warranties\" in the last paragraph is closest in meaning to _____.", "options": ["breaks", "guarantees", "fares", "data"], "correct": 1, "contextKey": "rp_5"}, {"id": 206, "lesson": "reading", "type": "mcq", "q": "[Reading Task 5.4] Which of the following can be inferred from the passage?", "options": ["The authority can easily manage the complex smart city systems on their own.", "There is no debate about the effect of smart cities.", "People agree that smart cities use less energy than traditional cities.", "Some studies argue that smart cities may not bring benefits in terms of sustainability."], "correct": 3, "contextKey": "rp_5"}, {"id": 207, "lesson": "reading", "type": "mcq", "q": "[Reading Task 5.5] Which of the following is NOT true according to the passage?", "options": ["E-waste is a problem in smart cities.", "Computer processors need frequent upgrades.", "Software systems are durable so they can be used for a long time.", "E-waste is not an issue that is talked much about."], "correct": 2, "contextKey": "rp_5"}, {"id": 208, "lesson": "reading", "type": "mcq", "q": "[Reading Task 6.1] Which of the following can be the best title for the passage?", "options": ["The Crisis of Overpopulation", "The Concept and Benefits of Smart cities", "Artificial Intelligence and Human Needs", "Planning and Building Smart Cities"], "correct": 1, "contextKey": "rp_6"}, {"id": 209, "lesson": "reading", "type": "mcq", "q": "[Reading Task 6.2] The word \"dearth\" in paragraph 1 is closest in meaning to _____.", "options": ["scarcity", "surplus", "balance", "abundance"], "correct": 0, "contextKey": "rp_6"}, {"id": 210, "lesson": "reading", "type": "mcq", "q": "[Reading Task 6.3] According to paragraph 2, what is the purpose of a smart city?", "options": ["To separate administration and population", "To replace current cities completely", "To maximise the usage of space and resources and enhance connectivity among citizens", "To increase government control over citizens"], "correct": 2, "contextKey": "rp_6"}, {"id": 211, "lesson": "reading", "type": "mcq", "q": "[Reading Task 6.4] The word \"it\" in paragraph 2 refers to _____.", "options": ["the building of a smart city", "the government", "conscious implementation", "the usage of spaces and resources"], "correct": 0, "contextKey": "rp_6"}, {"id": 212, "lesson": "reading", "type": "mcq", "q": "[Reading Task 6.5] According to paragraph 3, which of the following is TRUE about smart cities?", "options": ["Smart cities are solely about environmental protection.", "All smart cities have achieved a wholesome stage.", "A smart city should only focus on the social needs of the population.", "Devices in smart cities can monitor environmental and health-related factors."], "correct": 3, "contextKey": "rp_6"}, {"id": 213, "lesson": "reading", "type": "mcq", "q": "[Reading Task 7.1] What is the main idea of the passage?", "options": ["Traditional games and activities in ASEAN countries.", "The importance and diversity of cultural celebrations in ASEAN countries.", "The history of Lunar New Year and Water Festival.", "Religious practices in Southeast Asian communities."], "correct": 1, "contextKey": "rp_7"}, {"id": 214, "lesson": "reading", "type": "mcq", "q": "[Reading Task 7.2] The word 'promote' in paragraph 1 is closest in meaning to _____.", "options": ["discourage", "encourage", "exclude", "avoid"], "correct": 1, "contextKey": "rp_7"}, {"id": 215, "lesson": "reading", "type": "mcq", "q": "[Reading Task 7.3] Which of the following is TRUE about the Lunar New Year celebration?", "options": ["It is celebrated in ASEAN countries during the summer season.", "It involves activities such as stilt walking and firecracker lighting.", "It is primarily focused on washing away bad luck with water.", "It is celebrated in April or May based on the lunar calendar."], "correct": 1, "contextKey": "rp_7"}, {"id": 216, "lesson": "reading", "type": "mcq", "q": "[Reading Task 7.4] The word 'that' in paragraph 4 refers to _____.", "options": ["celebrations", "countries", "cultural practices", "traditions and practices"], "correct": 3, "contextKey": "rp_7"}, {"id": 217, "lesson": "reading", "type": "mcq", "q": "[Reading Task 7.5] According to paragraph 4, what is the purpose of releasing lanterns into the sky during the Mid-Autumn Festival in Viet Nam?", "options": ["To express the wish for a better future", "To celebrate the start of the rainy season", "To scare away bad luck", "To honour ancestors"], "correct": 0, "contextKey": "rp_7"}, {"id": 218, "lesson": "reading", "type": "mcq", "q": "[Reading Task 8.1] What is the main idea of the passage?", "options": ["The history and development of cultural exchanges in Southeast Asia.", "The role of governments in preserving traditional arts and cultural practices.", "The importance of cultural diversity and exchanges in building ASEAN identity.", "The economic benefits of developing cultural and creative industries."], "correct": 2, "contextKey": "rp_8"}, {"id": 219, "lesson": "reading", "type": "mcq", "q": "[Reading Task 8.2] According to paragraph 2, what is the purpose of artistic and cultural exchanges between Southeast Asian nations?", "options": ["To promote cultural differences and create divisions among ASEAN people", "To discourage people from participating in discussions and symposia", "To expose people to different worldviews and enhance their cultural understanding", "To limit artistic practices to a specific region within Southeast Asia"], "correct": 2, "contextKey": "rp_8"}, {"id": 220, "lesson": "reading", "type": "mcq", "q": "[Reading Task 8.3] What does the pronoun \"they\" in paragraph 2 refer to?", "options": ["Southeast Asian nations", "worldviews", "artistic and cultural exchanges", "ways of life"], "correct": 2, "contextKey": "rp_8"}, {"id": 221, "lesson": "reading", "type": "mcq", "q": "[Reading Task 8.4] The word \"tolerant\" in paragraph 3 mostly means _____.", "options": ["developing", "accepting", "resistant", "biassed"], "correct": 1, "contextKey": "rp_8"}, {"id": 222, "lesson": "reading", "type": "mcq", "q": "[Reading Task 8.5] According to paragraph 3, why should ASEAN Member States invest in culture?", "options": ["To make cultural practices similar across ASEAN countries.", "To improve people's economic welfare and create a more tolerant and diverse society.", "To reduce the influence of other cultures on national identities.", "To replace traditional cultural activities with modern industries."], "correct": 1, "contextKey": "rp_8"}, {"id": 223, "lesson": "reading", "type": "mcq", "q": "[Reading Task 9.1] What is the passage mainly concerned with?", "options": ["The environmental challenges caused by the excessive use of natural resources.", "Various national efforts to tackle the problem of rising global temperatures.", "The economic benefits of developing clean energy technologies worldwide.", "The role of international organisations in protecting endangered forests."], "correct": 1, "contextKey": "rp_9"}, {"id": 224, "lesson": "reading", "type": "mcq", "q": "[Reading Task 9.2] Why are some nations developing solar, wind and hydropower?", "options": ["To make electricity more affordable for local communities.", "To increase their competitiveness in international energy markets.", "To rely less on traditional energy sources that release harmful gases.", "To meet the growing demand for energy in the transportation sector."], "correct": 2, "contextKey": "rp_9"}, {"id": 225, "lesson": "reading", "type": "mcq", "q": "[Reading Task 9.3] What do some governments offer to encourage greener travel habits?", "options": ["Financial benefits for people choosing cleaner forms of transport.", "Free bicycles for all students attending public schools.", "Lower taxes for companies producing traditional vehicles.", "Additional parking spaces in crowded urban areas."], "correct": 0, "contextKey": "rp_9"}, {"id": 226, "lesson": "reading", "type": "mcq", "q": "[Reading Task 9.4] The word \"their\" in paragraph 2 refers to _____.", "options": ["renewable energy sources", "several countries", "fossil fuels", "financial incentives"], "correct": 1, "contextKey": "rp_9"}, {"id": 227, "lesson": "reading", "type": "mcq", "q": "[Reading Task 9.5] The word \"restore\" in paragraph 3 is closest in meaning to _____.", "options": ["protect", "recover", "destroy", "replace"], "correct": 1, "contextKey": "rp_9"}, {"id": 228, "lesson": "reading", "type": "mcq", "q": "[Reading Task 10.1] What is the passage mainly about?", "options": ["The economic importance of developing coastal tourism industries.", "The potential benefits and obstacles of generating power from ocean waves.", "The long-term negative effects of human activities on marine ecosystems.", "The growing demand for electricity in countries with long coastlines."], "correct": 1, "contextKey": "rp_10"}, {"id": 229, "lesson": "reading", "type": "mcq", "q": "[Reading Task 10.2] According to the passage, what makes wave energy a relatively dependable resource in coastal areas?", "options": ["Ocean movements are continuously produced by wind.", "Modern equipment can operate without regular maintenance.", "Coastal countries receive more sunlight throughout the year.", "Electricity can be stored directly beneath the ocean surface."], "correct": 0, "contextKey": "rp_10"}, {"id": 230, "lesson": "reading", "type": "mcq", "q": "[Reading Task 10.3] What is one difficulty associated with operating wave energy equipment?", "options": ["It requires large quantities of fossil fuels to function.", "It produces excessive noise that affects coastal communities.", "It must resist harsh marine conditions and saltwater damage.", "It depends heavily on seasonal changes in rainfall."], "correct": 2, "contextKey": "rp_10"}, {"id": 231, "lesson": "reading", "type": "mcq", "q": "[Reading Task 10.4] The word \"disturb\" in paragraph 3 is closest in meaning to _____.", "options": ["damage", "improve", "protect", "examine"], "correct": 0, "contextKey": "rp_10"}, {"id": 232, "lesson": "reading", "type": "mcq", "q": "[Reading Task 10.5] The word \"it\" in paragraph 5 refers to _____.", "options": ["technological advancement", "wave energy", "international cooperation", "electricity production"], "correct": 1, "contextKey": "rp_10"}];
+
+    // Trạng thái trong bộ nhớ RAM (KHÔNG dùng localStorage hay sessionStorage)
+    let currentFilter = 'all';
+    let quizList = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    const els = {
+      filterBtns: document.querySelectorAll('.filter-btn'),
+      toggleShuffleQ: document.getElementById('toggleShuffleQ'),
+      toggleShuffleA: document.getElementById('toggleShuffleA'),
+      btnResetTop: document.getElementById('btnResetTop'),
+      btnResetMain: document.getElementById('btnResetMain'),
+      btnRetrySummary: document.getElementById('btnRetrySummary'),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      scoreDisplay: document.getElementById('scoreDisplay'),
+      answeredDisplay: document.getElementById('answeredDisplay'),
+      progressText: document.getElementById('progressText'),
+      percentText: document.getElementById('percentText'),
+      progressBar: document.getElementById('progressBar'),
+      quizCard: document.getElementById('quizCard'),
+      summaryCard: document.getElementById('summaryCard'),
+      badgeLesson: document.getElementById('badgeLesson'),
+      badgeType: document.getElementById('badgeType'),
+      badgeStatus: document.getElementById('badgeStatus'),
+      contextContainer: document.getElementById('contextContainer'),
+      questionContent: document.getElementById('questionContent'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      explanationBox: document.getElementById('explanationBox'),
+      questionPalette: document.getElementById('questionPalette'),
+      sumTotal: document.getElementById('sumTotal'),
+      sumCorrect: document.getElementById('sumCorrect'),
+      sumWrong: document.getElementById('sumWrong'),
+      summarySubtitle: document.getElementById('summarySubtitle'),
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildQuiz(resetAnswers = true) {
+      if (resetAnswers) {
+        userAnswers = {};
+        currentIndex = 0;
+      }
+
+      const shuffleQ = els.toggleShuffleQ.checked;
+      const shuffleA = els.toggleShuffleA.checked;
+
+      let filtered = currentFilter === 'all'
+        ? [...RAW_QUESTIONS]
+        : RAW_QUESTIONS.filter(q => q.lesson === currentFilter);
+
+      if (shuffleQ) {
+        filtered = shuffleArray(filtered);
+      }
+
+      quizList = filtered.map(q => {
+        if (q.type === 'mcq') {
+          let mappedOptions = q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.correct
+          }));
+          if (shuffleA) {
+            mappedOptions = shuffleArray(mappedOptions);
+          }
+          return { ...q, renderedOptions: mappedOptions };
+        }
+        return { ...q };
+      });
+
+      els.summaryCard.classList.add('hidden');
+      els.quizCard.classList.remove('hidden');
+
+      updateFilterUI();
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function updateFilterUI() {
+      els.filterBtns.forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        if (active) {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-sky-500/20 text-sky-300 border-sky-500/40';
+        } else {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border bg-slate-900/70 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200';
+        }
+      });
+    }
+
+    function renderStats() {
+      const total = quizList.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const pct = total === 0 ? 0 : Math.round((answeredCount / total) * 100);
+
+      els.scoreDisplay.textContent = correctCount;
+      els.answeredDisplay.textContent = answeredCount;
+      els.progressText.textContent = `Câu ${Math.min(currentIndex + 1, total)} / ${total}`;
+      els.percentText.textContent = `${pct}% hoàn thành`;
+      els.progressBar.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = quizList[currentIndex];
+      if (!q) return;
+
+      const ans = userAnswers[q.id];
+
+      els.badgeLesson.textContent = LESSON_LABELS[q.lesson] || q.lesson;
+      els.badgeType.textContent = q.type === 'mcq' ? 'Nhiều lựa chọn' : 'True / False';
+
+      if (!ans) {
+        els.badgeStatus.textContent = 'Chưa trả lời';
+        els.badgeStatus.className = 'text-xs font-medium text-slate-500';
+      } else if (ans.isCorrect) {
+        els.badgeStatus.textContent = '✓ Chính xác';
+        els.badgeStatus.className = 'text-xs font-semibold text-emerald-400';
+      } else {
+        els.badgeStatus.textContent = '✕ Chưa đúng';
+        els.badgeStatus.className = 'text-xs font-semibold text-rose-400';
+      }
+
+      if (q.contextKey && CONTEXTS[q.contextKey]) {
+        els.contextContainer.className = 'context-box';
+        els.contextContainer.innerHTML = CONTEXTS[q.contextKey];
+      } else {
+        els.contextContainer.className = 'hidden';
+        els.contextContainer.innerHTML = '';
+      }
+
+      els.questionContent.innerHTML = `<span class="text-sky-400 font-semibold mr-1">Câu ${currentIndex + 1}.</span> ${escapeHtml(q.q)}`;
+      els.optionsContainer.innerHTML = '';
+
+      let correctTextDisplay = '';
+
+      if (q.type === 'mcq') {
+        const labels = ['A', 'B', 'C', 'D'];
+        q.renderedOptions.forEach((opt, idx) => {
+          if (opt.isCorrect) {
+            correctTextDisplay = `${labels[idx]}. ${opt.text}`;
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 text-sm sm:text-base cursor-pointer ';
+          let badgeCls = 'shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border ';
+
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800/80 hover:border-slate-700 text-slate-200';
+            badgeCls += 'bg-slate-800 border-slate-700 text-slate-300';
+          } else {
+            if (opt.isCorrect) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-100';
+              badgeCls += 'bg-emerald-500/30 border-emerald-400 text-emerald-200';
+            } else if (ans.selected === idx && !opt.isCorrect) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-100';
+              badgeCls += 'bg-rose-500/30 border-rose-400 text-rose-200';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+              badgeCls += 'bg-slate-900 border-slate-800 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `
+            <span class="${badgeCls}">${labels[idx]}</span>
+            <span class="pt-0.5 leading-snug">${escapeHtml(opt.text)}</span>
+          `;
+          btn.addEventListener('click', () => handleAnswerMCQ(q, idx, opt.isCorrect));
+          els.optionsContainer.appendChild(btn);
+        });
+      } else {
+        correctTextDisplay = q.correct ? 'True (Đúng)' : 'False (Sai)';
+        const tfChoices = [
+          { label: 'True (Đúng)', value: true },
+          { label: 'False (Sai)', value: false }
+        ];
+        const wrapper = document.createElement('div');
+        wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+        tfChoices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full p-4 rounded-xl border font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer ';
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-slate-200';
+          } else {
+            if (choice.value === q.correct) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300';
+            } else if (ans.selected === choice.value && choice.value !== q.correct) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-300';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `${choice.value ? '✓' : '✕'} ${choice.label}`;
+          btn.addEventListener('click', () => handleAnswerTF(q, choice.value));
+          wrapper.appendChild(btn);
+        });
+
+        els.optionsContainer.appendChild(wrapper);
+      }
+
+      if (ans) {
+        els.explanationBox.classList.remove('hidden');
+        if (ans.isCorrect) {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-emerald-300">Chính xác!</strong> Đáp án đúng: <span class="font-semibold text-emerald-100">${escapeHtml(correctTextDisplay)}</span>`;
+        } else {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-rose-500/10 border-rose-500/30 text-rose-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-rose-300">Chưa chính xác.</strong> Đáp án đúng là: <span class="font-semibold text-rose-100">${escapeHtml(correctTextDisplay)}</span>`;
+        }
+      } else {
+        els.explanationBox.classList.add('hidden');
+      }
+
+      els.btnPrev.disabled = currentIndex === 0;
+      els.btnNext.textContent = currentIndex === quizList.length - 1 ? 'Xem kết quả →' : 'Câu tiếp →';
+    }
+
+    function handleAnswerMCQ(q, idx, isCorrect) {
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = { selected: idx, isCorrect };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function handleAnswerTF(q, value) {
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = { selected: value, isCorrect: value === q.correct };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      els.questionPalette.innerHTML = '';
+      quizList.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const ans = userAnswers[q.id];
+        let cls = 'h-8 rounded-lg text-xs font-semibold border transition cursor-pointer ';
+
+        if (idx === currentIndex) {
+          cls += 'ring-2 ring-sky-500 ring-offset-1 ring-offset-[#131926] ';
+        }
+
+        if (!ans) {
+          cls += 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800';
+        } else if (ans.isCorrect) {
+          cls += 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300';
+        } else {
+          cls += 'bg-rose-500/20 border-rose-500/40 text-rose-300';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          els.summaryCard.classList.add('hidden');
+          els.quizCard.classList.remove('hidden');
+          renderQuestion();
+          renderStats();
+          renderPalette();
+        });
+
+        els.questionPalette.appendChild(btn);
+      });
+    }
+
+    function showSummary() {
+      const total = quizList.length;
+      const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const wrongCount = Object.values(userAnswers).filter(a => !a.isCorrect).length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const acc = total === 0 ? 0 : Math.round((correctCount / total) * 100);
+
+      els.sumTotal.textContent = total;
+      els.sumCorrect.textContent = correctCount;
+      els.sumWrong.textContent = wrongCount;
+      els.summarySubtitle.textContent = `Bạn đã trả lời ${answeredCount}/${total} câu (${acc}% chính xác).`;
+
+      els.quizCard.classList.add('hidden');
+      els.summaryCard.classList.remove('hidden');
+    }
+
+    // Event Listeners
+    els.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        buildQuiz(true);
+      });
+    });
+
+    els.toggleShuffleQ.addEventListener('change', () => buildQuiz(true));
+    els.toggleShuffleA.addEventListener('change', () => buildQuiz(true));
+
+    [els.btnResetTop, els.btnResetMain, els.btnRetrySummary].forEach(btn => {
+      btn.addEventListener('click', () => buildQuiz(true));
+    });
+
+    els.btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      }
+    });
+
+    els.btnNext.addEventListener('click', () => {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      } else {
+        showSummary();
+      }
+    });
+
+    buildQuiz(true);
+  </script>
+</body>
+</html>
