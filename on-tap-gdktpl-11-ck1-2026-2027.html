@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập GDKTPL 11 - Cuối Học Kỳ I (2026 - 2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0b0f19',
+            cardbg: '#131926',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .context-box {
+      background-color: #090d16;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/20">GDKTPL 11</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Ôn tập Cuối Học Kỳ I (2026 - 2027)</h1>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Bài 4, 5, 6, 7 &amp; 8 &bull; 53 câu Trắc nghiệm &amp; 24 ý Đúng/Sai (Tổng: 77 mục)</p>
+      </div>
+
+      <!-- Score badge -->
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2 text-xs sm:text-sm">
+          <span class="text-slate-400">Điểm:</span>
+          <span id="scoreDisplay" class="font-bold text-emerald-400 font-mono">0</span>
+          <span class="text-slate-600">/</span>
+          <span id="answeredDisplay" class="font-medium text-slate-300 font-mono">0</span>
+        </div>
+        <button id="btnResetTop" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.98] text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5 sm:py-7 flex flex-col gap-5">
+
+    <!-- Source Integrity Notice -->
+    <section class="rounded-xl bg-amber-500/10 border border-amber-500/25 px-4 py-3 text-xs sm:text-[13px] text-amber-200/90 leading-relaxed flex items-start gap-2.5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+      </svg>
+      <div>
+        <strong class="text-amber-300">Lưu ý về đáp án:</strong> Tệp đề cương gốc (bản <span class="font-mono">- HS.docx</span>) không kèm bảng đáp án và không tô màu/gạch chân đáp án đúng. Toàn bộ nội dung câu hỏi và lựa chọn được giữ nguyên văn từ tệp (không thêm/bớt/sửa). Phần chấm điểm sử dụng <strong>đáp án gợi ý</strong> theo kiến thức GDKTPL 11 &mdash; bạn nên đối chiếu thêm với đáp án chính thức của giáo viên (đặc biệt ở Bài 4 Câu 9 trùng C/D, Bài 7 Câu 1 có 2 dòng nhãn D., và Bài 7 Đúng/Sai Câu 2 ý d).
+      </div>
+    </section>
+
+    <!-- Filter & Options Bar -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4 flex flex-col gap-4 shadow-lg shadow-black/20">
+      <!-- Topic Filters -->
+      <div>
+        <div class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Chọn phạm vi ôn tập</div>
+        <div id="filterGroup" class="flex flex-wrap gap-2">
+          <button data-filter="all" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Tất cả (77 câu)</button>
+          <button data-filter="bai4" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 4 - TN (10 câu)</button>
+          <button data-filter="bai5" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 5 - TN (10 câu)</button>
+          <button data-filter="bai6_tn" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 6 - TN (11 câu)</button>
+          <button data-filter="bai7_tn" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 7 - TN (12 câu)</button>
+          <button data-filter="bai8" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Bài 8 - TN (10 câu)</button>
+          <button data-filter="ds_bai6" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Đúng/Sai - Bài 6 (8 ý)</button>
+          <button data-filter="ds_bai7" type="button" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border">Đúng/Sai - Bài 7 (16 ý)</button>
+        </div>
+      </div>
+
+      <!-- Shuffle Options & Big Reset Button -->
+      <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleQ" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input id="toggleShuffleA" type="checkbox" class="w-4 h-4 rounded accent-sky-500 bg-slate-800 border-slate-700" />
+            <span>Xáo trộn đáp án (A/B/C/D)</span>
+          </label>
+        </div>
+        <button id="btnResetMain" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Làm lại từ đầu (Xóa đáp án cũ)
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span id="progressText" class="font-medium text-slate-300">Câu 1 / 77</span>
+        <span id="percentText" class="text-slate-400 font-mono">0% hoàn thành</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <section id="quizCard" class="rounded-2xl bg-[#131926] border border-slate-800/80 p-5 sm:p-6 shadow-xl shadow-black/25 flex flex-col gap-5">
+      <!-- Meta badges -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="badgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Bài 4 - TN</span>
+          <span id="badgeType" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Nhiều lựa chọn</span>
+        </div>
+        <span id="badgeStatus" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">Chưa trả lời</span>
+      </div>
+
+      <!-- Context / Passage (only for TF questions) -->
+      <div id="contextContainer" class="hidden"></div>
+
+      <!-- Question Text -->
+      <div id="questionContent" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></div>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="flex flex-col gap-3"></div>
+
+      <!-- Feedback Box -->
+      <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+      <!-- Navigation Controls -->
+      <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-sm font-medium border border-slate-700 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Câu trước
+        </button>
+        <button id="btnNext" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-sky-900/30 transition cursor-pointer">
+          <span>Câu tiếp</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Card -->
+    <section id="summaryCard" class="hidden rounded-2xl bg-gradient-to-br from-[#131926] to-[#0f172a] border border-sky-500/30 p-6 sm:p-8 text-center shadow-2xl">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Hoàn thành lượt ôn tập!</h2>
+      <p id="summarySubtitle" class="text-slate-400 text-sm mt-1 mb-5"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs text-slate-400">Tổng số câu</div>
+          <div id="sumTotal" class="text-lg font-bold text-slate-100 mt-0.5 font-mono">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs text-emerald-300">Trả lời đúng</div>
+          <div id="sumCorrect" class="text-lg font-bold text-emerald-400 mt-0.5 font-mono">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+          <div class="text-xs text-rose-300">Trả lời sai</div>
+          <div id="sumWrong" class="text-lg font-bold text-rose-400 mt-0.5 font-mono">0</div>
+        </div>
+      </div>
+      <button id="btnRetrySummary" type="button" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-[0.98] text-white font-semibold text-sm transition cursor-pointer shadow-lg shadow-sky-900/30">
+        Làm lại lượt mới (Xóa sạch đáp án cũ)
+      </button>
+    </section>
+
+    <!-- Quick Question Palette -->
+    <section class="rounded-2xl bg-[#131926] border border-slate-800/80 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Danh sách câu hỏi</span>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-500/60"></span> Đúng</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-500/60"></span> Sai</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700"></span> Chưa làm</span>
+        </div>
+      </div>
+      <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 px-4 text-center text-xs text-slate-500 border-t border-slate-900">
+    Không lưu đáp án vào localStorage &bull; Mỗi lần tải lại trang hoặc bấm "Làm lại từ đầu" sẽ reset hoàn toàn.
+  </footer>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // TƯ LIỆU CHO CÁC CÂU ĐÚNG/SAI (NGUYÊN VĂN TỪ TỆP ĐỀ CƯƠNG GỐC)
+    // =========================================================================
+    const CONTEXTS = {
+  "b6_c1": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 6 — Câu 1<\/div><p>Khởi nghiệp từ một sinh viên tốt nghiệp đại học ngành chế tạo ô tô, ban đầu ông H làm việc cho một nhà máy sửa chữa ô tô. Sau 5 năm làm quen với công việc, chịu khó học hỏi, ông quyết định thành lập cơ sở sửa chữa ô tô, xe máy, sau này phát triển thành công ty chuyên lắp ráp và kinh doanh ô tô. Để công ty hoạt động có hiệu quả, ông luôn chủ động, sáng tạo, nắm bắt cơ hội, vạch ra chiến lược kinh doanh; tự trang bị cho mình những kiến thức, kĩ năng quản trị doanh nghiệp, xây dựng hệ thống quản lí nội bộ công ty chuyên nghiệp, tạo dựng được mối quan hệ rộng rãi với các đối tác, khách hàng và xây dựng được văn hoá công ty.<\/p>",
+  "b6_c2": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 6 — Câu 2<\/div><p>Anh N có ý tưởng thành lập doanh nghiệp sản xuất mĩ phẩm. Anh đã phát huy thế mạnh của bản thân về kiến thức hoá học, sinh học, dược học, cho ra các sản phẩm chất lượng và an toàn. Thông qua việc khảo sát thị hiếu của thị trường, anh lên kế hoạch kinh doanh, hướng đến các sản phẩm vì sắc đẹp, sức khỏe người tiêu dùng. Dù phải đối diện với rất nhiều thử thách vì là doanh nghiệp mới; nguy cơ cạnh tranh của các doanh nghiệp cùng ngành; nhưng anh N tin với sự quyết tâm và kiên trì học hỏi, đi từng bước nhỏ, lên kế hoạch cụ thể, đặt chất lượng sản phẩm lên hàng đầu thì doanh nghiệp sẽ xây dựng được thương hiệu.<\/p>",
+  "b7_c1": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 7 — Câu 1<\/div><p>Trong nhiều năm qua, Công ty T luôn giữ vững các nguyên tắc, chuẩn mực đạo đức trong hoạt động sản xuất – kinh doanh. Công ty luôn đặt lợi ích và yêu cầu của khách hàng lên hàng đầu nên các loại sản phẩm luôn đạt chất lượng cao, năng lực cạnh tranh và danh tiếng của công ty lan toả rộng rãi trên thị trường trong và ngoài nước. Công ty T đã nhận được nhiều giải thưởng uy tín của quốc gia và quốc tế cho hoạt động kinh doanh vì lợi ích người tiêu dùng, cộng đồng và góp phần bảo vệ môi trường.<\/p>",
+  "b7_c2": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 7 — Câu 2<\/div><p>Công ty D chuyên sản xuất bột ngọt, tinh bột, nước đường. Trong quá trình sản xuất các sản phẩm này, công ty đã thiết kế và lắp đặt hệ thống đường ống kĩ thuật để bơm dịch thải lỏng của nhà máy sản xuất, xả trực tiếp vào sông không đúng với nội dung báo cáo môi trường đã được phê duyệt, gây ô nhiễm môi trường ở địa phương.<\/p>",
+  "b7_c3": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 7 — Câu 3<\/div><p>Nhiều năm qua, Công ty A được bình chọn là Thương hiệu được chọn mua nhiều nhất trong năm của ngành may mặc. Người tiêu dùng tin tưởng và đánh giá cao các sản phẩm vì công ty luôn trung thực về chất lượng đã cam kết. Nhiều đối tượng khách hàng tìm được sản phẩm ưa thích của mình vì giá cả phù hợp với thu nhập và nhu cầu. Bên cạnh đó, công ty luôn chủ động lấy ý kiến phản hồi để điều chỉnh sản phẩm của mình cũng như thực hiện các chính sách chăm sóc khách hàng tận tâm, tận tụy. Bên cạnh đó công ty luôn chú trọng tới đời sống người lao động, ngoài các chế độ lương thưởng theo cam kết, hành năm công ty còn tổ chức các hoạt vui chơi, trải nghiệm, thăm và tặng quà cho thân nhân gia đình người lao động, từ đó tạo nên sự đoàn kết, gắn bó của người lao động với công ty.<\/p>",
+  "b7_c4": "<div class=\"text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5\">Tư liệu • Bài 7 — Câu 4<\/div><p>Chị M là giám đốc công ty kinh doanh các mặt hàng tiêu dùng. Từ khi thành lập, chị M không ngừng lao động sáng tạo, xây dựng công ty ngày càng lớn mạnh, tạo ra nhiều công ăn việc làm, ổn định đời sống cho người lao đông và đóng góp đầy đủ các nghĩa vụ kinh tế – xã hội với đất nước. Trong kinh doanh, chị M luôn chú trọng đến chất lượng sản phẩm và uy tín với khách hàng. Chị còn giáo dục nhân viên của mình thái độ phục vụ khách hàng tận tình, trách nhiệm. Khi thị trường bán lẻ gặp khó khăn, chị M vẫn cố gắng đảm bảo công ăn việc làm, chế độ tiền lương cho người lao động trong công ty và tích cực tìm các giải pháp khắc phục. Nhờ đó, người lao động trong công ty của chị luôn nỗ lực hết mình, giữ gìn lề lối, tác phong trong công việc. Hằng năm, công ty còn đóng góp hàng chục tỉ đồng tiền thuế cho ngân sách nhà nước và thực hiện tốt trách nhiệm xã hội.<\/p>"
+};
+
+    const LESSON_LABELS = {
+      bai4: 'Bài 4 - Thất nghiệp',
+      bai5: 'Bài 5 - Thị trường LĐ & Việc làm',
+      bai6_tn: 'Bài 6 - Ý tưởng & Cơ hội KD',
+      bai7_tn: 'Bài 7 - Đạo đức kinh doanh',
+      bai8: 'Bài 8 - Văn hóa tiêu dùng',
+      ds_bai6: 'Đúng/Sai - Bài 6',
+      ds_bai7: 'Đúng/Sai - Bài 7'
+    };
+
+    const ICON_CHECK = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+    const ICON_X = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>';
+    const ICON_ARROW_RIGHT = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>';
+
+    // =========================================================================
+    // TOÀN BỘ 53 CÂU TRẮC NGHIỆM + 24 Ý ĐÚNG/SAI (NGUYÊN VĂN TỪ TỆP ĐỀ CƯƠNG)
+    // Đáp án "correct" là đáp án gợi ý giải theo kiến thức GDKTPL 11 vì tệp - HS.docx không có đáp án.
+    // =========================================================================
+    const RAW_QUESTIONS = [
+  {
+    "id": 1,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Tình trạng người lao động mong muốn có việc làm nhưng chưa tìm được việc làm là nội dung của khái niệm",
+    "options": [
+      "thất nghiệp.",
+      "lạm phát.",
+      "thu nhập.",
+      "khủng hoảng."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Khi người lao động trong độ tuổi lao động, có khả năng lao động, muốn làm việc nhưng không thể tìm được việc làm khi đó người lao động đó đang",
+    "options": [
+      "trưởng thành.",
+      "phát triển.",
+      "thất nghiệp.",
+      "tự tin."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Trong nền kinh tế, việc phân chia thất nghiệp thành thất nghiệp tự nguyện, thất nghiệp không tự nguyện là căn cứ vào",
+    "options": [
+      "tính chất của thất nghiệp.",
+      "nguồn gốc thất nghiệp.",
+      "chu kỳ thất nghiệp.",
+      "cơ cấu thất nghiệp."
+    ],
+    "correct": 0,
+    "note": "Phân loại theo tính chất gồm thất nghiệp tự nguyện và thất nghiệp không tự nguyện (còn theo nguồn gốc gồm tạm thời, cơ cấu, chu kì)."
+  },
+  {
+    "id": 4,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Trong nền kinh tế, căn cứ vào tính chất của thất nghiệp thì thất nghiệp được chia thành thất nghiệp tự nguyện và thất nghiệp",
+    "options": [
+      "tự giác.",
+      "quyền lực.",
+      "không tự nguyện.",
+      "luôn bắt buộc."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 5,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Khi thất nghiệp trong xã hội tăng cao sẽ dẫn đến",
+    "options": [
+      "nhu cầu tiêu dùng giảm.",
+      "nhu cầu tiêu dùng tăng.",
+      "lượng cầu càng tăng cao.",
+      "lượng cung càng tăng cao."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 6,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Tình trạng thất nghiệp xuất hiện khi người lao động thay đổi công việc hoặc chỗ ở,... chưa xin được việc làm mới, gọi là",
+    "options": [
+      "thất nghiệp tạm thời.",
+      "thất nghiệp cơ cấu.",
+      "thất nghiệp chu kì.",
+      "thất nghiệp thời vụ."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 7,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Tình trạng thất nghiệp xuất hiện do có sự dịch chuyển cơ cấu giữa các ngành trong nền kinh tế hoặc sự thay đổi phương thức sản xuất trong một ngành được gọi là",
+    "options": [
+      "thất nghiệp thời vụ.",
+      "thất nghiệp cơ cấu.",
+      "thất nghiệp chu kì.",
+      "thất nghiệp tự nguyện."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 8,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Tình trạng thất nghiệp xuất hiện do tính chu kì của nền kinh tế bị suy thoái hoặc khủng hoảng dẫn đến mức cầu chung về lao động giảm được gọi là",
+    "options": [
+      "thất nghiệp tự nguyện.",
+      "thất nghiệp trá hình.",
+      "thất nghiệp chu kì.",
+      "thất nghiệp cơ cấu."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 9,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Việc một số lao động mất việc khi nền kinh tế rơi vào thời kì khủng hoảng, trì trệ được gọi là",
+    "options": [
+      "thất nghiệp tạm thời",
+      "thất nghiệp chu kì",
+      "thất nghiệp cơ cấu.",
+      "thất nghiệp cơ cấu."
+    ],
+    "correct": 1,
+    "note": "Lưu ý đề gốc: phương án C và D bị trùng nội dung (\"thất nghiệp cơ cấu.\"). Đáp án gợi ý đúng là B."
+  },
+  {
+    "id": 10,
+    "lesson": "bai4",
+    "type": "mcq",
+    "q": "Nội dung nào sau đây không phản ánh đúng nguyên nhân khách quan dẫn đến tình trạng thất nghiệp?",
+    "options": [
+      "Sự mất cân đối giữa lượng cung và cầu trên thị trường lao động.",
+      "Người lao động thiếu chuyên môn, nghiệp vụ và kĩ năng làm việc.",
+      "Nền kinh tế suy thoái nên các doanh nghiệp thu hẹp quy mô sản xuất.",
+      "Cơ cấu kinh tế chuyển dịch nên đặt ra yêu cầu mới về chất lượng lao động."
+    ],
+    "correct": 1,
+    "note": "Thiếu chuyên môn, nghiệp vụ và kĩ năng làm việc là nguyên nhân chủ quan từ phía người lao động, không phải nguyên nhân khách quan. (Lưu ý: trong tệp gốc chữ \"B.\" vô tình không được in đậm như A/C/D.)"
+  },
+  {
+    "id": 11,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Khi tham gia vào thị trường lao động, người bán sức lao động còn có thể gọi là",
+    "options": [
+      "cung về sức lao động.",
+      "cầu về sức lao động.",
+      "giá cả sức lao động.",
+      "tiền tệ sức lao động."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 12,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Một trong những yếu tố cấu thành thị trường lao động là",
+    "options": [
+      "giá cả sức lao động.",
+      "tỷ giá hối đoái tiền tệ.",
+      "thị trường tiền tệ.",
+      "thị trường chứng khoán."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 13,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Trong mối quan hệ giữa thị trường việc làm và thị trường lao động, khi khả năng cung ứng lao động lớn hơn khả năng tạo việc làm sẽ dẫn đến hiện tượng nào trong xã hội gia tăng?",
+    "options": [
+      "Lạm phát.",
+      "Thất nghiệp.",
+      "Cạnh tranh.",
+      "Khủng hoảng."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 14,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Việc giải quyết tốt mối quan hệ giữa thị trường việc làm và thị trường lao động sẽ góp phần giảm thất nghiệp và gia tăng nhiều",
+    "options": [
+      "việc làm.",
+      "thất nghiệp.",
+      "lạm phát.",
+      "khủng hoảng."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 15,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Trong bối cảnh nền kinh tế nước ta hiện nay, các doanh nghiệp có xu hướng tuyển dụng lao động",
+    "options": [
+      "chất lượng cao.",
+      "chất lượng thấp.",
+      "không đào tạo.",
+      "không trình độ."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 16,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Những hoạt động lao động tạo ra thu nhập mà pháp luật không cấm là nội dung của khái niệm",
+    "options": [
+      "thất nghiệp.",
+      "lao động.",
+      "việc làm.",
+      "sức lao động."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 17,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Sự thoả thuận, xác lập hợp đồng làm việc giữa người lao động và người sử dụng lao động về việc làm, tiền lương và điều kiện làm việc được gọi là",
+    "options": [
+      "thị trường tài chính.",
+      "thị trường kinh doanh.",
+      "thị trường việc làm.",
+      "thị trường thất nghiệp."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 18,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Việc mở rộng quy mô và chất lượng các trường dạy nghề là sẽ góp phần nâng cao chất lượng nguồn nhân lực và tạo ra nguồn lao động dồi dào để phát triển",
+    "options": [
+      "thị trường việc làm.",
+      "xuất khẩu hàng hóa.",
+      "tăng thu ngân sách.",
+      "du lịch giá rẻ."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 19,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Hoạt động nào dưới đây được coi là việc làm?",
+    "options": [
+      "Mọi hoạt động mang lại thu nhập cho con người.",
+      "Mọi hoạt động tạo ra của cải vật chất cho cá nhân.",
+      "Hoạt động lao động tạo ra thu nhập hợp pháp",
+      "Mọi hoạt động của người từ đủ 18 tuổi trở lên."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 20,
+    "lesson": "bai5",
+    "type": "mcq",
+    "q": "Đối với người lao động, khi tham gia vào thị trường việc làm nhằm mục đích nào dưới đây?",
+    "options": [
+      "Tăng thu nhập cá nhân.",
+      "Tìm kiếm việc làm cho mình.",
+      "Tuyển được nhiều lao động mới.",
+      "Hưởng phí trung gian môi giới."
+    ],
+    "correct": 1,
+    "note": "Người lao động tham gia thị trường việc làm nhằm mục đích trực tiếp là tìm kiếm việc làm cho mình."
+  },
+  {
+    "id": 21,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Các nguồn giúp tạo ý tưởng kinh doanh của chủ thể sản xuất kinh doanh xuất phát từ yếu tố nào dưới đây?",
+    "options": [
+      "Lợi thế nội tại và cơ hội bên ngoài.",
+      "Điểm yếu nội tại và khó khăn bên ngoài.",
+      "Mâu thuẫn của chủ thể sản xuất.",
+      "Khó khăn của chủ thể sản xuất."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 22,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Trong các nguồn giúp tạo ý tưởng kinh doanh dưới đây, yếu tố nào không thuộc lợi thế nội tại của chủ thể sản xuất kinh doanh?",
+    "options": [
+      "Sự đam mê của chủ thể sản xuất kinh doanh.",
+      "Sự hiểu biết của chủ thể sản xuất kinh doanh.",
+      "Khả năng huy động các nguồn lực.",
+      "Chính sách vĩ mô của Nhà nước."
+    ],
+    "correct": 3,
+    "note": "Chính sách vĩ mô của Nhà nước là yếu tố cơ hội/môi trường bên ngoài, không phải lợi thế nội tại."
+  },
+  {
+    "id": 23,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Trong các nguồn giúp tạo ý tưởng kinh doanh, yếu tố nào dưới đây không thuộc về cơ hội bên ngoài của các chủ thể sản xuất kinh doanh?",
+    "options": [
+      "Nhu cầu của thị trường.",
+      "Sự cạnh tranh giữa các chủ thể.",
+      "Khả năng huy động các nguồn lực.",
+      "Vị trí triển khai hoạt động kinh doanh."
+    ],
+    "correct": 2,
+    "note": "Khả năng huy động các nguồn lực thuộc về lợi thế nội tại của chủ thể kinh doanh."
+  },
+  {
+    "id": 24,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Nội dung nào sau đây phản ánh đúng lợi thế nội tại giúp hình thành ý tưởng kinh doanh?",
+    "options": [
+      "Chính sách vĩ mô của nhà nước.",
+      "Nhu cầu sản phẩm trên thị trường.",
+      "Lợi thế về nguồn cung ứng sản phẩm.",
+      "Đam mê của chủ thể kinh doanh."
+    ],
+    "correct": 3
+  },
+  {
+    "id": 25,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Yếu tố nào dưới đây không phải là tiêu chí để đánh giá một ý tưởng kinh doanh tốt?",
+    "options": [
+      "Có ưu thế vượt trội.",
+      "Có tính mới mẻ, độc đáo.",
+      "Không có tính khả thi.",
+      "Có lợi thế cạnh tranh."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 26,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Những suy nghĩ, hành động sáng tạo, có tính khả thi, có thể đem lại lợi nhuận trong kinh doanh được gọi là",
+    "options": [
+      "ý tưởng kinh doanh.",
+      "ý tưởng nghệ thuật.",
+      "ý tưởng hội họa.",
+      "ý tưởng kiến trúc."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 27,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Nội dung nào dưới đây phản ánh tầm quan trọng của việc xây dựng ý tưởng kinh doanh?",
+    "options": [
+      "Đem lại lợi nhuận cho chủ thể kinh doanh.",
+      "Lành mạnh hóa và thúc đẩy thị trường.",
+      "Giảm thiếu nguy cơ lạm phát, tăng giá.",
+      "Nâng tầm thương hiệu quốc gia."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 28,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Khi tiến hành xây dựng ý tưởng kinh doanh, các chủ thể không cần quan tâm đến yếu tố nào dưới đây?",
+    "options": [
+      "Tính mới mẻ.",
+      "Tính khả thi.",
+      "Tính cạnh tranh.",
+      "Tính ôn hòa."
+    ],
+    "correct": 3
+  },
+  {
+    "id": 29,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Nhân tố nào dưới đây không phải là yếu tố nội tại giúp tạo ý tưởng kinh doanh cho mỗi cá nhân?",
+    "options": [
+      "Sự đam mê.",
+      "Kinh nghiệm.",
+      "Hiểu biết.",
+      "Vị trí địa lý"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 30,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Một trong những lợi thế nội tại giúp cá nhân tạo ý tưởng kinh doanh đó là",
+    "options": [
+      "sự đam mê.",
+      "địa điểm cư trú.",
+      "địa điểm kinh doanh.",
+      "sự cạnh tranh đối thủ."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 31,
+    "lesson": "bai6_tn",
+    "type": "mcq",
+    "q": "Khi có được những điều kiện, hoàn cảnh thuận lợi để chủ thể kinh tế thực hiện được mục tiêu kinh doanh của mình nhằm thu lợi nhuận đó là",
+    "options": [
+      "ý tưởng kinh doanh.",
+      "cơ hội kinh doanh.",
+      "mục tiêu kinh doanh.",
+      "chiến lược kinh doanh."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 32,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Hành vi nào dưới đây là biểu hiện của đạo đức kinh doanh?",
+    "options": [
+      "Tìm mọi cách để triệt hạ đối thủ cạnh tranh.",
+      "Đảm bảo lợi ích chính đáng cho người lao động.",
+      "Sản xuất, kinh doanh hàng giả, kém chất lượng.",
+      "Phân biệt đối xử giữa các lao động nam và nữ.",
+      "không sản xuất, kinh doanh hàng kém chất lượng."
+    ],
+    "correct": [
+      1,
+      4
+    ],
+    "optionLabels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "D"
+    ],
+    "note": "Lưu ý đề gốc: có 2 dòng nhãn \"D.\" (tổng 5 lựa chọn). Cả B (\"Đảm bảo lợi ích chính đáng cho người lao động.\") và dòng D thứ hai (\"không sản xuất, kinh doanh hàng kém chất lượng.\") đều đúng theo kiến thức đạo đức kinh doanh — quiz giữ nguyên cả 5 dòng và chấp nhận cả hai."
+  },
+  {
+    "id": 33,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Đối với các chủ thể sản xuất kinh doanh, việc hoàn thành tốt các nhiệm vụ đề ra, đem được lại lợi ích cho doanh nghiệp và xã hội là đã thực hiện tốt phẩm chất đạo đức kinh doanh nào dưới đây?",
+    "options": [
+      "Trung thực",
+      "Trách nhiệm",
+      "Có nguyên tắc",
+      "Gắn kết các lợi ích"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 34,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Đối với Nhà nước và xã hội, đạo đức kinh doanh của chủ thể sản xuất kinh doanh không biểu hiện ở hành vi, việc làm nào dưới đây?",
+    "options": [
+      "Tuân thủ quy định của pháp luật.",
+      "Nộp thuế đầy đủ và đúng hạn.",
+      "Không sản xuất hàng quốc cấm.",
+      "Sử dụng các thủ đoạn phi pháp."
+    ],
+    "correct": 3
+  },
+  {
+    "id": 35,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Trong các yếu tố dưới đây, yếu tố nào góp phần hình thành nên đạo đức kinh doanh của các chủ thể?",
+    "options": [
+      "Nhanh nhẹn, quyết đoán trong mọi trường hợp.",
+      "Tính trung thực và tôn trọng con người.",
+      "Linh hoạt trong mọi hoàn cảnh.",
+      "Nắm bắt kịp thời tâm lí khách hàng."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 36,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Hành vi nào dưới đây không vi phạm đạo đức kinh doanh?",
+    "options": [
+      "Xả thải chưa xử lí ra môi trường.",
+      "Trả lương đúng hạn cho nhân viên.",
+      "Quảng cáo sai sự thật về hàng hoá.",
+      "Khai thác trái phép tài nguyên."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 37,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Đối với hoạt động sản xuất, kinh doanh, đạo đức kinh doanh cần thiết trong hoạt động nào dưới đây của lãnh đạo doanh nghiệp?",
+    "options": [
+      "Quản lí doanh nghiệp.",
+      "Bảo trợ truyền thông.",
+      "Làm công tác xã hội.",
+      "Bảo lãnh ngân hàng."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 38,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Đạo đức kinh doanh không thể hiện ở việc các chủ thể kinh tế khi tiến hành hoạt động sản xuất kinh doanh phải có trách nhiệm với",
+    "options": [
+      "đối tác.",
+      "khách hàng.",
+      "người tiêu dùng.",
+      "bạn bè."
+    ],
+    "correct": 3
+  },
+  {
+    "id": 39,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Đạo đức kinh doanh thể hiện ở nguyên tắc nào dưới đây?",
+    "options": [
+      "Tôn trọng bản thân mình.",
+      "Tôn trọng con người.",
+      "Tôn trọng lợi ích nhóm.",
+      "Tôn trọng lợi ích của bản thân."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 40,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó phải có",
+    "options": [
+      "chữ tín",
+      "nhiều tiền.",
+      "cổ phiếu.",
+      "địa vị."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 41,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó luôn luôn rèn luyện cho mình đức tính",
+    "options": [
+      "nóng nảy",
+      "trung thực.",
+      "cương quyết.",
+      "nhân nhượng."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 42,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó luôn luôn rèn luyện cho mình đức tính",
+    "options": [
+      "nhân nhượng.",
+      "trách nhiệm.",
+      "vô tư.",
+      "tư lợi"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 43,
+    "lesson": "bai7_tn",
+    "type": "mcq",
+    "q": "Khi nói về đạo đức kinh doanh của một chủ thể nào đó, người ta không đề cập đến phẩm chất nào dưới đây?",
+    "options": [
+      "Cần cù.",
+      "Trách nhiệm.",
+      "Trung thực.",
+      "lừa đảo."
+    ],
+    "correct": 3
+  },
+  {
+    "id": 44,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Việc duy trì văn hóa tiêu dùng của mỗi quốc gia dân tộc sẽ góp phần phát huy các",
+    "options": [
+      "giá trị tương lai.",
+      "giá trị truyền thống.",
+      "lợi thế cạnh tranh.",
+      "lợi thế doanh nghiệp."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 45,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Đối với mỗi doanh nghiệp, văn hóa tiêu dùng sẽ tác động đến yếu tố nào của doanh nghiệp?",
+    "options": [
+      "Dây chuyền sản xuất.",
+      "Cách thức phân phối.",
+      "Chiến lược kinh doanh.",
+      "Đối thủ kinh doanh."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 46,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Đối với xã hội, việc duy trì và thực hiện tốt văn hóa tiêu dùng sẽ góp phần thay đổi",
+    "options": [
+      "phong cách tiêu dùng.",
+      "quy mô sản xuất.",
+      "chiến lược kinh doanh.",
+      "hạn chế lạm phát."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 47,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Văn hoá tiêu dùng là nét đẹp trong thói quen, tập quán tiêu dùng của cá nhân, cộng đồng hình thành, phát triển theo thời gian và biểu hiện qua",
+    "options": [
+      "hành vi tiêu dùng.",
+      "thủ đoạn phi pháp.",
+      "đối thủ cạnh tranh.",
+      "hiệu quả sản xuất."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 48,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Những nét đẹp trong thói quen, tập quán tiêu dùng của cá nhân, cộng đồng hình thành, phát triển theo thời gian và biểu hiện qua hành vi tiêu dùng được gọi là",
+    "options": [
+      "cơ hội tiêu dùng.",
+      "văn hóa tiêu dùng.",
+      "văn hóa giao tiếp.",
+      "văn hóa doanh nhân."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 49,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Xét về truyền thống dân tộc, văn hóa tiêu dùng là một bộ phận của",
+    "options": [
+      "văn hóa dân tộc.",
+      "văn hóa vùng miền.",
+      "văn hóa du mục.",
+      "văn hóa địa phương."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 50,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Xét về biểu hiện, văn hóa tiêu dùng thường được biểu hiện thông qua",
+    "options": [
+      "pháp luật.",
+      "tập quán.",
+      "lễ nghi.",
+      "tôn giáo."
+    ],
+    "correct": 1
+  },
+  {
+    "id": 51,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Xét về biểu hiện, văn hóa tiêu dùng thường được biểu hiện thông qua",
+    "options": [
+      "thói quen.",
+      "chính sách.",
+      "tập đoàn.",
+      "lễ hội."
+    ],
+    "correct": 0
+  },
+  {
+    "id": 52,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Xét về mặt văn hóa, văn hóa tiêu dùng góp phần giữ gìn và phát huy các giá trị truyền thống về",
+    "options": [
+      "nhân đạo.",
+      "cạnh tranh.",
+      "tiêu dùng.",
+      "sản xuất."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 53,
+    "lesson": "bai8",
+    "type": "mcq",
+    "q": "Đối với mỗi doanh nghiệp, văn hóa tiêu dùng không đóng vai trò nào dưới đây?",
+    "options": [
+      "Xây dựng chiến lược sản phẩm.",
+      "Xác định chiến lược kinh doanh.",
+      "Triệt tiêu quyền lợi khách hàng.",
+      "Tạo được ấn tượng với khác hàng."
+    ],
+    "correct": 2
+  },
+  {
+    "id": 54,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c1",
+    "q": "[Bài 6 Câu 1 - Ý a] Ông H có năng lực chuyên môn vững vàng thể hiện ở việc ông H đã có kiến thức, kĩ năng và nhiều năm kinh nghiệm trong lĩnh vực sửa chữa ô tô, xe máy.",
+    "correct": true,
+    "note": "Ông tốt nghiệp đại học ngành chế tạo ô tô và có 5 năm làm việc tại nhà máy sửa chữa ô tô."
+  },
+  {
+    "id": 55,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c1",
+    "q": "[Bài 6 Câu 1 - Ý b] Việc ông H luôn chủ động, sáng tạo, nắm bắt cơ hội, vạch ra chiến lược kinh doanh thể hiện ông là người có năng lực học tập.",
+    "correct": false,
+    "note": "Chủ động, sáng tạo, nắm bắt cơ hội, vạch ra chiến lược kinh doanh là biểu hiện của năng lực lãnh đạo, không phải năng lực học tập."
+  },
+  {
+    "id": 56,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c1",
+    "q": "[Bài 6 Câu 1 - Ý c] Nhờ có năng lực quản lý, ông H đã xây dựng hệ thống quản lí nội bộ công ty chuyên nghiệp nhờ.",
+    "correct": true,
+    "note": "Xây dựng hệ thống quản lí nội bộ công ty chuyên nghiệp thể hiện năng lực quản lí. (Giữ nguyên lỗi đánh máy \"nhờ.\" ở cuối câu trong tệp gốc.)"
+  },
+  {
+    "id": 57,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c1",
+    "q": "[Bài 6 Câu 1 - Ý d] Việc ông H tự trang bị cho mình những kiến thức, kĩ năng quản trị doanh nghiệp thể hiện ông H có năng lực quản lý và tích lũy kiến thức.",
+    "correct": true,
+    "note": "Tự trang bị kiến thức, kĩ năng quản trị doanh nghiệp thể hiện tinh thần học tập, tích lũy kiến thức để nâng cao năng lực quản lí."
+  },
+  {
+    "id": 58,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c2",
+    "q": "[Bài 6 Câu 2 - Ý a] Anh N xây dựng ý tưởng kinh doanh phù hợp với bản thân anh.",
+    "correct": true,
+    "note": "Anh N phát huy đúng thế mạnh bản thân về kiến thức hóa học, sinh học, dược học để làm mỹ phẩm."
+  },
+  {
+    "id": 59,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c2",
+    "q": "[Bài 6 Câu 2 - Ý b] Thế mạnh của anh N chính là anh có nhiều kinh nghiệm trong việc kinh doanh mỹ phẩm nên ý tưởng kinh doanh như vậy là hợp lý.",
+    "correct": false,
+    "note": "Tư liệu nêu thế mạnh là kiến thức hóa học, sinh học, dược học — không nêu anh có nhiều kinh nghiệm kinh doanh mỹ phẩm (thực tế đây là doanh nghiệp mới)."
+  },
+  {
+    "id": 60,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c2",
+    "q": "[Bài 6 Câu 2 - Ý c] Anh N có năng lực chuyên môn nghiệp vụ trong lĩnh vực kinh doanh.",
+    "correct": true,
+    "note": "Anh có chuyên môn khoa học tạo ra sản phẩm an toàn, biết khảo sát thị hiếu thị trường và lập kế hoạch kinh doanh."
+  },
+  {
+    "id": 61,
+    "lesson": "ds_bai6",
+    "type": "tf",
+    "contextKey": "b6_c2",
+    "q": "[Bài 6 Câu 2 - Ý d] Anh N có ý chí, khát vọng vươn lên để thực hiện thành công ý tưởng kính doanh.",
+    "correct": true,
+    "note": "Anh quyết tâm, kiên trì học hỏi, đi từng bước nhỏ để xây dựng thương hiệu. (Giữ nguyên chữ \"kính doanh\" trong tệp gốc.)"
+  },
+  {
+    "id": 62,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c1",
+    "q": "[Bài 7 Câu 1 - Ý a] Đặt lợi ích của khác hàng lên hàng đầu là biểu hiện của chữ tín trong đạo đức kinh doanh của doanh nghiệp.",
+    "correct": true,
+    "note": "Luôn đặt lợi ích, yêu cầu khách hàng lên hàng đầu và tạo sản phẩm chất lượng cao thể hiện chữ tín và đạo đức kinh doanh."
+  },
+  {
+    "id": 63,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c1",
+    "q": "[Bài 7 Câu 1 - Ý b] Việc giữ vững các nguyên tắc, chuẩn mực đạo đức kinh doanh luôn khiến các công ty phải chịu thiệt hại về tài chính.",
+    "correct": false,
+    "note": "Giữ vững đạo đức kinh doanh giúp nâng cao uy tín, năng lực cạnh tranh và phát triển bền vững, không phải luôn chịu thiệt hại tài chính."
+  },
+  {
+    "id": 64,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c1",
+    "q": "[Bài 7 Câu 1 - Ý c] Những giải thưởng uy tín trong và ngoài nước là thể hiện vai trò của việc thực hiện đạo đức trong kinh doanh.",
+    "correct": true,
+    "note": "Các giải thưởng uy tín minh chứng cho vai trò của việc thực hiện tốt đạo đức kinh doanh đối với thương hiệu và danh tiếng."
+  },
+  {
+    "id": 65,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c1",
+    "q": "[Bài 7 Câu 1 - Ý d] Bảo vệ môi trường là nghĩa vụ của doanh nghiệp không gắn liền với các biểu hiện của đạo đức kinh doanh.",
+    "correct": false,
+    "note": "Bảo vệ môi trường là trách nhiệm xã hội và gắn liền trực tiếp với biểu hiện của đạo đức kinh doanh."
+  },
+  {
+    "id": 66,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c2",
+    "q": "[Bài 7 Câu 2 - Ý a] Công ty D vừa vi phạm pháp luật vừa vi phạm đạo đức kinh doanh.",
+    "correct": true,
+    "note": "Xả thải không đúng báo cáo môi trường đã phê duyệt vừa vi phạm pháp luật về môi trường vừa vi phạm đạo đức kinh doanh."
+  },
+  {
+    "id": 67,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c2",
+    "q": "[Bài 7 Câu 2 - Ý b] Hành vi của công ty D sẽ ảnh hưởng trực tiếp tới uy tín và gây tổn hại cho chính công ty.",
+    "correct": true,
+    "note": "Gây ô nhiễm sẽ khiến công ty mất uy tín với khách hàng, cộng đồng và chịu xử phạt."
+  },
+  {
+    "id": 68,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c2",
+    "q": "[Bài 7 Câu 2 - Ý c] Công ty D không gây ảnh hưởng đến lợi ích của người tiêu dùng.",
+    "correct": false,
+    "note": "Ô nhiễm môi trường ảnh hưởng trực tiếp đến sức khỏe, đời sống của cộng đồng và người tiêu dùng."
+  },
+  {
+    "id": 69,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c2",
+    "q": "[Bài 7 Câu 2 - Ý d] Việc làm của công ty D là biểu hiện của hành vi cạnh tranh không lành mạnh.",
+    "correct": false,
+    "note": "Lưu ý: đây là hành vi vi phạm pháp luật bảo vệ môi trường và đạo đức kinh doanh (tư liệu không đề cập hành vi nhắm vào đối thủ). Vì tệp gốc không có đáp án, nên đối chiếu lại với GV nếu GV tính theo hướng trốn chi phí xử lí chất thải tạo lợi thế bất chính."
+  },
+  {
+    "id": 70,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c3",
+    "q": "[Bài 7 Câu 3 - Ý a] Trung thực về chất lượng đã cam kết với khách hành là biểu hiện chữ tín trong đạo đức kinh doanh của doanh nghiệp.",
+    "correct": true,
+    "note": "Trung thực về chất lượng đã cam kết với khách hàng là biểu hiện rõ của chữ tín trong đạo đức kinh doanh."
+  },
+  {
+    "id": 71,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c3",
+    "q": "[Bài 7 Câu 3 - Ý b] Tiếp thu ý kiến phản hồi của khách hàng không phải là biểu hiện của đạo đức kinh doanh.",
+    "correct": false,
+    "note": "Chủ động lắng nghe, tiếp thu phản hồi để điều chỉnh sản phẩm và chăm sóc khách hàng là biểu hiện của đạo đức kinh doanh."
+  },
+  {
+    "id": 72,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c3",
+    "q": "[Bài 7 Câu 3 - Ý c] Công ty mới chú trọng kinh doanh mà chưa quan tâm đến trách nhiệm xã hội của doanh nghiệp.",
+    "correct": false,
+    "note": "Công ty chăm lo tốt đời sống người lao động, lương thưởng và thăm hỏi thân nhân — thể hiện rõ trách nhiệm xã hội."
+  },
+  {
+    "id": 73,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c3",
+    "q": "[Bài 7 Câu 3 - Ý d] Thực hiện tốt đạo đức kinh doanh chính là một biểu hiện của cạnh tranh lành mạnh.",
+    "correct": true,
+    "note": "Cạnh tranh dựa trên chất lượng, giá cả hợp lí, chăm sóc khách hàng và đạo đức kinh doanh là biểu hiện của cạnh tranh lành mạnh."
+  },
+  {
+    "id": 74,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c4",
+    "q": "[Bài 7 Câu 4 - Ý a] Chị M là người có năng lực lãnh đạo của người kinh doanh.",
+    "correct": true,
+    "note": "Chị M sáng tạo, chèo lái công ty phát triển, đào tạo nhân viên và chủ động tìm giải pháp lúc khó khăn — thể hiện năng lực lãnh đạo."
+  },
+  {
+    "id": 75,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c4",
+    "q": "[Bài 7 Câu 4 - Ý b] Chú trọng đến chất lượng sản phẩm và uy tín với khách hàng chính là biểu hiện của đạo đức kinh doanh.",
+    "correct": true,
+    "note": "Chú trọng chất lượng sản phẩm, uy tín và thái độ phục vụ khách hàng là biểu hiện của đạo đức kinh doanh."
+  },
+  {
+    "id": 76,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c4",
+    "q": "[Bài 7 Câu 4 - Ý c] Chị M luôn thể hiện trách nhiệm xã hội của người sản xuất kinh doanh.",
+    "correct": true,
+    "note": "Tạo việc làm, đảm bảo lương khi khó khăn, nộp thuế và thực hiện nghĩa vụ xã hội thể hiện trách nhiệm xã hội."
+  },
+  {
+    "id": 77,
+    "lesson": "ds_bai7",
+    "type": "tf",
+    "contextKey": "b7_c4",
+    "q": "[Bài 7 Câu 4 - Ý d] Việc thực hiện tốt nghĩa vụ nộp thuế đối với doanh nghiệp cũng chính là biểu hiện của việc thực hiện đạo đức kinh doanh.",
+    "correct": true,
+    "note": "Tuân thủ pháp luật và nộp thuế đầy đủ, đúng hạn là biểu hiện của đạo đức kinh doanh đối với Nhà nước."
+  }
+];
+
+    // Trạng thái trong bộ nhớ RAM (KHÔNG dùng localStorage hay sessionStorage)
+    let currentFilter = 'all';
+    let quizList = [];
+    let currentIndex = 0;
+    let userAnswers = Object.create(null);
+
+    const els = {
+      filterBtns: document.querySelectorAll('.filter-btn'),
+      toggleShuffleQ: document.getElementById('toggleShuffleQ'),
+      toggleShuffleA: document.getElementById('toggleShuffleA'),
+      btnResetTop: document.getElementById('btnResetTop'),
+      btnResetMain: document.getElementById('btnResetMain'),
+      btnRetrySummary: document.getElementById('btnRetrySummary'),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      scoreDisplay: document.getElementById('scoreDisplay'),
+      answeredDisplay: document.getElementById('answeredDisplay'),
+      progressText: document.getElementById('progressText'),
+      percentText: document.getElementById('percentText'),
+      progressBar: document.getElementById('progressBar'),
+      quizCard: document.getElementById('quizCard'),
+      summaryCard: document.getElementById('summaryCard'),
+      badgeLesson: document.getElementById('badgeLesson'),
+      badgeType: document.getElementById('badgeType'),
+      badgeStatus: document.getElementById('badgeStatus'),
+      contextContainer: document.getElementById('contextContainer'),
+      questionContent: document.getElementById('questionContent'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      explanationBox: document.getElementById('explanationBox'),
+      questionPalette: document.getElementById('questionPalette'),
+      sumTotal: document.getElementById('sumTotal'),
+      sumCorrect: document.getElementById('sumCorrect'),
+      sumWrong: document.getElementById('sumWrong'),
+      summarySubtitle: document.getElementById('summarySubtitle'),
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCorrectSet(q) {
+      return Array.isArray(q.correct) ? q.correct : [q.correct];
+    }
+
+    function buildQuiz(resetAnswers = true) {
+      if (resetAnswers) {
+        userAnswers = Object.create(null);
+        currentIndex = 0;
+      }
+
+      const shuffleQ = els.toggleShuffleQ.checked;
+      const shuffleA = els.toggleShuffleA.checked;
+
+      let filtered = currentFilter === 'all'
+        ? [...RAW_QUESTIONS]
+        : RAW_QUESTIONS.filter(q => q.lesson === currentFilter);
+
+      if (shuffleQ) {
+        filtered = shuffleArray(filtered);
+      }
+
+      quizList = filtered.map(q => {
+        if (q.type === 'mcq') {
+          const correctIndices = getCorrectSet(q);
+          let mappedOptions = q.options.map((text, idx) => ({
+            text,
+            isCorrect: correctIndices.includes(idx),
+            origIndex: idx,
+            origLabel: q.optionLabels ? q.optionLabels[idx] : ['A', 'B', 'C', 'D', 'E'][idx]
+          }));
+          if (shuffleA) {
+            mappedOptions = shuffleArray(mappedOptions);
+          }
+          return { ...q, renderedOptions: mappedOptions, isShuffledA: shuffleA };
+        }
+        return { ...q };
+      });
+
+      els.summaryCard.classList.add('hidden');
+      els.quizCard.classList.remove('hidden');
+
+      updateFilterUI();
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function updateFilterUI() {
+      els.filterBtns.forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        if (active) {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-sky-500/20 text-sky-300 border-sky-500/40';
+        } else {
+          btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border bg-slate-900/70 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200';
+        }
+      });
+    }
+
+    function renderStats() {
+      const total = quizList.length;
+      const answeredValues = Object.values(userAnswers);
+      const answeredCount = answeredValues.length;
+      const correctCount = answeredValues.filter(a => a.isCorrect).length;
+      const pct = total === 0 ? 0 : Math.round((answeredCount / total) * 100);
+
+      els.scoreDisplay.textContent = correctCount;
+      els.answeredDisplay.textContent = answeredCount;
+      els.progressText.textContent = total === 0 ? 'Câu 0 / 0' : `Câu ${Math.min(currentIndex + 1, total)} / ${total}`;
+      els.percentText.textContent = `${pct}% hoàn thành`;
+      els.progressBar.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = quizList[currentIndex];
+      if (!q) return;
+
+      const ans = userAnswers[q.id];
+
+      els.badgeLesson.textContent = LESSON_LABELS[q.lesson] || q.lesson;
+      els.badgeType.textContent = q.type === 'mcq'
+        ? (q.options.length > 4 ? 'Nhiều lựa chọn (5 dòng gốc)' : 'Nhiều lựa chọn')
+        : 'Đúng / Sai';
+
+      if (!ans) {
+        els.badgeStatus.innerHTML = 'Chưa trả lời';
+        els.badgeStatus.className = 'inline-flex items-center gap-1 text-xs font-medium text-slate-500';
+      } else if (ans.isCorrect) {
+        els.badgeStatus.innerHTML = `${ICON_CHECK}<span>Chính xác</span>`;
+        els.badgeStatus.className = 'inline-flex items-center gap-1 text-xs font-semibold text-emerald-400';
+      } else {
+        els.badgeStatus.innerHTML = `${ICON_X}<span>Chưa đúng</span>`;
+        els.badgeStatus.className = 'inline-flex items-center gap-1 text-xs font-semibold text-rose-400';
+      }
+
+      // Context / Passage
+      if (q.contextKey && CONTEXTS[q.contextKey]) {
+        els.contextContainer.className = 'context-box';
+        els.contextContainer.innerHTML = CONTEXTS[q.contextKey];
+      } else {
+        els.contextContainer.className = 'hidden';
+        els.contextContainer.innerHTML = '';
+      }
+
+      els.questionContent.innerHTML = `<span class="text-sky-400 font-semibold mr-1">Câu ${currentIndex + 1}.</span> ${escapeHtml(q.q)}`;
+      els.optionsContainer.innerHTML = '';
+
+      const correctDisplays = [];
+
+      if (q.type === 'mcq') {
+        const seqLabels = ['A', 'B', 'C', 'D', 'E'];
+        const hasDupLabel = !q.isShuffledA && Boolean(q.optionLabels);
+
+        q.renderedOptions.forEach((opt, idx) => {
+          let displayLabel = seqLabels[idx] || String(idx + 1);
+          if (hasDupLabel) {
+            displayLabel = idx === 4 ? 'D*' : opt.origLabel;
+          }
+          if (opt.isCorrect) {
+            correctDisplays.push(`${displayLabel}. ${opt.text}`);
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 text-sm sm:text-base cursor-pointer ';
+          let badgeCls = 'shrink-0 min-w-[1.75rem] h-7 px-1 rounded-lg flex items-center justify-center text-xs font-bold border ';
+
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800/80 hover:border-slate-700 text-slate-200';
+            badgeCls += 'bg-slate-800 border-slate-700 text-slate-300';
+          } else {
+            btn.disabled = true;
+            if (opt.isCorrect) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-100';
+              badgeCls += 'bg-emerald-500/30 border-emerald-400 text-emerald-200';
+            } else if (ans.selected === idx && !opt.isCorrect) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-100';
+              badgeCls += 'bg-rose-500/30 border-rose-400 text-rose-200';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+              badgeCls += 'bg-slate-900 border-slate-800 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          if (hasDupLabel && idx === 4) {
+            btn.title = 'Dòng thứ 5 trùng nhãn D. trong tệp đề cương gốc';
+          }
+          btn.innerHTML = `
+            <span class="${badgeCls}">${escapeHtml(displayLabel)}</span>
+            <span class="pt-0.5 leading-snug">${escapeHtml(opt.text)}</span>
+          `;
+          btn.addEventListener('click', () => handleAnswerMCQ(q, idx, opt.isCorrect));
+          els.optionsContainer.appendChild(btn);
+        });
+      } else {
+        correctDisplays.push(q.correct ? 'Đúng' : 'Sai');
+        const tfChoices = [
+          { label: 'Đúng', value: true },
+          { label: 'Sai', value: false }
+        ];
+        const wrapper = document.createElement('div');
+        wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+        tfChoices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let cls = 'w-full p-4 rounded-xl border font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer ';
+          if (!ans) {
+            cls += 'bg-slate-900/70 border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-slate-200';
+          } else {
+            btn.disabled = true;
+            if (choice.value === q.correct) {
+              cls += 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300';
+            } else if (ans.selected === choice.value && choice.value !== q.correct) {
+              cls += 'bg-rose-500/15 border-rose-500/50 text-rose-300';
+            } else {
+              cls += 'bg-slate-900/40 border-slate-800/60 text-slate-600';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `${choice.value ? ICON_CHECK : ICON_X}<span>${choice.label}</span>`;
+          btn.addEventListener('click', () => handleAnswerTF(q, choice.value));
+          wrapper.appendChild(btn);
+        });
+
+        els.optionsContainer.appendChild(wrapper);
+      }
+
+      // Feedback box
+      if (ans) {
+        const ansHtml = correctDisplays.map(escapeHtml).join(' <span class="opacity-70">hoặc</span> ');
+        const noteHtml = q.note
+          ? `<div class="mt-2 pt-2 border-t border-current/15 text-xs sm:text-[13px] opacity-90">${escapeHtml(q.note)}</div>`
+          : '';
+        const prefixText = correctDisplays.length > 1
+          ? 'Các đáp án gợi ý đúng (GDKTPL 11):'
+          : 'Đáp án gợi ý (GDKTPL 11):';
+
+        if (ans.isCorrect) {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-emerald-300">Chính xác!</strong> ${prefixText} <span class="font-semibold text-emerald-100">${ansHtml}</span>${noteHtml}`;
+        } else {
+          els.explanationBox.className = 'rounded-xl p-4 border bg-rose-500/10 border-rose-500/30 text-rose-200 text-sm leading-relaxed';
+          els.explanationBox.innerHTML = `<strong class="text-rose-300">Chưa chính xác.</strong> ${prefixText} <span class="font-semibold text-rose-100">${ansHtml}</span>${noteHtml}`;
+        }
+      } else {
+        els.explanationBox.className = 'hidden';
+        els.explanationBox.innerHTML = '';
+      }
+
+      els.btnPrev.disabled = currentIndex === 0;
+      const nextText = currentIndex === quizList.length - 1 ? 'Xem kết quả' : 'Câu tiếp';
+      els.btnNext.innerHTML = `<span>${nextText}</span>${ICON_ARROW_RIGHT}`;
+    }
+
+    function handleAnswerMCQ(q, idx, isCorrect) {
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = { selected: idx, isCorrect };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function handleAnswerTF(q, value) {
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = { selected: value, isCorrect: value === q.correct };
+      renderQuestion();
+      renderStats();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      els.questionPalette.innerHTML = '';
+      quizList.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const ans = userAnswers[q.id];
+        let cls = 'h-8 rounded-lg text-xs font-semibold font-mono border transition cursor-pointer ';
+
+        if (idx === currentIndex) {
+          cls += 'ring-2 ring-sky-500 ring-offset-1 ring-offset-[#131926] ';
+        }
+
+        if (!ans) {
+          cls += 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800';
+        } else if (ans.isCorrect) {
+          cls += 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300';
+        } else {
+          cls += 'bg-rose-500/20 border-rose-500/40 text-rose-300';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          els.summaryCard.classList.add('hidden');
+          els.quizCard.classList.remove('hidden');
+          renderQuestion();
+          renderStats();
+          renderPalette();
+        });
+
+        els.questionPalette.appendChild(btn);
+      });
+    }
+
+    function showSummary() {
+      const total = quizList.length;
+      const vals = Object.values(userAnswers);
+      const correctCount = vals.filter(a => a.isCorrect).length;
+      const wrongCount = vals.filter(a => !a.isCorrect).length;
+      const answeredCount = vals.length;
+      const acc = total === 0 ? 0 : Math.round((correctCount / total) * 100);
+
+      els.sumTotal.textContent = total;
+      els.sumCorrect.textContent = correctCount;
+      els.sumWrong.textContent = wrongCount;
+      els.summarySubtitle.textContent = `Bạn đã trả lời ${answeredCount}/${total} câu (${acc}% chính xác theo đáp án gợi ý).`;
+
+      els.quizCard.classList.add('hidden');
+      els.summaryCard.classList.remove('hidden');
+    }
+
+    // Event Listeners
+    els.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        buildQuiz(true);
+      });
+    });
+
+    els.toggleShuffleQ.addEventListener('change', () => buildQuiz(true));
+    els.toggleShuffleA.addEventListener('change', () => buildQuiz(true));
+
+    [els.btnResetTop, els.btnResetMain, els.btnRetrySummary].forEach(btn => {
+      btn.addEventListener('click', () => buildQuiz(true));
+    });
+
+    els.btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      }
+    });
+
+    els.btnNext.addEventListener('click', () => {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderStats();
+        renderPalette();
+      } else {
+        showSummary();
+      }
+    });
+
+    // Khởi tạo lần đầu hoàn toàn sạch
+    buildQuiz(true);
+  </script>
+</body>
+</html>
